@@ -1,0 +1,104 @@
+=== CodingBunny Image Optimizer Lite ===
+Contributors: codingbunny
+Tags: duplicate images, optimization, webp, resize
+Requires at least: 6.0
+Tested up to: 6.7
+Stable tag: 1.4.3
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Image Optimizer Lite is a WordPress plugin that optimizes, converts images to WebP on upload, and resizes them to specified dimensions.
+
+== Description ==
+
+CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plugin for WordPress. It helps you improve your site's performance by optimizing images, converting them to the WebP format, and resizing them automatically upon upload.
+
+= Features =
+
+* Automatic image optimization upon upload
+* Conversion to WebP format
+* Automatic image resizing
+* Option to delete original images after conversion
+* Disable WordPress default big image threshold
+
+= PRO Features =
+* Conversion to AVIF format
+* Option to set WebP and AVIF quality conversion
+* Disable WordPress unused image thumbnails: WordPress generates multiple thumbnails for each uploaded image. Choose which of these thumbnails you want to include when the images are optimized.
+* Bulk image optimisation: this option allows you to simultaneously optimize all or several selected images in the library.
+* Unused images finder: this option identifies unused images within the site.
+
+== Installation ==
+
+The plugin is simple to install:
+
+ * Download coding-bunny-image-optimizer.zip
+ * Unzip
+ * Upload coding-bunny-easy-duplicate-post directory to your /wp-content/plugins directory
+ * Go to the plugin menu page and activate the plugin
+
+== Frequently Asked Questions ==
+
+= How do I enable automatic image conversion? =
+Go to the plugin settings page and check the 'Enable Conversion' option.
+
+= Can I keep the original images after conversion? =
+Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin settings.
+
+= How do I set the maximum dimensions for image resizing? =
+You can set the maximum width and height for image resizing in the plugin settings.
+
+= Changelog =
+
+1.4.3: 2025-02-09
+- Improvement: Improve code.
+
+1.4.2: 2025-01-17
+- Fix: The “Image Stats” widget has been removed because it was slowing down the loading of the WordPress dashboard on some servers.
+- Fix: Minor bug fix.
+
+1.4.1: 2025-01-15
+- Fix: Fixed PHP errors generated in rare cases from images already in the archive.
+
+1.4.0: 2025-01-06
+- New: Added new feature “Unused Images Finder” beta version.
+- New: Added new feature “Big Image Threshold”.
+- New: Added quality conversion presets (PRO version).
+- New: Added new option to enable/disable “Unused Images Finder” toolbar (PRO version).
+- New: Added new option to enable/disable “Bulk Image Optimizer” toolbar (PRO version).
+- New: Added “Images Stats” widget in the WordPress dashboard.
+- New: Added “System Info” panel.
+- Improvement: Added French, German and Spanish language support (PRO version).
+- Improvement: New feature “Unused Images Finder” is now in final version (PRO version).
+- Improvement: Improve code security and performance.
+- Improvement: Modified user interface.
+- Improvement: Compatibility with PHP 8.4
+- Fix: Removed the progress bar from the “Bulk Image Optimizer” toolbar because it was slowing down the optimization process on some servers (PRO version).
+
+1.3.0: 2024-12-11
+- New: Added new feature “Unused Images Finder” beta version (PRO version).
+
+1.2.3: 2024-11-30
+- Improvement: Added Thai language support (PRO version).
+- Improvement: General code improvement.
+- Fix: Fixed Bulk Resize translation problem (PRO version).
+
+1.2.2: 2024-11-13
+- Fix: Fixed the error that allowed images to be enlarged with Imagick.
+
+1.2.1: 2024-11-11
+- New: Added conversion status bar (PRO version).
+- Improvement: General code safety improvement.
+
+1.2.0: 2024-11-08
+- New: Added conversion quality setting (PRO version).
+- New: Added button to convert all library images without selecting them (PRO version).
+- Improvement: Intermediate sizes of images in library are now removed after conversion (PRO version).
+- Fix: During bulk optimization, images were being resized even with the option turned off (PRO version).
+
+1.1.0: 2024-01-30
+- New: Added bulk optimization of images in library (PRO version).
+- Improvement: Changed interface style.
+
+1.0.0: 2024-10-18
+- New: Initial Release
