@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.7
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -49,6 +49,9 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 = Changelog =
+
+1.4.4: 2025-02-20
+- New: Added support for converting HEIC image format (Requires WordPress 6.7 and ImageMagick 7 or above).
 
 1.4.3: 2025-02-09
 - Improvement: Improve code.

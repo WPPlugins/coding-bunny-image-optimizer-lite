@@ -36,7 +36,7 @@ function cbio_lite_convert_image($upload) {
     $convert_format = get_option('cbio_convert_format', 'webp');
     $delete_original = get_option('cbio_delete_original', '0');
 
-    if ($convert_format && isset($upload['type']) && in_array($upload['type'], ['image/jpeg', 'image/png', 'image/gif'])) {
+    if ($convert_format && isset($upload['type']) && in_array($upload['type'], ['image/jpeg', 'image/png', 'image/gif', 'image/heic'])) {
         $file_path = $upload['file'];
 
         if (extension_loaded('imagick') || extension_loaded('gd')) {
