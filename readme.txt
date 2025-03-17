@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.7
-Stable tag: 1.4.4
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,6 +22,7 @@ CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plu
 * Disable WordPress default big image threshold
 
 = PRO Features =
+
 * Conversion to AVIF format
 * Option to set WebP and AVIF quality conversion
 * Disable WordPress unused image thumbnails: WordPress generates multiple thumbnails for each uploaded image. Choose which of these thumbnails you want to include when the images are optimized.
@@ -49,6 +50,9 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 = Changelog =
+
+1.4.5: 2025-03-17
+- Fix: Fixed error that caused the Unused Images Finder function not to work with some configurations (PRO version).
 
 1.4.4: 2025-02-20
 - New: Added support for converting HEIC image format (Requires WordPress 6.7 and ImageMagick 7 or above).

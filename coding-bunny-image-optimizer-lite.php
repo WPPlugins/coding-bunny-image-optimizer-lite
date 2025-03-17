@@ -4,7 +4,7 @@
 * Plugin Name: CodingBunny Image Optimizer Lite
 * Plugin URI:  https://coding-bunny.com/image-optimizer/
 * Description: Speed up your site! Compress and optimize images automatically.
-* Version:     1.4.4
+* Version:     1.4.5
 * Requires at least: 6.0
 * Requires PHP: 8.0
 * Author:      CodingBunny
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CBIO_LITE_VERSION', '1.4.4' );
+define( 'CBIO_LITE_VERSION', '1.4.5' );
 
 class CBIO_ImageOptimizerLite {
 
