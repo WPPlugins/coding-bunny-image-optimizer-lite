@@ -12,6 +12,8 @@ function cbio_lite_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
+	
+	$disable_right_click = get_option('cbio_disable_right_click', '0');
 
 	if ( isset( $_POST['submit'] ) ) {
 		check_admin_referer( 'coding_bunny_image_settings_update' );
@@ -23,6 +25,7 @@ function cbio_lite_settings_page() {
 		$enable_conversion = isset( $_POST['enable_conversion'] ) ? '1' : '0';
 		$delete_original = isset( $_POST['delete_original'] ) ? '1' : '0';
 		$disable_big_image_threshold = isset( $_POST['disable_big_image_threshold'] ) ? '1' : '0';
+		$disable_right_click = isset( $_POST['disable_right_click'] ) ? '1' : '0';
 
 		update_option( 'cbio_max_width', $max_width );
 		update_option( 'cbio_max_height', $max_height );
@@ -31,6 +34,7 @@ function cbio_lite_settings_page() {
 		update_option( 'cbio_enable_conversion', $enable_conversion );
 		update_option( 'cbio_delete_original', $delete_original );
 		update_option( 'cbio_disable_big_image_threshold', $disable_big_image_threshold );
+		update_option( 'cbio_disable_right_click', $disable_right_click );
 	}
 
 	$max_width = get_option( 'cbio_max_width', 1000 );
@@ -132,6 +136,17 @@ function cbio_lite_settings_page() {
 										<?php esc_html_e('Disable default big image threshold.', 'coding-bunny-image-optimizer-lite'); ?>
 									</label>
 									<p class="cbio-notes"><?php esc_html_e('As of WordPress 5.3, large uploaded images are resized to a maximum width and height of 2560px. If larger images are desired, enable this setting.', 'coding-bunny-image-optimizer-lite'); ?></p>
+								</td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="disable_right_click"><?php esc_html_e( 'Image Protection', 'coding-bunny-image-optimizer' ); ?></label></th>
+								<td>
+									<label class="cbio-toggle-label">
+										<input type="checkbox" class="cbio-toggle" id="disable_right_click" name="disable_right_click" value="1" <?php checked( $disable_right_click, '1' ); ?> />
+										<span class="cbio-slider"></span>
+										<?php esc_html_e( 'Disable right-click context menu on images.', 'coding-bunny-image-optimizer' ); ?>
+									</label>
+									<p class="cbio-notes"><?php esc_html_e('This option prevents context menu (right-click) and dragging images onto the page.', 'coding-bunny-image-optimizer'); ?></p>
 								</td>
 							</tr>
 						</table>					

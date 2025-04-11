@@ -2,8 +2,8 @@
 Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
-Tested up to: 6.7
-Stable tag: 1.4.5
+Tested up to: 6.8
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plu
 * Automatic image resizing
 * Option to delete original images after conversion
 * Disable WordPress default big image threshold
+* Disable right-click on images
 
 = PRO Features =
 
@@ -50,6 +51,13 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 = Changelog =
+
+1.5.0: 2025-04-04
+- New: Added options to disable right-click on images.
+- New: Added functionality to apply custom watermarks to images (PRO).
+- New: Added Bulk image batch selection. You can now choose how many images the server can process at one time based on the performance of your server (PRO).
+- Improvement: Improved code for performance.
+- Improvement: Changed license management system (PRO).
 
 1.4.5: 2025-03-17
 - Fix: Fixed error that caused the Unused Images Finder function not to work with some configurations (PRO version).
