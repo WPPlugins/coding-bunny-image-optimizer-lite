@@ -59,17 +59,8 @@ function cbio_lite_settings_page() {
 				<?php wp_nonce_field( 'coding_bunny_image_settings_update' ); ?>
 				<div class="cbio-content">
 					<div class="cbio-section">
-						<div class="cbio-header-section">
-							<h3>
-								<span class="cbio-header-icon">
-									<img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . '../assets/images/cb-convert.svg' ); ?>" alt="<?php esc_attr_e( 'Automatic Conversion', 'coding-bunny-image-optimizer-lite' ); ?>" />
-								</span>
-								<?php esc_html_e( 'Automatic Conversion', 'coding-bunny-image-optimizer-lite' ); ?>
-							</h3>
-							<p>
-								<?php esc_html_e( 'When you upload images to the site, they are automatically converted to WebP.', 'coding-bunny-image-optimizer-lite' ); ?>
-							</p>
-						</div>
+							<h3><?php esc_html_e( 'Automatic Conversion', 'coding-bunny-image-optimizer-lite' ); ?></h3>
+							<p><?php esc_html_e( 'When you upload images to the site, they are automatically converted to WebP.', 'coding-bunny-image-optimizer-lite' ); ?></p>
 						<table class="cbio-form-table">
 							<tr valign="top">
 								<th scope="row"><label for="enable_conversion"><?php esc_html_e( 'Enable Conversion', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
@@ -95,18 +86,8 @@ function cbio_lite_settings_page() {
 						</table>						
 						<?php submit_button(esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite')); ?>
 					</div>
-					<div class="cbio-section">
-						<div class="cbio-header-section">
-							<h3>
-								<span class="cbio-header-icon">
-									<img src="<?php echo esc_url( plugin_dir_url( __FILE__ ) . '../assets/images/cb-resize.svg' ); ?>" alt="<?php esc_attr_e( 'Automatic Resizing', 'coding-bunny-image-optimizer-lite' ); ?>" />
-								</span>
-								<?php esc_html_e( 'Automatic Resizing', 'coding-bunny-image-optimizer-lite' ); ?>
-							</h3>
-							<p>
-								<?php esc_html_e( 'When you upload images to your site, they will be resized automatically.', 'coding-bunny-image-optimizer-lite' ); ?>
-							</p>
-						</div>
+					<div class="cbio-section"><h3><?php esc_html_e( 'Automatic Resizing', 'coding-bunny-image-optimizer-lite' ); ?></h3>
+							<p><?php esc_html_e( 'When you upload images to your site, they will be resized automatically.', 'coding-bunny-image-optimizer-lite' ); ?></p>
 						<table class="cbio-form-table">
 							<tr valign="top">
 								<th scope="row"><label for="enable_resize"><?php esc_html_e( 'Enable Resizing', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
@@ -153,15 +134,8 @@ function cbio_lite_settings_page() {
 						<?php submit_button(esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite')); ?>
 					</div>
 					<div class="cbio-section">
-						<div class="cbio-header-section">
-							<h3>
-								<span class="cbio-header-icon">
-									<img src="<?php echo esc_url(plugin_dir_url(__FILE__) . '../assets/images/cb-info.svg'); ?>" alt="<?php esc_attr_e('System Info', 'coding-bunny-image-optimizer-lite'); ?>" />
-								</span>
-								<?php esc_html_e('System Info', 'coding-bunny-image-optimizer-lite'); ?>
-							</h3>
+							<h3><?php esc_html_e('System Info', 'coding-bunny-image-optimizer-lite'); ?></h3>
 							<p><?php esc_html_e('Shows installed PHP modules and statistics on library images.', 'coding-bunny-image-optimizer-lite'); ?></p>
-						</div>
 						<table class="cbio-form-table">
 							<tr valign="top">
 								<th scope="row"><label for="php-modules"><?php esc_html_e('PHP Modules:', 'coding-bunny-image-optimizer-lite'); ?></label></th>
@@ -198,7 +172,7 @@ function cbio_lite_settings_page() {
 							</tr>
 						</table>
 						<p>
-							<a href="<?php echo esc_url(admin_url('upload.php')); ?>" class="button-primary"><?php esc_html_e('Go to Media Library', 'coding-bunny-image-optimizer-lite'); ?></a>
+							<a href="<?php echo esc_url(admin_url('upload.php')); ?>" class="button"><?php esc_html_e('Go to Media Library', 'coding-bunny-image-optimizer-lite'); ?></a>
 						</p>	
 					</div>
 				</div>

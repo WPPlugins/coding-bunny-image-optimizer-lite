@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plu
 * Disable WordPress unused image thumbnails: WordPress generates multiple thumbnails for each uploaded image. Choose which of these thumbnails you want to include when the images are optimized.
 * Bulk image optimisation: this option allows you to simultaneously optimize all or several selected images in the library.
 * Unused images finder: this option identifies unused images within the site.
+* Watermark: add a watermark to your images to protect them.
 
 == Installation ==
 
@@ -52,7 +53,10 @@ You can set the maximum width and height for image resizing in the plugin settin
 
 = Changelog =
 
-1.5.1: 2025-04-04
+1.5.2: 2025-04-16
+- Improvement: Added support for automatic updates (PRO version).
+
+1.5.1: 2025-04-11
 - Fix: Fixed error with thumbnail creation (PRO version).
 
 1.5.0: 2025-04-04

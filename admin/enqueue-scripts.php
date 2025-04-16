@@ -11,7 +11,7 @@ function cbio_lite_styles() {
 
 			$css_file = plugin_dir_path( __FILE__ ) . '../assets/css/styles.css';
 			if ( file_exists( $css_file ) ) {
-				$version = '1.0.0';
+				$version = '1.5.2';
 				wp_enqueue_style( 'coding-bunny-admin-styles', plugin_dir_url( __FILE__ ) . '../assets/css/styles.css', [], $version );
 			}
 		}
@@ -24,7 +24,7 @@ function cbio_frontend_styles() {
 	if ( '1' === $disable_right_click ) {
 		$right_click_js_file = plugin_dir_path( __FILE__ ) . '../assets/js/right-click.js';
 		if ( file_exists( $right_click_js_file ) ) {
-			$version = '1.0.0';
+			$version = '1.5.2';
 			wp_enqueue_script( 'coding-bunny-right-click-script', plugin_dir_url( __FILE__ ) . '../assets/js/right-click.js', ['jquery'], $version, true );
 		}
 	}
