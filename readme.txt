@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 1.5.2
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,21 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 = Changelog =
+
+1.6.1: 2025-05-05
+Improvement: Improved log messages.
+Fix: Fixed problem with deletion of original images.
+				
+1.6.0: 2025-04-30
+New: Added “Logs” page with export functionality to txt file.
+New: Added “System Information” page that replaces the “Image Stats” section on the “Settings” page.
+Improvement: Improved the operation of bulk conversion to WEBP and AVIF (PRO version).
+Improvement: Original files are now deleted only if the conversion to WEBP or AVIF is successful.
+Improvement: Improved detection of new versions that could cause WordPress backend slowdowns (PRO version).
+Improvement: Unified the Image Batch Size value for bulk optimizations of images (PRO version).
+								
+1.5.3: 2025-04-17
+Fix: Fixed problem with saving settings.
 
 1.5.2: 2025-04-16
 - Improvement: Added support for automatic updates (PRO version).

@@ -1,56 +1,65 @@
 <?php
 
 /**
-* Plugin Name: CodingBunny Image Optimizer Lite
-* Plugin URI:  https://coding-bunny.com/image-optimizer/
-* Description: Speed up your site! Compress and optimize images automatically.
-* Version:     1.5.2
-* Requires at least: 6.0
-* Requires PHP: 8.0
-* Author:      CodingBunny
-* Author URI:  https://coding-bunny.com
-* Text Domain: coding-bunny-image-optimizer-lite
-* Domain Path: /languages
-* License: GPLv2 or later
-*/
+ * Plugin Name: CodingBunny Image Optimizer LITE
+ * Plugin URI:  https://coding-bunny.com/image-optimizer/
+ * Description: Speed up your site! Compress and optimize images automatically.
+ * Version:     1.6.1
+ * Requires at least: 6.0
+ * Requires PHP: 8.0
+ * Author:      CodingBunny
+ * Author URI:  https://coding-bunny.com
+ * Text Domain: coding-bunny-image-optimizer-lite
+ * Domain Path: /languages
+ * License: GPLv2 or later
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CBIO_LITE_VERSION', '1.5.2' );
+define( 'CBIO_VERSION', '1.6.1' );
+define( 'CBIO_PLUGIN_FILE', __FILE__ );
 
-class CBIO_ImageOptimizerLite {
+class CodingBunnyImageOptimizer {
 
-    private $inc_dir;
-    private $files_to_include;
+    private $admin_dir;
+    private $includes_dir;
 
     public function __construct() {
-        $this->inc_dir = plugin_dir_path( __FILE__ ) . 'admin/';
-        $this->files_to_include = [
-            'admin-menu.php',
-            'settings-page.php',
-            'enqueue-scripts.php'
-        ];
-
-        $this->load_included_files();
-        $this->add_hooks();
+        $this->admin_dir = plugin_dir_path( __FILE__ ) . 'admin/';
+        $this->includes_dir = plugin_dir_path( __FILE__ ) . 'includes/';
+        $this->load_dependencies();
+        $this->register_hooks();
     }
 
-    private function load_included_files() {
-        foreach ( $this->files_to_include as $file ) {
-            $file_path = $this->inc_dir . $file;
+    private function load_dependencies() {
+        $image_stats_file = $this->includes_dir . 'image-stats.php';
+        if ( file_exists( $image_stats_file ) ) {
+            require_once $image_stats_file;
+        }
+		
+        $files_to_include = [
+            'admin-menu.php',
+            'settings-page.php',
+            'enqueue-scripts.php',
+			'system-info.php',
+			'../includes/image-log.php',
+        ];
+
+        foreach ( $files_to_include as $file ) {
+            $file_path = $this->admin_dir . $file;
             if ( file_exists( $file_path ) ) {
                 require_once $file_path;
-            } 
+            }
         }
     }
 
-    private function add_hooks() {
-        add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'cbio_lite_action_links' ] );
+    private function register_hooks() {
+        add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'add_action_links' ] );
     }
 
-    public function cbio_lite_action_links( $links ) {
+    public function add_action_links( $links ) {
         if ( is_array( $links ) ) {
             $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=coding-bunny-image-optimizer-lite' ) ) . '">' . esc_html__( 'Settings', 'coding-bunny-image-optimizer-lite' ) . '</a>';
             array_unshift( $links, $settings_link );
@@ -59,4 +68,4 @@ class CBIO_ImageOptimizerLite {
     }
 }
 
-new CBIO_ImageOptimizerLite();
+$coding_bunny_image_optimizer = new CodingBunnyImageOptimizer();

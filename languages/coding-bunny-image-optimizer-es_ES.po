@@ -1,0 +1,420 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CodingBunny Image Optimizer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-12-23 08:54+0000\n"
+"PO-Revision-Date: 2024-12-24 00:02+0100\n"
+"Last-Translator: Matteo De Maria <info@dmmwebdesign.it>\n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Poedit 3.5\n"
+"X-Loco-Version: 2.6.11; wp-6.6.2\n"
+"X-Domain: coding-bunny-image-optimizer\n"
+
+#. 1: Latest plugin version, 2: Download URL.
+#: inc/updates-check.php:55
+#, php-format
+msgid ""
+"A new version (%1$s) of the <b>CodingBunny Image Optimizer</b> plugin is available. <a "
+"href=\"%2$s\">Download the latest version here.</a>"
+msgstr ""
+"Una nueva versión (%1$s) del plugin <b>CodingBunny Image Optimizer</b> está disponible. <a "
+"href=\"%2$s\">Descargue la última versión aquí.</a>"
+
+#: inc/licence-validation.php:133
+msgid "Activate license"
+msgstr "Activar licencia"
+
+#: inc/licence-validation.php:141
+msgid "Active license"
+msgstr "Licencia activa"
+
+#: inc/bulk-edit.php:252
+msgid "All images optimized."
+msgstr "Todas las imágenes optimizadas."
+
+#: inc/settings-page.php:297
+msgid ""
+"As of WordPress 5.3, large uploaded images are resized to a maximum width and height of "
+"2560px. If larger images are desired, enable this setting."
+msgstr ""
+"A partir de WordPress 5.3, las imágenes grandes subidas se redimensionan a un ancho y alto "
+"máximo de 2560px. Si se desean imágenes más grandes, habilite esta configuración."
+
+#: inc/settings-page.php:189 inc/settings-page.php:191
+msgid "Automatic Conversion"
+msgstr "Conversión automática"
+
+#: inc/settings-page.php:261 inc/settings-page.php:263
+msgid "Automatic Resizing"
+msgstr "Redimensionado automático"
+
+#: inc/settings-page.php:218
+msgid "AVIF"
+msgstr "AVIF"
+
+#: inc/settings-page.php:420
+msgid "AVIF Images:"
+msgstr "Imágenes AVIF:"
+
+#: inc/settings-page.php:233
+msgid "AVIF Quality"
+msgstr "Calidad AVIF"
+
+#: inc/settings-page.php:290
+msgid "Big Image Threshold"
+msgstr "Umbral de imagen grande"
+
+#: inc/settings-page.php:355 inc/bulk-edit.php:30
+msgid "Bulk Image Optimization"
+msgstr "Optimización masiva de imágenes"
+
+#: inc/settings-page.php:435 inc/licence-validation.php:159
+msgid "Changelog"
+msgstr "Registro de cambios"
+
+#. Author of the plugin
+msgid "CodingBunny"
+msgstr "CodingBunny"
+
+#. Name of the plugin
+#: inc/admin-menu.php:9 inc/settings-page.php:180 inc/licence-validation.php:94
+msgid "CodingBunny Image Optimizer"
+msgstr "CodingBunny Image Optimizer"
+
+#: inc/settings-page.php:210
+msgid "Conversion Format"
+msgstr "Formato de conversión"
+
+#: inc/settings-page.php:204
+msgid "Convert images to the selected format."
+msgstr "Convertir imágenes al formato seleccionado."
+
+#: inc/licence-validation.php:129
+msgid "Deactivate license"
+msgstr "Desactivar licencia"
+
+#: inc/settings-page.php:307 inc/settings-page.php:309
+msgid "Default Image Sizes"
+msgstr "Tamaños de imagen predeterminados"
+
+#: inc/settings-page.php:244
+msgid "Delete Original Images"
+msgstr "Eliminar imágenes originales"
+
+#: inc/settings-page.php:249
+msgid "Delete the original images after conversion."
+msgstr "Eliminar las imágenes originales después de la conversión."
+
+#: inc/settings-page.php:295
+msgid "Disable default big image threshold."
+msgstr "Deshabilitar el umbral de imagen grande predeterminado."
+
+#: inc/settings-page.php:251
+msgid ""
+"Disable this option to keep a copy of the original images so that you can restore them at "
+"any time. Note: Keeping a copy of the original images can significantly increase the size of "
+"the uploads folder."
+msgstr ""
+"Deshabilite esta opción para mantener una copia de las imágenes originales para que pueda "
+"restaurarlas en cualquier momento. Nota: Mantener una copia de las imágenes originales puede "
+"aumentar significativamente el tamaño de la carpeta de subidas."
+
+#: inc/settings-page.php:434 inc/licence-validation.php:158
+msgid "Documentation"
+msgstr "Documentación"
+
+#: inc/licence-validation.php:112
+msgid "Email account:"
+msgstr "Cuenta de correo electrónico:"
+
+#: inc/settings-page.php:199
+msgid "Enable Conversion"
+msgstr "Habilitar conversión"
+
+#: inc/settings-page.php:350
+msgid "Enable more options."
+msgstr "Habilitar más opciones."
+
+#: inc/settings-page.php:271
+msgid "Enable Resizing"
+msgstr "Habilitar redimensionado"
+
+#: inc/settings-page.php:360
+msgid "Enables the BIO toolbar in the media library."
+msgstr "Habilita la barra de herramientas BIO en la biblioteca de medios."
+
+#: inc/settings-page.php:371
+msgid "Enables the UIF toolbar in the media library."
+msgstr "Habilita la barra de herramientas UIF en la biblioteca de medios."
+
+#: inc/licence-validation.php:105
+msgid "Enter your registration email and license key."
+msgstr "Ingrese su correo electrónico de registro y clave de licencia."
+
+#: inc/updates-check.php:24
+msgid "Error checking for plugin updates: "
+msgstr "Error al verificar actualizaciones del plugin: "
+
+#. %s is replaced with the file URL that couldn't be processed
+#: inc/settings-page.php:482
+#, php-format
+msgid "Error: Unable to create image editor for file %s"
+msgstr "Error: No se puede crear el editor de imágenes para el archivo %s"
+
+#. %s is replaced with the file URL that couldn't be processed
+#: inc/settings-page.php:465 inc/settings-page.php:495
+#, php-format
+msgid "Error: Unable to get image dimensions for file %s"
+msgstr "Error: No se pueden obtener las dimensiones de la imagen para el archivo %s"
+
+#. %s is replaced with the file URL that couldn't be processed
+#: inc/settings-page.php:508
+#, php-format
+msgid "Error: Unable to save resized image for file %s"
+msgstr "Error: No se puede guardar la imagen redimensionada para el archivo %s"
+
+#: inc/settings-page.php:240
+msgid "Export quality in AVIF format is available only when using the Imagick PHP module."
+msgstr ""
+"La calidad de exportación en formato AVIF está disponible solo cuando se usa el módulo PHP "
+"Imagick."
+
+#: inc/bulk-edit.php:263
+msgid "File not found: "
+msgstr "Archivo no encontrado: "
+
+#: coding-bunny-image-optimizer.php:57
+msgid "Get CodingBunny Image Optimizer PRO!"
+msgstr "¡Obtenga CodingBunny Image Optimizer PRO!"
+
+#: inc/settings-page.php:412
+msgid "GIF Images:"
+msgstr "Imágenes GIF:"
+
+#. Parent slug
+#: inc/licence-validation.php:27 inc/licence-validation.php:28
+msgid "Go Pro"
+msgstr "Ir a Pro"
+
+#: inc/settings-page.php:425
+msgid "Go to Media Library"
+msgstr "Ir a la biblioteca de medios"
+
+#. Author URI of the plugin
+msgid "https://coding-bunny.com"
+msgstr "https://coding-bunny.com"
+
+#. URI of the plugin
+msgid "https://coding-bunny.com/image-optimizer/"
+msgstr "https://coding-bunny.com/image-optimizer/"
+
+#: inc/admin-menu.php:10
+msgid "Image Optimizer"
+msgstr "Optimizador de Imágenes"
+
+#: inc/settings-page.php:317
+msgid "Image size"
+msgstr "Tamaño de la imagen"
+
+#: inc/settings-page.php:400
+msgid "Images Optimised:"
+msgstr "Imágenes optimizadas:"
+
+#: inc/licence-validation.php:188
+msgid "Incorrect licence key or email"
+msgstr "Clave de licencia o correo electrónico incorrecto"
+
+#: inc/licence-validation.php:78
+msgid "Incorrect license key or email: "
+msgstr "Clave de licencia o correo electrónico incorrecto: "
+
+#: inc/settings-page.php:408
+msgid "JPEG Images:"
+msgstr "Imágenes JPEG:"
+
+#: inc/licence-validation.php:118
+msgid "License Key:"
+msgstr "Clave de licencia:"
+
+#: inc/licence-validation.php:88
+msgid "License successfully deactivated!"
+msgstr "¡Licencia desactivada con éxito!"
+
+#: inc/licence-validation.php:75
+msgid "License successfully validated!"
+msgstr "¡Licencia validada con éxito!"
+
+#: inc/licence-validation.php:12 inc/licence-validation.php:13 inc/licence-validation.php:100
+#: inc/licence-validation.php:102
+msgid "Manage License"
+msgstr "Gestionar licencia"
+
+#: inc/settings-page.php:286
+msgid "Max. height (px)"
+msgstr "Altura máx. (px)"
+
+#: inc/settings-page.php:282
+msgid "Max. width (px)"
+msgstr "Anchura máx. (px)"
+
+#: inc/settings-page.php:345 inc/settings-page.php:347
+msgid "More Options"
+msgstr "Más opciones"
+
+#: inc/bulk-edit.php:182 inc/bulk-edit.php:240
+msgid "No images found"
+msgstr "No se encontraron imágenes"
+
+#: inc/bulk-edit.php:199
+msgid "No images selected"
+msgstr "No se seleccionaron imágenes"
+
+#: inc/bulk-edit.php:211
+msgid "Operation completed."
+msgstr "Operación completada."
+
+#: inc/bulk-edit.php:36
+msgid "Optimize All Images"
+msgstr "Optimizar todas las imágenes"
+
+#: inc/bulk-edit.php:33
+msgid "Optimize Selected Images"
+msgstr "Optimizar imágenes seleccionadas"
+
+#: inc/settings-page.php:391
+msgid "PHP Modules:"
+msgstr "Módulos PHP:"
+
+#: inc/settings-page.php:410
+msgid "PNG Images:"
+msgstr "Imágenes PNG:"
+
+#: inc/settings-page.php:432 inc/licence-validation.php:156
+msgid "Powered by CodingBunny"
+msgstr "Desarrollado por CodingBunny"
+
+#: inc/settings-page.php:276
+msgid "Resizes images to the size below."
+msgstr "Redimensiona las imágenes al tamaño inferior."
+
+#: inc/settings-page.php:255 inc/settings-page.php:301 inc/settings-page.php:339
+#: inc/settings-page.php:377
+msgid "Save Settings"
+msgstr "Guardar configuración"
+
+#: inc/settings-page.php:278
+msgid "Set maximum dimensions for height and width of your images."
+msgstr "Establecer dimensiones máximas para la altura y el ancho de sus imágenes."
+
+#: inc/settings-page.php:206
+msgid ""
+"Set the conversion format between WebP and AVIF. Only JPEG, PNG or GIF images will be "
+"converted."
+msgstr ""
+"Configure el formato de conversión entre WebP y AVIF. Solo se convertirán imágenes JPEG, PNG "
+"o GIF."
+
+#: coding-bunny-image-optimizer.php:48
+msgid "Settings"
+msgstr "Configuración"
+
+#: inc/settings-page.php:387
+msgid "Shows installed PHP modules and statistics on library images."
+msgstr "Muestra los módulos PHP instalados y estadísticas sobre las imágenes de la biblioteca."
+
+#. Description of the plugin
+msgid "Speed up your site! Compress and optimize images automatically."
+msgstr "¡Acelera tu sitio! Comprime y optimiza imágenes automáticamente."
+
+#: inc/settings-page.php:433 inc/licence-validation.php:157
+msgid "Support"
+msgstr "Soporte"
+
+#: inc/settings-page.php:416
+msgid "SVG Images:"
+msgstr "Imágenes SVG:"
+
+#: inc/settings-page.php:383 inc/settings-page.php:385
+msgid "System Info"
+msgstr "Información del sistema"
+
+#: inc/settings-page.php:362
+msgid ""
+"This option allows you to simultaneously optimize all or several selected images in the "
+"library."
+msgstr ""
+"Esta opción le permite optimizar simultáneamente todas o varias imágenes seleccionadas en la "
+"biblioteca."
+
+#: inc/settings-page.php:373
+msgid ""
+"This option identifies unused images within the site. Before proceeding with their deletion, "
+"it is advisable to make a full backup and carefully check the accuracy of the result."
+msgstr ""
+"Esta opción identifica imágenes no utilizadas dentro del sitio. Antes de proceder con su "
+"eliminación, se recomienda hacer una copia de seguridad completa y verificar cuidadosamente "
+"la precisión del resultado."
+
+#: inc/settings-page.php:402
+msgid "Total Images:"
+msgstr "Total de imágenes:"
+
+#: inc/settings-page.php:404
+msgid "Total Size:"
+msgstr "Tamaño total:"
+
+#: inc/bulk-edit.php:162 inc/bulk-edit.php:195 inc/bulk-edit.php:220
+msgid "Unauthorized user"
+msgstr "Usuario no autorizado"
+
+#: inc/settings-page.php:366
+msgid "Unused Images Finder"
+msgstr "Buscador de imágenes no utilizadas"
+
+#: inc/settings-page.php:214
+msgid "WebP"
+msgstr "WebP"
+
+#: inc/settings-page.php:418
+msgid "WEBP Images:"
+msgstr "Imágenes WEBP:"
+
+#: inc/settings-page.php:223
+msgid "WEBP Quality"
+msgstr "Calidad WEBP"
+
+#: inc/settings-page.php:194
+msgid "When you upload images to the site, they are automatically converted to WebP or AVIF."
+msgstr "Cuando sube imágenes al sitio, se convierten automáticamente a WebP o AVIF."
+
+#: inc/settings-page.php:266
+msgid "When you upload images to your site, they will be resized automatically."
+msgstr "Cuando sube imágenes a su sitio, se redimensionarán automáticamente."
+
+#: inc/settings-page.php:312
+msgid ""
+"WordPress generates multiple thumbnails for each uploaded image. Choose which of these "
+"thumbnails you want to include when the images are optimized."
+msgstr ""
+"WordPress genera múltiples miniaturas para cada imagen subida. Elija cuál de estas "
+"miniaturas desea incluir cuando las imágenes sean optimizadas."
+
+#. 1: Number of days until expiration, 2: Renewal link.
+#: inc/licence-validation.php:214
+#, php-format
+msgid ""
+"Your <b>CodingBunny Image Optimizer</b> licence expires in <b>%1$d days</b>! <a "
+"href=\"%2$s\">Renew now.</a>"
+msgstr ""
+"Su licencia de <b>CodingBunny Image Optimizer</b> expira en <b>%1$d días</b>! <a "
+"href=\"%2$s\">Renueve ahora.</a>"
+
+#: inc/licence-validation.php:143
+msgid "Your license expires on:"
+msgstr "Su licencia expira el:"

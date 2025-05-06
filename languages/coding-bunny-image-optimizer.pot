@@ -1,0 +1,718 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CodingBunny Image Optimizer\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-04-24 12:12+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: \n"
+"Language: \n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.6.11; wp-6.6.2\n"
+"X-Domain: coding-bunny-image-optimizer"
+
+#: admin/system-info.php:406
+msgid ".htaccess file does not exist"
+msgstr ""
+
+#: admin/system-info.php:419
+msgid ".htaccess file is not writable"
+msgstr ""
+
+#: admin/licence-validation.php:187
+msgid "Activate license"
+msgstr ""
+
+#: admin/system-info.php:222
+msgid "Active Plugins"
+msgstr ""
+
+#: admin/system-info.php:151
+msgid "Active Theme"
+msgstr ""
+
+#: admin/settings-page.php:273
+msgid "All Images Batch"
+msgstr ""
+
+#: admin/bulk-edit.php:460
+msgid "All images optimized."
+msgstr ""
+
+#: admin/image-watermark.php:289
+msgid "Apply watermark when uploading new images."
+msgstr ""
+
+#: admin/image-watermark.php:89
+msgid "Are you sure you want to proceed? This action is irreversible."
+msgstr ""
+
+#: admin/settings-page.php:205
+msgid ""
+"As of WordPress 5.3, large uploaded images are resized to a maximum width "
+"and height of 2560px. If larger images are desired, enable this setting."
+msgstr ""
+
+#: admin/settings-page.php:87
+msgid "Automatic Conversion"
+msgstr ""
+
+#: admin/settings-page.php:173
+msgid "Automatic Resizing"
+msgstr ""
+
+#: admin/settings-page.php:113 admin/system-info.php:277
+msgid "AVIF"
+msgstr ""
+
+#: admin/settings-page.php:138
+msgid "AVIF Quality"
+msgstr ""
+
+#: admin/settings-page.php:198
+msgid "Big Image Threshold"
+msgstr ""
+
+#: admin/settings-page.php:249 admin/bulk-edit.php:32
+msgid "Bulk Image Optimization"
+msgstr ""
+
+#: includes/image-log.php:91 admin/image-watermark.php:100 
+#: admin/settings-page.php:325 admin/licence-validation.php:236 
+#: admin/system-info.php:296
+msgid "Changelog"
+msgstr ""
+
+#. %1$d è il numero di immagini controllate, %2$d è il numero di post/pagine aggiornati.
+#: admin/bulk-edit.php:952
+#, php-format
+msgid ""
+"Checked %1$d images (including backgrounds), updated content in %2$d "
+"posts/pages"
+msgstr ""
+
+#: admin/image-watermark.php:382
+msgid "Choose Watermark Image"
+msgstr ""
+
+#. Author of the plugin
+msgid "CodingBunny"
+msgstr ""
+
+#: admin/admin-menu.php:9
+msgid "CodingBunny Image Optimizer"
+msgstr ""
+
+#. Name of the plugin
+#: includes/image-log.php:59 admin/image-watermark.php:74 
+#: admin/settings-page.php:80 admin/licence-validation.php:147 
+#: admin/system-info.php:80
+msgid "CodingBunny Image Optimizer PRO"
+msgstr ""
+
+#: admin/image-watermark.php:33
+msgid "CodingBunny Image Watermark"
+msgstr ""
+
+#: admin/image-watermark.php:79
+msgid "Configure your watermark settings below."
+msgstr ""
+
+#: admin/settings-page.php:105
+msgid "Conversion Format"
+msgstr ""
+
+#: admin/settings-page.php:99
+msgid "Convert images to the selected format."
+msgstr ""
+
+#: admin/system-info.php:359
+msgid "Copied!"
+msgstr ""
+
+#: includes/image-log.php:73
+msgid "Copy Logs"
+msgstr ""
+
+#: admin/system-info.php:239
+msgid "Copy System Information"
+msgstr ""
+
+#: admin/system-info.php:119
+msgid "Current Memory Usage"
+msgstr ""
+
+#: admin/licence-validation.php:178
+msgid "Deactivate license"
+msgstr ""
+
+#: admin/settings-page.php:212
+msgid "Default Image Sizes"
+msgstr ""
+
+#: admin/image-watermark.php:90
+msgid "Delete All Backup Images"
+msgstr ""
+
+#: admin/settings-page.php:159
+msgid "Delete Original Images"
+msgstr ""
+
+#: admin/settings-page.php:164
+msgid "Delete the original images after conversion."
+msgstr ""
+
+#: admin/settings-page.php:203
+msgid "Disable default big image threshold."
+msgstr ""
+
+#: admin/settings-page.php:292
+msgid "Disable right-click context menu on images."
+msgstr ""
+
+#: admin/settings-page.php:166
+msgid ""
+"Disable this option to keep a copy of the original images so that you can "
+"restore them at any time. Note: Keeping a copy of the original images can "
+"significantly increase the size of the uploads folder."
+msgstr ""
+
+#: includes/image-log.php:90 admin/image-watermark.php:99 
+#: admin/settings-page.php:324 admin/licence-validation.php:235 
+#: admin/system-info.php:295
+msgid "Documentation"
+msgstr ""
+
+#: admin/licence-validation.php:105
+msgid "Domain is inactive: "
+msgstr ""
+
+#: admin/licence-validation.php:158
+msgid "Email account:"
+msgstr ""
+
+#: includes/image-log.php:79
+msgid "Empty Logs"
+msgstr ""
+
+#: admin/image-watermark.php:304
+msgid "Enable bulk actions in the library."
+msgstr ""
+
+#: admin/settings-page.php:94
+msgid "Enable Conversion"
+msgstr ""
+
+#: admin/settings-page.php:245
+msgid "Enable more options."
+msgstr ""
+
+#: admin/settings-page.php:179
+msgid "Enable Resizing"
+msgstr ""
+
+#: admin/settings-page.php:254
+msgid "Enables the BIO toolbar in the media library."
+msgstr ""
+
+#: admin/settings-page.php:310
+msgid "Enables the UIF toolbar in the media library."
+msgstr ""
+
+#: admin/licence-validation.php:152
+msgid "Enter your registration email and license key."
+msgstr ""
+
+#. %1$s is the file name
+#: includes/image-resize.php:140
+#, php-format
+msgid "Error: Unable to create image editor for file %1$s"
+msgstr ""
+
+#. %1$s is the file name
+#: includes/image-resize.php:81
+#, php-format
+msgid "Error: Unable to get image dimensions for file %1$s"
+msgstr ""
+
+#. %1$s is the file name
+#: includes/image-resize.php:153
+#, php-format
+msgid "Error: Unable to resize image for file %1$s"
+msgstr ""
+
+#. %1$s is the file name
+#: includes/image-resize.php:166
+#, php-format
+msgid "Error: Unable to save resized image for file %1$s"
+msgstr ""
+
+#: admin/system-info.php:264
+msgid "Estimated Saving"
+msgstr ""
+
+#: admin/settings-page.php:155
+msgid ""
+"Export quality in AVIF format is available only when using the Imagick PHP "
+"module."
+msgstr ""
+
+#: admin/system-info.php:132
+msgid "Failed"
+msgstr ""
+
+#: admin/system-info.php:187
+msgid "GD AVIF Support"
+msgstr ""
+
+#: admin/system-info.php:165
+msgid "GD Extension"
+msgstr ""
+
+#: admin/system-info.php:179
+msgid "GD Version"
+msgstr ""
+
+#: admin/system-info.php:183
+msgid "GD WebP Support"
+msgstr ""
+
+#: admin/system-info.php:285
+msgid "GIF"
+msgstr ""
+
+#: admin/settings-page.php:125 admin/settings-page.php:145
+msgid "Glossy"
+msgstr ""
+
+#: admin/settings-page.php:300
+msgid "Go to Watermark Settings"
+msgstr ""
+
+#: admin/system-info.php:99
+msgid "Home URL"
+msgstr ""
+
+#. Author URI of the plugin
+msgid "https://coding-bunny.com"
+msgstr ""
+
+#. URI of the plugin
+msgid "https://coding-bunny.com/image-optimizer/"
+msgstr ""
+
+#: admin/system-info.php:271
+msgid "Image Format Distribution"
+msgstr ""
+
+#: admin/admin-menu.php:10
+msgid "Image Optimizer"
+msgstr ""
+
+#: admin/admin-menu.php:29
+msgid "Image Optimizer Logs"
+msgstr ""
+
+#: admin/system-info.php:160
+msgid "Image Processing Libraries"
+msgstr ""
+
+#: admin/settings-page.php:287
+msgid "Image Protection"
+msgstr ""
+
+#: admin/settings-page.php:218
+msgid "Image size"
+msgstr ""
+
+#: admin/system-info.php:245
+msgid "Image Statistics"
+msgstr ""
+
+#: admin/system-info.php:213
+msgid "Imagick AVIF Support"
+msgstr ""
+
+#: admin/system-info.php:191
+msgid "Imagick Extension"
+msgstr ""
+
+#: admin/system-info.php:205
+msgid "Imagick Version"
+msgstr ""
+
+#: admin/system-info.php:209
+msgid "Imagick WebP Support"
+msgstr ""
+
+#: admin/licence-validation.php:389
+msgid "Incorrect licence key or email"
+msgstr ""
+
+#: admin/licence-validation.php:106
+msgid "Incorrect license key or email: "
+msgstr ""
+
+#: admin/image-watermark.php:353
+msgid "Invalid watermark image type. Allowed types: JPEG, PNG and WebP."
+msgstr ""
+
+#: admin/system-info.php:281
+msgid "JPEG"
+msgstr ""
+
+#: admin/licence-validation.php:166
+msgid "License Key:"
+msgstr ""
+
+#: admin/licence-validation.php:141
+msgid "License successfully deactivated!"
+msgstr ""
+
+#: admin/licence-validation.php:101
+msgid "License successfully validated!"
+msgstr ""
+
+#: admin/licence-validation.php:205
+msgid "LIFETIME"
+msgstr ""
+
+#: includes/image-log.php:65 admin/admin-menu.php:30
+msgid "Logs"
+msgstr ""
+
+#: includes/image-log.php:100
+msgid "Logs copied to clipboard."
+msgstr ""
+
+#: includes/image-log.php:54
+msgid "Logs successfully deleted."
+msgstr ""
+
+#: admin/settings-page.php:128 admin/settings-page.php:148
+msgid "Lossless"
+msgstr ""
+
+#: admin/settings-page.php:122 admin/settings-page.php:142
+msgid "Lossy"
+msgstr ""
+
+#: admin/licence-validation.php:41 admin/licence-validation.php:42 
+#: admin/licence-validation.php:150
+msgid "Manage License"
+msgstr ""
+
+#: admin/settings-page.php:194
+msgid "Max. height (px)"
+msgstr ""
+
+#: admin/settings-page.php:190
+msgid "Max. width (px)"
+msgstr ""
+
+#: admin/system-info.php:115
+msgid "Memory Limit"
+msgstr ""
+
+#: admin/settings-page.php:243
+msgid "More Options"
+msgstr ""
+
+#: admin/bulk-edit.php:253
+msgid "No images found"
+msgstr ""
+
+#: admin/bulk-edit.php:275
+msgid "No images selected"
+msgstr ""
+
+#: admin/bulk-edit.php:811 admin/bulk-edit.php:812
+msgid "No posts/pages found"
+msgstr ""
+
+#: admin/settings-page.php:281
+msgid ""
+"Number of images to process at once when optimizing all images. Lower values "
+"are safer but slower, higher values are faster but may cause timeouts on "
+"limited hosting."
+msgstr ""
+
+#: admin/settings-page.php:268
+msgid ""
+"Number of images to process at once when optimizing selected images. Lower "
+"values are safer but slower, higher values are faster but may cause timeouts "
+"on limited hosting."
+msgstr ""
+
+#: admin/bulk-edit.php:38 admin/bulk-edit.php:130 admin/bulk-edit.php:140
+msgid "Optimize All Images"
+msgstr ""
+
+#: admin/bulk-edit.php:35
+msgid "Optimize Selected Images"
+msgstr ""
+
+#: admin/system-info.php:252
+msgid "Optimized"
+msgstr ""
+
+#: admin/system-info.php:123
+msgid "Peak Memory Usage"
+msgstr ""
+
+#: admin/system-info.php:388
+msgid "Permalinks are set to Plain"
+msgstr ""
+
+#: admin/system-info.php:111
+msgid "PHP Version"
+msgstr ""
+
+#: admin/system-info.php:283
+msgid "PNG"
+msgstr ""
+
+#: includes/image-log.php:88 admin/image-watermark.php:97 
+#: admin/settings-page.php:322 admin/licence-validation.php:233 
+#: admin/system-info.php:293
+msgid "Powered by CodingBunny"
+msgstr ""
+
+#: admin/licence-validation.php:226
+msgid "Refresh License Status"
+msgstr ""
+
+#: admin/settings-page.php:184
+msgid "Resizes images to the size below."
+msgstr ""
+
+#: admin/system-info.php:394
+msgid "Rewrite rules are empty"
+msgstr ""
+
+#: admin/system-info.php:127
+msgid "Rewrite Rules Test"
+msgstr ""
+
+#: admin/image-watermark.php:84 admin/settings-page.php:170 
+#: admin/settings-page.php:209 admin/settings-page.php:240 
+#: admin/settings-page.php:316
+msgid "Save Settings"
+msgstr ""
+
+#: admin/image-watermark.php:265
+msgid "Select the thumbnail sizes to which you want to apply a watermark."
+msgstr ""
+
+#: admin/settings-page.php:260
+msgid "Selected Images Batch"
+msgstr ""
+
+#: admin/system-info.php:94
+msgid "Server Environment"
+msgstr ""
+
+#: admin/system-info.php:103
+msgid "Server Name"
+msgstr ""
+
+#: admin/image-watermark.php:508
+msgid ""
+"Set a number between 0 and 100. 0 makes the watermark image completely "
+"transparent, while 100 displays the original image."
+msgstr ""
+
+#: admin/image-watermark.php:495
+msgid ""
+"Set a number between 0 and 100. 100 makes the width of the watermark image "
+"equal to the width of the image to which it is applied."
+msgstr ""
+
+#: admin/settings-page.php:186
+msgid "Set maximum dimensions for height and width of your images."
+msgstr ""
+
+#: admin/settings-page.php:101
+msgid ""
+"Set the conversion format between WebP and AVIF. Only JPEG, PNG, GIF or HEIC "
+"images will be converted."
+msgstr ""
+
+#: coding-bunny-image-optimizer.php:80 admin/admin-menu.php:20 
+#: admin/admin-menu.php:21
+msgid "Settings"
+msgstr ""
+
+#. Description of the plugin
+msgid "Speed up your site! Compress and optimize images automatically."
+msgstr ""
+
+#. %1$s è il formato di conversione (es. JPG, PNG, ecc.).
+#: admin/bulk-edit.php:790
+#, php-format
+msgid "Starting post/page content image URL conversion to %1$s..."
+msgstr ""
+
+#: admin/system-info.php:246
+msgid "Statistics about images in your /wp-content/uploads/ folder."
+msgstr ""
+
+#: admin/licence-validation.php:195 admin/licence-validation.php:217
+msgid "Status license:"
+msgstr ""
+
+#: admin/system-info.php:130
+msgid "Success"
+msgstr ""
+
+#: includes/image-log.php:89 admin/image-watermark.php:98 
+#: admin/settings-page.php:323 admin/licence-validation.php:234 
+#: admin/system-info.php:294
+msgid "Support"
+msgstr ""
+
+#: admin/system-info.php:279
+msgid "SVG"
+msgstr ""
+
+#: admin/admin-menu.php:38 admin/admin-menu.php:39 admin/system-info.php:87
+msgid "System Information"
+msgstr ""
+
+#: admin/system-info.php:88
+msgid ""
+"Technical information about your WordPress installation and server "
+"environment."
+msgstr ""
+
+#: admin/system-info.php:169
+msgid "The GD extension has been properly installed."
+msgstr ""
+
+#: admin/system-info.php:173
+msgid "The GD extension is not available."
+msgstr ""
+
+#: admin/system-info.php:195
+msgid "The imagick extension has been properly installed."
+msgstr ""
+
+#: admin/system-info.php:199
+msgid "The imagick extension is not available."
+msgstr ""
+
+#: admin/licence-validation.php:182
+msgid ""
+"This domain has been deactivated by an administrator. Please contact support "
+"for assistance."
+msgstr ""
+
+#: admin/settings-page.php:256
+msgid ""
+"This option allows you to simultaneously optimize all or several selected "
+"images in the library."
+msgstr ""
+
+#: admin/settings-page.php:312
+msgid ""
+"This option identifies unused images within the site. Before proceeding with "
+"their deletion, it is advisable to make a full backup and carefully check "
+"the accuracy of the result."
+msgstr ""
+
+#: admin/settings-page.php:294
+msgid ""
+"This option prevents context menu (right-click) and dragging images onto the "
+"page."
+msgstr ""
+
+#: includes/image-log.php:67
+msgid ""
+"This section displays the logs of image optimization processes. You can copy "
+"and paste logs, manually delete them, and note that logs older than 24 hours "
+"will be automatically removed."
+msgstr ""
+
+#: admin/system-info.php:256
+msgid "Total Images"
+msgstr ""
+
+#: admin/system-info.php:260
+msgid "Total Size"
+msgstr ""
+
+#: admin/bulk-edit.php:233 admin/bulk-edit.php:271 admin/bulk-edit.php:357 
+#: admin/bulk-edit.php:778
+msgid "Unauthorized user"
+msgstr ""
+
+#: admin/settings-page.php:305
+msgid "Unused Images Finder"
+msgstr ""
+
+#: admin/bulk-edit.php:41 admin/bulk-edit.php:163 admin/bulk-edit.php:166 
+#: admin/bulk-edit.php:174
+msgid "Update Image URLs"
+msgstr ""
+
+#: admin/image-watermark.php:375
+msgid "Upload a PNG, JPEG or WebP image to use a watermark."
+msgstr ""
+
+#: admin/settings-page.php:298
+msgid "Watermark"
+msgstr ""
+
+#: admin/image-watermark.php:34 admin/image-watermark.php:78
+msgid "Watermark Settings"
+msgstr ""
+
+#: admin/system-info.php:107
+msgid "Web Server"
+msgstr ""
+
+#: admin/system-info.php:275
+msgid "WEBP"
+msgstr ""
+
+#: admin/settings-page.php:109
+msgid "WebP"
+msgstr ""
+
+#: admin/settings-page.php:118
+msgid "WEBP Quality"
+msgstr ""
+
+#: admin/settings-page.php:89
+msgid ""
+"When you upload images to the site, they are automatically converted to WebP "
+"or AVIF."
+msgstr ""
+
+#: admin/settings-page.php:175
+msgid ""
+"When you upload images to your site, they will be resized automatically."
+msgstr ""
+
+#: admin/system-info.php:142
+msgid "WordPress Environment"
+msgstr ""
+
+#: admin/settings-page.php:214
+msgid ""
+"WordPress generates multiple thumbnails for each uploaded image. Choose "
+"which of these thumbnails you want to include when the images are optimized."
+msgstr ""
+
+#: admin/system-info.php:147
+msgid "WordPress Version"
+msgstr ""
+
+#: admin/licence-validation.php:200
+msgid "Your license expires on:"
+msgstr ""

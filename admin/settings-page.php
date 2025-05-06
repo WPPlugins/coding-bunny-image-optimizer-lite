@@ -4,15 +4,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-include_once plugin_dir_path(__DIR__) . '/includes/image-stats.php';
 include_once plugin_dir_path(__DIR__) . '/includes/image-convert.php';
 include_once plugin_dir_path(__DIR__) . '/includes/image-resize.php';
 
-function cbio_lite_settings_page() {
+function cbio_settings_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
 		return;
 	}
-	
+
 	$disable_right_click = get_option('cbio_disable_right_click', '0');
 
 	if ( isset( $_POST['submit'] ) ) {
@@ -23,6 +22,7 @@ function cbio_lite_settings_page() {
 		$convert_format = isset( $_POST['convert_format'] ) ? sanitize_text_field( wp_unslash( $_POST['convert_format'] ) ) : 'webp';
 		$enable_resize = isset( $_POST['enable_resize'] ) ? '1' : '0';
 		$enable_conversion = isset( $_POST['enable_conversion'] ) ? '1' : '0';
+		$enabled_image_sizes = isset( $_POST['enabled_image_sizes'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['enabled_image_sizes'] ) ) : [];
 		$delete_original = isset( $_POST['delete_original'] ) ? '1' : '0';
 		$disable_big_image_threshold = isset( $_POST['disable_big_image_threshold'] ) ? '1' : '0';
 		$disable_right_click = isset( $_POST['disable_right_click'] ) ? '1' : '0';
@@ -32,6 +32,7 @@ function cbio_lite_settings_page() {
 		update_option( 'cbio_convert_format', $convert_format );
 		update_option( 'cbio_enable_resize', $enable_resize );
 		update_option( 'cbio_enable_conversion', $enable_conversion );
+		update_option( 'cbio_enabled_image_sizes', $enabled_image_sizes );
 		update_option( 'cbio_delete_original', $delete_original );
 		update_option( 'cbio_disable_big_image_threshold', $disable_big_image_threshold );
 		update_option( 'cbio_disable_right_click', $disable_right_click );
@@ -42,25 +43,27 @@ function cbio_lite_settings_page() {
 	$convert_format = get_option( 'cbio_convert_format', 'webp' );
 	$enable_resize = get_option( 'cbio_enable_resize', '1' );
 	$enable_conversion = get_option( 'cbio_enable_conversion', '1' );
+	$enabled_image_sizes = get_option( 'cbio_enabled_image_sizes', array() );
 	$using_gd = extension_loaded( 'gd' );
 	$using_imagick = extension_loaded( 'imagick' );
-	$gd_class = $using_gd ? 'cbio-enabled-lib' : 'cbio-disabled-lib';
-	$imagick_class = $using_imagick ? 'cbio-enabled-lib' : 'cbio-disabled-lib';
-	$image_stats = cbio_lite_get_image_stats();
 	$delete_original = get_option( 'cbio_delete_original', '1' );
-	$disable_big_image_threshold = get_option( 'cbio_disable_big_image_threshold', '0' );
+	$disable_big_image_threshold = get_option( 'cbio_disable_big_image_threshold', '0' );	
 
 	?>
 
 	<div class="wrap">
-		<h1><?php esc_html_e( 'CodingBunny Image Optimizer Lite', 'coding-bunny-image-optimizer-lite' ); ?> 
-			<span>v<?php echo esc_html( CBIO_LITE_VERSION ); ?></span></h1>
+		<h1><?php esc_html_e( 'CodingBunny Image Optimizer LITE', 'coding-bunny-image-optimizer-lite' ); ?> 
+			<span>v<?php echo esc_html( CBIO_VERSION ); ?></span></h1>
 			<form method="post" action="">
 				<?php wp_nonce_field( 'coding_bunny_image_settings_update' ); ?>
 				<div class="cbio-content">
 					<div class="cbio-section">
+						<div class="cbio-header-section">
 							<h3><?php esc_html_e( 'Automatic Conversion', 'coding-bunny-image-optimizer-lite' ); ?></h3>
-							<p><?php esc_html_e( 'When you upload images to the site, they are automatically converted to WebP.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							<p>
+								<?php esc_html_e( 'When you upload images to the site, they are automatically converted to WebP or AVIF.', 'coding-bunny-image-optimizer-lite' ); ?>
+							</p>
+						</div>
 						<table class="cbio-form-table">
 							<tr valign="top">
 								<th scope="row"><label for="enable_conversion"><?php esc_html_e( 'Enable Conversion', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
@@ -70,8 +73,33 @@ function cbio_lite_settings_page() {
 										<span class="cbio-slider"></span>
 										<?php esc_html_e( 'Convert images to the selected format.', 'coding-bunny-image-optimizer-lite' ); ?>
 									</label>
+									<p class="cbio-notes"><?php esc_html_e('Set the conversion format between WebP and AVIF. Only JPEG, PNG, GIF or HEIC images will be converted.', 'coding-bunny-image-optimizer-lite'); ?></p>
 								</td>
-							</tr>			
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="convert_format"><?php esc_html_e( 'Conversion Format', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<div class="cbio-radio-button-wrapper">
+										<input type="radio" id="convert_format_webp" name="convert_format" value="webp" <?php checked( $convert_format, 'webp' ); ?> />
+										<label for="convert_format_webp" class="cbio-radio-label"><?php esc_html_e( 'WebP', 'coding-bunny-image-optimizer-lite' ); ?></label>
+										<input type="radio" id="convert_format_webp" name="convert_format" value="webp"/>
+										<label for="convert_format_webp" class="cbio-radio-label"><?php esc_html_e( 'AVIF', 'coding-bunny-image-optimizer-lite' ); ?></label>
+										<span class="cbio-pro-label">Only PRO</span>
+									</div>
+								</td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="quality_webp"><?php esc_html_e( 'WEBP Quality', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<p class="cbio-pro-label">Only PRO</p>
+								</td>
+							</tr>
+							<tr valign="top">
+								<th scope="row"><label for="quality_avif"><?php esc_html_e( 'AVIF Quality', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<p class="cbio-pro-label">Only PRO</p>
+								</td>						
+							</tr>
 							<tr valign="top">
 								<th scope="row"><label for="delete_original"><?php esc_html_e('Delete Original Images', 'coding-bunny-image-optimizer-lite'); ?></label></th>
 								<td>
@@ -86,8 +114,11 @@ function cbio_lite_settings_page() {
 						</table>						
 						<?php submit_button(esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite')); ?>
 					</div>
-					<div class="cbio-section"><h3><?php esc_html_e( 'Automatic Resizing', 'coding-bunny-image-optimizer-lite' ); ?></h3>
-							<p><?php esc_html_e( 'When you upload images to your site, they will be resized automatically.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+					<div class="cbio-section">
+						<h3><?php esc_html_e( 'Automatic Resizing', 'coding-bunny-image-optimizer-lite' ); ?></h3>
+						<p>
+							<?php esc_html_e( 'When you upload images to your site, they will be resized automatically.', 'coding-bunny-image-optimizer-lite' ); ?>
+						</p>
 						<table class="cbio-form-table">
 							<tr valign="top">
 								<th scope="row"><label for="enable_resize"><?php esc_html_e( 'Enable Resizing', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
@@ -119,62 +150,68 @@ function cbio_lite_settings_page() {
 									<p class="cbio-notes"><?php esc_html_e('As of WordPress 5.3, large uploaded images are resized to a maximum width and height of 2560px. If larger images are desired, enable this setting.', 'coding-bunny-image-optimizer-lite'); ?></p>
 								</td>
 							</tr>
-							<tr valign="top">
-								<th scope="row"><label for="disable_right_click"><?php esc_html_e( 'Image Protection', 'coding-bunny-image-optimizer' ); ?></label></th>
-								<td>
-									<label class="cbio-toggle-label">
-										<input type="checkbox" class="cbio-toggle" id="disable_right_click" name="disable_right_click" value="1" <?php checked( $disable_right_click, '1' ); ?> />
-										<span class="cbio-slider"></span>
-										<?php esc_html_e( 'Disable right-click context menu on images.', 'coding-bunny-image-optimizer' ); ?>
-									</label>
-									<p class="cbio-notes"><?php esc_html_e('This option prevents context menu (right-click) and dragging images onto the page.', 'coding-bunny-image-optimizer'); ?></p>
-								</td>
-							</tr>
 						</table>					
 						<?php submit_button(esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite')); ?>
 					</div>
 					<div class="cbio-section">
-							<h3><?php esc_html_e('System Info', 'coding-bunny-image-optimizer-lite'); ?></h3>
-							<p><?php esc_html_e('Shows installed PHP modules and statistics on library images.', 'coding-bunny-image-optimizer-lite'); ?></p>
+						<h3><?php esc_html_e( 'Default Image Sizes', 'coding-bunny-image-optimizer-lite' ); ?></h3>
+						<p>
+							<?php esc_html_e( 'WordPress generates multiple thumbnails for each uploaded image. Choose which of these thumbnails you want to include when the images are optimized.', 'coding-bunny-image-optimizer-lite' ); ?>
+						</p>
 						<table class="cbio-form-table">
 							<tr valign="top">
-								<th scope="row"><label for="php-modules"><?php esc_html_e('PHP Modules:', 'coding-bunny-image-optimizer-lite'); ?></label></th>
+								<th scope="row"><?php esc_html_e( 'Image size', 'coding-bunny-image-optimizer-lite' ); ?></th>
 								<td>
-									<span class="cbio-php-module-label <?php echo esc_attr($gd_class); ?>">GD</span>
-									<span class="cbio-php-module-label <?php echo esc_attr($imagick_class); ?>">Imagick</span>
+									<p class="cbio-pro-label">Only PRO</p>
 								</td>
 							</tr>
 						</table>
+						<?php submit_button(esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite')); ?>
+					</div>
+					<div class="cbio-section">
+						<h3><?php esc_html_e( 'More Options', 'coding-bunny-image-optimizer-lite' ); ?></h3>
+						<p>
+							<?php esc_html_e( 'Enable more options.', 'coding-bunny-image-optimizer-lite' ); ?>
+						</p>
 						<table class="cbio-form-table">
 							<tr valign="top">
-								<th scope="row"><?php esc_html_e('Images Optimised:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html(number_format($image_stats['optimized_percentage'], 2)); ?>%</td>
-								<th scope="row"><?php esc_html_e('Total Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['total_count']); ?></td>
-								<th scope="row"><?php esc_html_e('Total Size:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html(number_format($image_stats['total_size'], 2)); ?> MB</td>
+								<th scope="row"><label for="show_bulk_toolbar"><?php esc_html_e( 'Bulk Image Optimization', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<p class="cbio-pro-label">Only PRO</p>
+								</td>
 							</tr>
 							<tr valign="top">
-								<th scope="row"><?php esc_html_e('JPEG Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['image_counts']['jpeg']); ?></td>
-								<th scope="row"><?php esc_html_e('PNG Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['image_counts']['png']); ?></td>
-								<th scope="row"><?php esc_html_e('GIF Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['image_counts']['gif']); ?></td>
+								<th scope="row"><label for="batch_size"><?php esc_html_e( 'Images Batch Size', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<p class="cbio-pro-label">Only PRO</p>
+								</td>
+							</tr>			
+							<tr valign="top">
+								<th scope="row"><label for="disable_right_click"><?php esc_html_e( 'Image Protection', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<label class="cbio-toggle-label">
+										<input type="checkbox" class="cbio-toggle" id="disable_right_click" name="disable_right_click" value="1" <?php checked( $disable_right_click, '1' ); ?> />
+										<span class="cbio-slider"></span>
+										<?php esc_html_e( 'Disable right-click context menu on images.', 'coding-bunny-image-optimizer-lite' ); ?>
+									</label>
+									<p class="cbio-notes"><?php esc_html_e('This option prevents context menu (right-click) and dragging images onto the page.', 'coding-bunny-image-optimizer-lite'); ?></p>
+								</td>
 							</tr>
 							<tr valign="top">
-								<th scope="row"><?php esc_html_e('SVG Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['image_counts']['svg']); ?></td>
-								<th scope="row"><?php esc_html_e('WEBP Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['image_counts']['webp']); ?></td>
-								<th scope="row"><?php esc_html_e('AVIF Images:', 'coding-bunny-image-optimizer-lite'); ?></th>
-								<td><?php echo esc_html($image_stats['image_counts']['avif']); ?></td>
+								<th scope="row"><label for="watermark"><?php esc_html_e( 'Watermark', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<p class="cbio-pro-label">Only PRO</p>
+								</td>
+							</tr>					
+							<tr valign="top">
+								<th scope="row"><label for="toggle-unused-images"><?php esc_html_e( 'Unused Images Finder', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
+								<td>
+									<p class="cbio-pro-label">Only PRO</p>
+								</td>
 							</tr>
 						</table>
-						<p>
-							<a href="<?php echo esc_url(admin_url('upload.php')); ?>" class="button"><?php esc_html_e('Go to Media Library', 'coding-bunny-image-optimizer-lite'); ?></a>
-						</p>	
-					</div>
+						<?php submit_button(esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite')); ?>
+					</div>		
 				</div>
 			</form>
 			<p>
@@ -187,4 +224,4 @@ function cbio_lite_settings_page() {
 			</p>
 		</div>
 		<?php
-}
+	}
