@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 1.6.2
+Stable tag: 1.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,10 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 = Changelog =
+
+1.6.3: 2025-06-13
+Improvement: Added option to enable/disable logs.
+Improvement: Image statistics are now updated only manually to avoid slowdowns in sites with many images.
 
 1.6.2: 2025-05-29
 Fix: Fixed problem with Watermark Javascript (PRO version).
