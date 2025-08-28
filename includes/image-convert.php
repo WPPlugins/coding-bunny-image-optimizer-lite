@@ -4,19 +4,18 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-require_once plugin_dir_path( __FILE__ ) . 'image-log.php';
+require_once plugin_dir_path( __DIR__ ) . '/includes/image-exif.php';
 
 function cbio_convert_images($file_path, $output_path, $format) {
     try {
         if (!file_exists($file_path) || !is_readable($file_path)) {
-            cbio_add_log_entry("Error: Invalid file path: {$file_path}");
             return false;
         }
 
-        $quality_webp = get_option('cbio_quality_webp', 80);
-        $quality_avif = get_option('cbio_quality_avif', 80);
-        $quality_webp_png = get_option('cbio_quality_webp_png', 85);
-        $quality_avif_png = get_option('cbio_quality_avif_png', 65);
+        $quality_webp      = get_option('cbio_quality_webp', 80);
+        $quality_avif      = get_option('cbio_quality_avif', 80);
+        $quality_webp_png  = get_option('cbio_quality_webp_png', 85);
+        $quality_avif_png  = get_option('cbio_quality_avif_png', 65);
 
         $is_transparent = false;
         $image_info = getimagesize($file_path);
@@ -30,7 +29,6 @@ function cbio_convert_images($file_path, $output_path, $format) {
 
         if (extension_loaded('imagick')) {
             $imagick = new Imagick($file_path);
-            $profiles = $imagick->getImageProfiles("icc", true);
 
             if ($format === 'webp') {
                 $imagick->setOption('webp:method', '6');
@@ -43,19 +41,14 @@ function cbio_convert_images($file_path, $output_path, $format) {
             }
 
             $imagick->setImageFormat($format);
-
-            if (!empty($profiles)) {
-                $imagick->profileImage("icc", $profiles['icc']);
-            }
-
             $result = $imagick->writeImage($output_path);
             $imagick->clear();
             $imagick->destroy();
 
             if ($result) {
-                cbio_add_log_entry("Image '" . basename($file_path) . "' successfully converted to " . strtoupper($format) . " using Imagick.");
-            } else {
-                cbio_add_log_entry("Error: Failed to convert '" . basename($file_path) . "' to " . strtoupper($format) . " using Imagick.");
+                if (get_option('cbio_remove_metadata', '0') === '1' && extension_loaded('imagick')) {
+                    cbio_remove_image_metadata($output_path);
+                }
             }
 
             return $result;
@@ -74,17 +67,15 @@ function cbio_convert_images($file_path, $output_path, $format) {
                     $image = imagecreatefromgif($file_path);
                     break;
                 default:
-                    cbio_add_log_entry("Error: Unsupported image type for GD conversion: " . $image_info[2]);
                     return false;
             }
 
             if (!$image) {
-                cbio_add_log_entry("Error: Failed to create image resource from: {$file_path}");
                 return false;
             }
 
             $result = false;
-            if ($format === 'webp') {
+            if ($format === 'webp' && function_exists('imagewebp')) {
                 $result = imagewebp($image, $output_path, $is_transparent ? $quality_webp_png : $quality_webp);
             } elseif ($format === 'avif' && function_exists('imageavif')) {
                 $result = imageavif($image, $output_path, $is_transparent ? $quality_avif_png : $quality_avif);
@@ -92,19 +83,11 @@ function cbio_convert_images($file_path, $output_path, $format) {
 
             imagedestroy($image);
 
-            if ($result) {
-                cbio_add_log_entry("Image '" . basename($file_path) . "' successfully converted to " . strtoupper($format) . " using GD.");
-            } else {
-                cbio_add_log_entry("Error: Failed to convert '" . basename($file_path) . "' to " . strtoupper($format) . " using GD.");
-            }
-
             return $result;
         }
 
-        cbio_add_log_entry("Error: No image processing library (Imagick or GD) is available for conversion.");
         return false;
     } catch (Exception $e) {
-        cbio_add_log_entry("Error in cbio_convert_images: " . $e->getMessage());
         return false;
     }
 }
@@ -115,9 +98,9 @@ function cbio_convert_image($upload) {
         return $upload;
     }
 
-    $convert_format = get_option('cbio_convert_format', 'webp');
-    $delete_original = get_option('cbio_delete_original', '0');
-    $supported_types = ['image/jpeg', 'image/png', 'image/gif', 'image/heic'];
+    $convert_format   = get_option('cbio_convert_format', 'webp');
+    $delete_original  = get_option('cbio_delete_original', '0');
+    $supported_types  = ['image/jpeg', 'image/png', 'image/gif', 'image/heic'];
 
     if ($convert_format && isset($upload['type']) && in_array($upload['type'], $supported_types)) {
         $file_path = $upload['file'];
@@ -125,7 +108,6 @@ function cbio_convert_image($upload) {
         $extension = strtolower(pathinfo($file_path, PATHINFO_EXTENSION));
 
         if ($extension === $convert_format) {
-            cbio_add_log_entry("Image '{$file_name}' is already in {$convert_format} format - skipping conversion during upload.");
             return $upload;
         }
 
@@ -138,14 +120,10 @@ function cbio_convert_image($upload) {
                 $upload['url'] = str_replace(basename($upload['url']), basename($output_path), $upload['url']);
                 $upload['type'] = 'image/' . $convert_format;
 
-                if ($delete_original === '1' && wp_delete_file($file_path)) {
-                    cbio_add_log_entry("Deleted original file '{$file_name}' after conversion.");
+                if ($delete_original === '1' && file_exists($file_path)) {
+                    wp_delete_file($file_path);
                 }
-            } else {
-                cbio_add_log_entry("Error: Failed to convert '{$file_name}' during upload - keeping original file.");
             }
-        } else {
-            cbio_add_log_entry("Error: No image processing libraries available - skipping conversion of '{$file_name}'.");
         }
     }
 

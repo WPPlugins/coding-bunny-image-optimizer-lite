@@ -4,7 +4,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function cbio_resize_image( $file ) {
+add_filter('wp_image_editors', function($editors) {
+	if (class_exists('Imagick')) {
+		return ['WP_Image_Editor_Imagick', 'WP_Image_Editor_GD'];
+	}
+	return $editors;
+});
+
+function cbio_handle_upload_resize($file) {
 	static $options_cache = null;
 	static $image_extensions = array( 'jpg', 'jpeg', 'png', 'gif', 'webp', 'avif' );
 
@@ -14,41 +21,38 @@ function cbio_resize_image( $file ) {
 		return $file;
 	}
 
-	$image_info = cbio_get_image_info( $file );
+	if (isset($file['file'])) {
+		$attachment_id = cbio_get_attachment_id_by_path($file['file']);
+		if ($attachment_id && get_post_meta($attachment_id, '_cbio_resized', true)) {
+			return $file;
+		}
+	}
 
-	if ( ! $image_info || cbio_image_within_limits( $image_info, $options_cache, 2 ) ) {
+	$image_info = cbio_get_image_info( $file );
+	if ( ! $image_info ) {
+		return $file;
+	}
+
+	$new_dimensions = cbio_calculate_new_dimensions( $image_info, $options_cache );
+	if ($new_dimensions['width'] == $image_info['width'] && $new_dimensions['height'] == $image_info['height']) {
 		return $file;
 	}
 
 	$resized_file = cbio_resize_and_save_image( $file, $image_info, $options_cache );
 
-	return $resized_file ?? $file;
-}
-
-function cbio_get_resize_options() {
-	$options = array(
-		'enable_resize' => get_option( 'cbio_enable_resize', '1' ),
-		'max_width'     => (int) get_option( 'cbio_max_width', 1000 ),
-		'max_height'    => (int) get_option( 'cbio_max_height', 1000 ),
-	);
-
-	return apply_filters( 'cbio_resize_options_cache', $options );
-}
-
-function cbio_should_resize( $file, $options_cache, $image_extensions ) {
-	if ( $options_cache['enable_resize'] !== '1' || ! file_exists( $file['file'] ) ) {
-		return false;
+	$attachment_id = cbio_get_attachment_id_by_path($file['file']);
+	if ($attachment_id) {
+		update_post_meta($attachment_id, '_cbio_resized', 1);
 	}
 
-	$file_ext = strtolower( pathinfo( $file['file'], PATHINFO_EXTENSION ) );
-	return in_array( $file_ext, $image_extensions, true );
+	return $resized_file ?? $file;
 }
+add_filter( 'wp_handle_upload', 'cbio_handle_upload_resize' );
 
 function cbio_get_image_info( $file ) {
 	static $file_info_cache = array();
 
 	$file_path = $file['file'];
-	$file_name = basename( $file_path );
 	$file_hash = md5( $file_path );
 
 	if ( isset( $file_info_cache[ $file_hash ] ) ) {
@@ -56,9 +60,7 @@ function cbio_get_image_info( $file ) {
 	}
 
 	$image_size = @getimagesize( $file_path );
-
 	if ( !$image_size ) {
-		cbio_add_log_entry( sprintf( 'Unable to get dimensions for file: %s', $file_name ) );
 		$file_info_cache[ $file_hash ] = false;
 		return false;
 	}
@@ -68,49 +70,58 @@ function cbio_get_image_info( $file ) {
 		'height' => $image_size[1],
 	);
 
-	if ( count( $file_info_cache ) > 50 ) {
+	if ( count( $file_info_cache ) > 500 ) {
 		array_shift( $file_info_cache );
 	}
 
 	return $file_info_cache[ $file_hash ];
 }
 
-function cbio_image_within_limits( $image_info, $options_cache, $tolerance = 0 ) {
+function cbio_image_within_limits( $image_info, $options_cache, $tolerance = 5 ) {
 	return $image_info['width'] <= ($options_cache['max_width'] + $tolerance) && $image_info['height'] <= ($options_cache['max_height'] + $tolerance);
+}
+
+function cbio_get_resize_options() {
+	$options = array(
+		'enable_resize' => get_option( 'cbio_enable_resize', '1' ),
+		'max_width'     => (int) get_option( 'cbio_max_width', 1000 ),
+		'max_height'    => (int) get_option( 'cbio_max_height', 1000 ),
+	);
+	return apply_filters( 'cbio_resize_options_cache', $options );
+}
+
+function cbio_should_resize( $file, $options_cache, $image_extensions ) {
+	if ( $options_cache['enable_resize'] !== '1' || ! file_exists( $file['file'] ) ) {
+		return false;
+	}
+	$file_ext = strtolower( pathinfo( $file['file'], PATHINFO_EXTENSION ) );
+	$result = in_array( $file_ext, $image_extensions, true );
+	return $result;
 }
 
 function cbio_resize_and_save_image( $file, $image_info, $options_cache ) {
 	$new_dimensions = cbio_calculate_new_dimensions( $image_info, $options_cache );
 	$file_path = $file['file'];
-	$file_name = basename( $file_path );
 
 	$image_editor = wp_get_image_editor( $file_path );
 	if ( is_wp_error( $image_editor ) ) {
-		cbio_add_log_entry( sprintf( 'Unable to create editor for file: %s', $file_name ) );
 		return false;
 	}
 
 	$result = $image_editor->resize( $new_dimensions['width'], $new_dimensions['height'], false );
-
 	if ( is_wp_error( $result ) ) {
-		cbio_add_log_entry( sprintf( 'Failed to resize image: %s', $file_name ) );
 		return false;
 	}
 
 	$saved = $image_editor->save( $file_path );
-
 	if ( is_wp_error( $saved ) ) {
-		cbio_add_log_entry( sprintf( 'Failed to save resized image: %s', $file_name ) );
 		return false;
 	}
 
-	// PATCH: aggiorna dimensione e mime type dopo resize per evitare corruzione
 	$file['size'] = filesize( $file_path );
 	if ( isset( $saved['mime-type'] ) ) {
 		$file['type'] = $saved['mime-type'];
 	}
-
-	cbio_add_log_entry( sprintf( 'Image %s successfully resized to %dx%d pixels.', $file_name, $new_dimensions['width'], $new_dimensions['height'] ) );
 
 	return $file;
 }
@@ -134,33 +145,21 @@ function cbio_calculate_new_dimensions( $image_info, $options_cache ) {
 	);
 }
 
-add_filter( 'wp_handle_upload', 'cbio_resize_image' );
-
-function cbio_add_admin_notice( $message, $type = 'error' ) {
-	static $notices = array();
-
-	$message_hash = md5( $message );
-	if ( in_array( $message_hash, $notices, true ) ) {
-		return;
-	}
-
-	$notices[] = $message_hash;
-
-	add_action( 'admin_notices', function() use ( $message, $type ) {
-		printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $type ), wp_kses_post( $message ) );
-	});
+function cbio_get_attachment_id_by_path($file_path) {
+	global $wpdb;
+	$meta_value = ltrim(str_replace(wp_get_upload_dir()['basedir'], '', $file_path), '/');
+	$attachment_id = $wpdb->get_var($wpdb->prepare(
+		"SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1",
+		$meta_value
+	));
+	return $attachment_id ? intval($attachment_id) : 0;
 }
-
-add_filter( 'wp_handle_upload', 'cbio_resize_image' );
 
 function cbio_disable_big_image_threshold( $threshold ) {
     $disable_big_image_threshold = get_option( 'cbio_disable_big_image_threshold', '0' );
-
     if ( $disable_big_image_threshold === '1' ) {
         return false;
     }
-
     return $threshold;
 }
-
 add_filter( 'big_image_size_threshold', 'cbio_disable_big_image_threshold' );

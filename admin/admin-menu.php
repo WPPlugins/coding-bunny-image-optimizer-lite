@@ -17,22 +17,13 @@ function cbio_menu() {
 	
 	add_submenu_page(
 		'coding-bunny-image-optimizer-lite',
-		esc_html__( 'Settings', 'coding-bunny-image-optimizer-lite' ),
-		esc_html__( 'Settings', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Optimize', 'coding-bunny-image-optimizer-lite' ),
 		'manage_options',
 		'coding-bunny-image-optimizer-lite',
 		'cbio_settings_page'
 	);
-	
-	add_submenu_page(
-		'coding-bunny-image-optimizer-lite',
-		esc_html__( 'Image Optimizer Logs', 'coding-bunny-image-optimizer-lite' ),
-		esc_html__( 'Logs', 'coding-bunny-image-optimizer-lite' ),
-		'manage_options',
-		'cbio-image-log',
-		'cbio_render_image_log_page'
-	);
-	
+		
 	add_submenu_page(
 		'coding-bunny-image-optimizer-lite',
 		esc_html__( 'System Information', 'coding-bunny-image-optimizer-lite' ),
@@ -43,3 +34,28 @@ function cbio_menu() {
 	);
 }
 add_action( 'admin_menu', 'cbio_menu' );
+
+function cbio_reorder_submenus() {
+    global $submenu;
+    if (isset($submenu['coding-bunny-image-optimizer-lite'])) {
+        $ordine = array(
+            'coding-bunny-image-optimizer-lite',
+			'cbio-system-info',
+        );
+        $nuovo_submenu = array();
+        foreach ($ordine as $slug) {
+            foreach ($submenu['coding-bunny-image-optimizer-lite'] as $item) {
+                if ($item[2] === $slug) {
+                    $nuovo_submenu[] = $item;
+                }
+            }
+        }
+        foreach ($submenu['coding-bunny-image-optimizer-lite'] as $item) {
+            if (!in_array($item[2], $ordine, true)) {
+                $nuovo_submenu[] = $item;
+            }
+        }
+        $submenu['coding-bunny-image-optimizer-lite'] = $nuovo_submenu;
+    }
+}
+add_action('admin_menu', 'cbio_reorder_submenus', 999);
