@@ -105,6 +105,40 @@ function cbio_settings_page() {
 								</td>
 							</tr>
 							<tr valign="top">
+								<th scope="row">
+									<label for="convert_method_server"><?php esc_html_e('Conversion Engine', 'coding-bunny-image-optimizer'); ?></label>
+								</th>
+								<td>
+									<div class="cbio-radio-button-wrapper">
+										<input type="radio" id="convert_method_server" name="convert_method" value="server" <?php checked( $convert_method, 'server' ); ?> />
+										<label for="convert_method_server" class="cbio-radio-label">
+											<?php esc_html_e('Server', 'coding-bunny-image-optimizer'); ?>
+										</label>
+									</div>
+									<div class="cbio-radio-button-wrapper">
+										<input type="radio" id="convert_method_browser" name="convert_method" value="browser" <?php checked( $convert_method, 'browser' ); ?> />
+										<label for="convert_method_browser" class="cbio-radio-label">
+											<?php esc_html_e('Browser', 'coding-bunny-image-optimizer'); ?>
+										</label>
+									</div>
+									<p class="cbio-notes">
+										<?php esc_html_e('Choose whether to automatically convert images via server or browser.', 'coding-bunny-image-optimizer'); ?>
+									</p>
+								</td>													
+							</tr>
+							<tr valign="top">
+								<td colspan="2">
+									<div class="cbio-info">
+										<strong><?php esc_html_e('INFO:', 'coding-bunny-image-optimizer'); ?></strong>
+										<?php esc_html_e('Browser mode reduces the load on the server, but requires that the browser supports conversion to WebP. Currently supported browsers are: Chrome, Firefox, Edge, and Opera.' , 'coding-bunny-image-optimizer'); ?>
+									</div>
+									<div class="cbio-warning">
+										<strong><?php esc_html_e('WARNING:', 'coding-bunny-image-optimizer'); ?></strong>
+										<?php esc_html_e('Browser conversion works only when you upload new images. To convert the ones already in your library, please use the server mode.' , 'coding-bunny-image-optimizer'); ?>
+									</div>
+								</td>
+							</tr>
+							<tr valign="top">
 								<th scope="row"><label for="convert_format"><?php esc_html_e( 'Conversion Format', 'coding-bunny-image-optimizer-lite' ); ?></label></th>
 								<td>
 									<div class="cbio-radio-button-wrapper">
@@ -231,4 +265,55 @@ add_action('admin_enqueue_scripts', function($hook) {
 			'delete_original'     => get_option('cbio_delete_original', '0'),
 			]);
 		}
+	});
+	
+	add_action('admin_enqueue_scripts', function($hook){
+		$convert_method = get_option('cbio_convert_method', 'server');
+		if ( $convert_method !== 'browser' ) {
+			return;
+		}
+
+		$allowed = array('upload.php','media-new.php','post.php','post-new.php');
+		if ( ! in_array($hook, $allowed, true) ) {
+			return;
+		}
+
+		$plugin_dir = plugin_dir_path(__DIR__);
+		$js_file_path = $plugin_dir . 'assets/js/browser-convert.js';
+
+		if ( ! file_exists($js_file_path) ) {
+			error_log('[CBIO] browser-convert.js non trovato in: ' . $js_file_path);
+			return;
+		}
+
+		$js_file_url = plugin_dir_url(__DIR__) . 'assets/js/browser-convert.js';
+
+		wp_enqueue_script(
+		'cbio-browser-convert',
+		$js_file_url,
+		array('jquery', 'plupload-all', 'media-views'),
+		filemtime($js_file_path),
+		true
+	);
+
+	$format            = get_option('cbio_convert_format', 'webp');
+	$quality_webp      = (int) get_option('cbio_quality_webp', 80);
+	$quality_avif      = (int) get_option('cbio_quality_avif', 80);
+	$enable_conversion = get_option('cbio_enable_conversion', '1');
+
+	wp_localize_script('cbio-browser-convert', 'cbioBrowserConvertData', array(
+		'method'            => $convert_method,
+		'format'            => $format,
+		'quality_webp'      => $quality_webp,
+		'quality_avif'      => $quality_avif,
+		'enable_conversion' => $enable_conversion,
+		'fallback_server'   => true,
+		'i18n'              => array(
+			'preparing'   => __('Preparing images...', 'coding-bunny-image-optimizer'),
+			'converted'   => __('Converted in browser', 'coding-bunny-image-optimizer'),
+			'skipped'     => __('Skipped (not convertible)', 'coding-bunny-image-optimizer'),
+			'failed'      => __('Browser conversion failed, using original.', 'coding-bunny-image-optimizer'),
+			'unsupported' => __('Format not supported in this browser, using original.', 'coding-bunny-image-optimizer'),
+		),
+	));
 	});

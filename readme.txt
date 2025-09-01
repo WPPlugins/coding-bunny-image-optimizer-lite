@@ -3,11 +3,11 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Image Optimizer Lite is a WordPress plugin that optimizes, converts images to WebP on upload, and resizes them to specified dimensions.
+Image Optimizer Lite is a WordPress plugin that optimizes, converts images to WebP or AVIF on upload, and resizes them to specified dimensions.
 
 == Description ==
 
@@ -15,6 +15,7 @@ CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plu
 
 = Features =
 
+* New conversion method via browser to avoid using server resources.
 * Automatic image optimization upon upload
 * Conversion to WebP and AVIF format
 * Automatic image resizing
@@ -40,7 +41,7 @@ CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plu
 
 The plugin is simple to install:
 
- * Download coding-bunny-image-optimizer.zip
+ * Download coding-bunny-image-optimizer-lite.zip
  * Unzip
  * Upload coding-bunny-image-optimizer directory to your /wp-content/plugins directory
  * Go to the plugin menu page and activate the plugin
@@ -57,6 +58,11 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 == Changelog ==
+
+= 2.2.0: 2025-09-01 =
+* Added the ability to convert new images to WebP via browser.
+* Added Watermark Preview (PRO version).
+* Added Padding option to the Watermark settings page (PRO version).
 
 = 2.1.0: 2025-08-28 =
 * Added Alt Text Template (PRO version).
