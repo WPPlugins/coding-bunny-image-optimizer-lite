@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 2.2.0
+Stable tag: 2.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,14 +59,22 @@ You can set the maximum width and height for image resizing in the plugin settin
 
 == Changelog ==
 
+= 2.3.1: 2025-09-04 =
+* Fix: Plugin update system modified. Automatic update removed (PRO version).
+* Fix: Fixed a problem with convert method settings (FREE version).
+
+= 2.3.0: 2025-09-03 =
+* New: Added Missing Images finder: find missing images that are linked to content but not present in the uploads folder (PRO version).
+* Improvement: Added Watermark Preview (PRO version).
+
 = 2.2.0: 2025-09-01 =
-* Added the ability to convert new images to WebP via browser.
-* Added Watermark Preview (PRO version).
-* Added Padding option to the Watermark settings page (PRO version).
+* New: Added the ability to convert new images to WebP via browser.
+* New: Added Watermark Preview (PRO version).
+* New: Added Padding option to the Watermark settings page (PRO version).
 
 = 2.1.0: 2025-08-28 =
-* Added Alt Text Template (PRO version).
-* Added Force Overwrite Existing Alt Text (PRO version).
+* New: Added Alt Text Template (PRO version).
+* New: Added Force Overwrite Existing Alt Text (PRO version).
 
 = 2.0.0: 2025-08-25 =
 * New: Text Watermark added (PRO version).

@@ -24,17 +24,19 @@ function cbio_settings_page() {
 		$current_tab = isset($_POST['tab']) ? sanitize_text_field(wp_unslash($_POST['tab'])) : $active_tab;
 
 		if ($current_tab === 'conversion') {
-			$convert_format           = isset( $_POST['convert_format'] ) ? sanitize_text_field( wp_unslash( $_POST['convert_format'] ) ) : 'webp';
-			$enable_conversion        = isset( $_POST['enable_conversion'] ) ? '1' : '0';
-			$delete_original          = isset( $_POST['delete_original'] ) ? '1' : '0';
+		    $convert_format           = isset( $_POST['convert_format'] ) ? sanitize_text_field( wp_unslash( $_POST['convert_format'] ) ) : 'webp';
+		    $enable_conversion        = isset( $_POST['enable_conversion'] ) ? '1' : '0';
+		    $delete_original          = isset( $_POST['delete_original'] ) ? '1' : '0';
+		    $convert_method           = isset( $_POST['convert_method'] ) ? sanitize_text_field( wp_unslash( $_POST['convert_method'] ) ) : 'server';
 
-			if ( ! $licence_active ) {
-				$remove_metadata   = '0';
-			}
+		    if ( ! $licence_active ) {
+		        $remove_metadata   = '0';
+		    }
 
-			update_option( 'cbio_convert_format', $convert_format );
-			update_option( 'cbio_enable_conversion', $enable_conversion );
-			update_option( 'cbio_delete_original', $delete_original );
+		    update_option( 'cbio_convert_format', $convert_format );
+		    update_option( 'cbio_enable_conversion', $enable_conversion );
+		    update_option( 'cbio_delete_original', $delete_original );
+		    update_option( 'cbio_convert_method', $convert_method );
 		}
 		elseif ($current_tab === 'resizing') {
 			$max_width                = isset( $_POST['max_width'] ) ? absint( $_POST['max_width'] ) : 1000;
