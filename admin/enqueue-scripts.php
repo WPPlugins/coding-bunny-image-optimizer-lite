@@ -1,41 +1,40 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) { exit; }
 
-if ( ! defined( 'ABSPATH' ) ) {
-	exit;
-}
-
-function cbio_styles() {
-	$screen = get_current_screen();
-
-	if ( ! $screen ) {
+function cbio_enqueue_admin_assets( $hook ) {
+	if ( ! defined( 'CBIO_PLUGIN_FILE' ) ) {
 		return;
 	}
-	$page = isset( $_GET['page'] ) ? sanitize_text_field( $_GET['page'] ) : '';
 
-	$allowed_pages = [
+	$allowed_pages = array(
 		'coding-bunny-image-optimizer-lite',
 		'cbio-system-info',
-	];
+	);
 
-	if ( in_array( $page, $allowed_pages, true ) ) {
-
-		$css_file = plugin_dir_path( __FILE__ ) . '../assets/css/styles.css';
-		if ( file_exists( $css_file ) ) {
-			$version = filemtime( $css_file );
-			wp_enqueue_style( 'coding-bunny-admin-styles', plugin_dir_url( __FILE__ ) . '../assets/css/styles.css', [], $version );
-		}
-
-		$js_file = plugin_dir_path( __FILE__ ) . '../assets/js/scripts.js';
-		if ( file_exists( $js_file ) ) {
-			$version = filemtime( $js_file );
-			wp_enqueue_script( 'coding-bunny-admin-script', plugin_dir_url( __FILE__ ) . '../assets/js/scripts.js', [], $version, true );
-		}
-		
-		$watermark_js = plugin_dir_path( __FILE__ ) . '../assets/js/watermark.js';
-		if ( file_exists( $watermark_js ) ) {
-			$version = filemtime( $watermark_js );
-			wp_enqueue_script( 'coding-bunny-watermark-script', plugin_dir_url( __FILE__ ) . '../assets/js/watermark.js', [ 'jquery' ], $version, true );
-		}
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore 
+	if ( ! in_array( $page, $allowed_pages, true ) ) {
+		return;
 	}
+
+	$plugin_root = dirname( __DIR__ );
+	$assets_dir  = $plugin_root . '/assets';
+	$assets_url  = plugin_dir_url( CBIO_PLUGIN_FILE ) . 'assets';
+
+	$load = static function( $type, $handle, $relative, $deps = array(), $in_footer = true ) use ( $assets_dir, $assets_url ) {
+		$file = $assets_dir . '/' . $relative;
+		if ( ! file_exists( $file ) ) {
+			return;
+		}
+		$version = (string) filemtime( $file );
+		$url     = $assets_url . '/' . $relative;
+		if ( $type === 'style' ) {
+			wp_enqueue_style( $handle, $url, $deps, $version );
+		} else {
+			wp_enqueue_script( $handle, $url, $deps, $version, $in_footer );
+		}
+	};
+
+	$load( 'style',  'coding-bunny-admin-styles',     'css/styles.css' );
+	$load( 'script', 'coding-bunny-admin-script',     'js/scripts.js', array( 'jquery' ) );
 }
-add_action( 'admin_enqueue_scripts', 'cbio_styles' );
+add_action( 'admin_enqueue_scripts', 'cbio_enqueue_admin_assets' );

@@ -90,38 +90,38 @@ function cbio_system_info_page() {
 	?>
 
 	<div class="wrap">
-		<h1><?php esc_html_e( 'CodingBunny Image Optimizer LITE', 'coding-bunny-image-optimizer-lite-lite' ); ?> 
+		<h1><?php esc_html_e( 'CodingBunny Image Optimizer LITE', 'coding-bunny-image-optimizer-lite' ); ?> 
 			<span>v<?php echo defined('CBIO_LITE_VERSION') ? esc_html( CBIO_LITE_VERSION ) : ''; ?></span>
 		</h1>
 
 		<div class="cbio-content-info">
 			<div class="cbio-section">
 				<div class="cbio-header-section">
-					<h3><?php esc_html_e('System Information', 'coding-bunny-image-optimizer-lite-lite'); ?></h3>
-					<p><?php esc_html_e('Technical information about your WordPress installation and server environment.', 'coding-bunny-image-optimizer-lite-lite'); ?></p>
+					<h3><?php esc_html_e('System Information', 'coding-bunny-image-optimizer-lite'); ?></h3>
+					<p><?php esc_html_e('Technical information about your WordPress installation and server environment.', 'coding-bunny-image-optimizer-lite'); ?></p>
 				</div>
 
 				<table class="widefat" cellspacing="0">
 					<thead>
 						<tr>
-							<th colspan="2"><?php esc_html_e('Server Environment', 'coding-bunny-image-optimizer-lite-lite'); ?></th>
+							<th colspan="2"><?php esc_html_e('Server Environment', 'coding-bunny-image-optimizer-lite'); ?></th>
 						</tr>
 					</thead>
 					<tbody>
-						<tr><td><?php esc_html_e('Home URL', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($home_url); ?></td></tr>
-						<tr><td><?php esc_html_e('Server Name', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($server_name); ?></td></tr>
-						<tr><td><?php esc_html_e('Web Server', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($web_server); ?></td></tr>
-						<tr><td><?php esc_html_e('PHP Version', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html(phpversion()); ?></td></tr>
-						<tr><td><?php esc_html_e('Memory Limit', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($memory_limit); ?></td></tr>
-						<tr><td><?php esc_html_e('Current Memory Usage', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($memory_usage); ?></td></tr>
-						<tr><td><?php esc_html_e('Peak Memory Usage', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($memory_peak); ?></td></tr>
+						<tr><td><?php esc_html_e('Home URL', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($home_url); ?></td></tr>
+						<tr><td><?php esc_html_e('Server Name', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($server_name); ?></td></tr>
+						<tr><td><?php esc_html_e('Web Server', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($web_server); ?></td></tr>
+						<tr><td><?php esc_html_e('PHP Version', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html(phpversion()); ?></td></tr>
+						<tr><td><?php esc_html_e('Memory Limit', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($memory_limit); ?></td></tr>
+						<tr><td><?php esc_html_e('Current Memory Usage', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($memory_usage); ?></td></tr>
+						<tr><td><?php esc_html_e('Peak Memory Usage', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($memory_peak); ?></td></tr>
 						<tr>
-							<td><?php esc_html_e('Rewrite Rules Test', 'coding-bunny-image-optimizer-lite-lite'); ?></td>
+							<td><?php esc_html_e('Rewrite Rules Test', 'coding-bunny-image-optimizer-lite'); ?></td>
 							<td>
 								<?php if ($rewrite_rules_status): ?>
-									<span><?php esc_html_e('Success', 'coding-bunny-image-optimizer-lite-lite'); ?></span>
+									<span><?php esc_html_e('Success', 'coding-bunny-image-optimizer-lite'); ?></span>
 								<?php else: ?>
-									<span><?php esc_html_e('Failed', 'coding-bunny-image-optimizer-lite-lite'); ?><?php if($rewrite_rules_message) echo ' (' . esc_html($rewrite_rules_message) . ')'; ?></span>
+									<span><?php esc_html_e('Failed', 'coding-bunny-image-optimizer-lite'); ?><?php if($rewrite_rules_message) echo ' (' . esc_html($rewrite_rules_message) . ')'; ?></span>
 								<?php endif; ?>
 							</td>
 						</tr>
@@ -130,51 +130,51 @@ function cbio_system_info_page() {
 
 				<table class="widefat" cellspacing="0" style="margin-top: 20px;">
 					<thead>
-						<tr><th colspan="2"><?php esc_html_e('WordPress Environment', 'coding-bunny-image-optimizer-lite-lite'); ?></th></tr>
+						<tr><th colspan="2"><?php esc_html_e('WordPress Environment', 'coding-bunny-image-optimizer-lite'); ?></th></tr>
 					</thead>
 					<tbody>
-						<tr><td><?php esc_html_e('WordPress Version', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html(get_bloginfo('version')); ?></td></tr>
-						<tr><td><?php esc_html_e('Active Theme', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($active_theme->get('Name')); ?> (<?php echo esc_html($active_theme->get('Version')); ?>)</td></tr>
+						<tr><td><?php esc_html_e('WordPress Version', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html(get_bloginfo('version')); ?></td></tr>
+						<tr><td><?php esc_html_e('Active Theme', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($active_theme->get('Name')); ?> (<?php echo esc_html($active_theme->get('Version')); ?>)</td></tr>
 					</tbody>
 				</table>
 
 				<table class="widefat" cellspacing="0" style="margin-top: 20px;">
 					<thead>
-						<tr><th colspan="2"><?php esc_html_e('Image Processing Libraries', 'coding-bunny-image-optimizer-lite-lite'); ?></th></tr>
+						<tr><th colspan="2"><?php esc_html_e('Image Processing Libraries', 'coding-bunny-image-optimizer-lite'); ?></th></tr>
 					</thead>
 					<tbody>
 						<tr>
-							<td><?php esc_html_e('GD Extension', 'coding-bunny-image-optimizer-lite-lite'); ?></td>
+							<td><?php esc_html_e('GD Extension', 'coding-bunny-image-optimizer-lite'); ?></td>
 							<td>
 								<?php if ($using_gd): ?>
-									<span><?php esc_html_e('The GD extension has been properly installed.', 'coding-bunny-image-optimizer-lite-lite'); ?></span>
+									<span><?php esc_html_e('The GD extension has been properly installed.', 'coding-bunny-image-optimizer-lite'); ?></span>
 								<?php else: ?>
-									<span><?php esc_html_e('The GD extension is not available.', 'coding-bunny-image-optimizer-lite-lite'); ?></span>
+									<span><?php esc_html_e('The GD extension is not available.', 'coding-bunny-image-optimizer-lite'); ?></span>
 								<?php endif; ?>
 							</td>
 						</tr>
-						<tr><td><?php esc_html_e('GD Version', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($gd_version); ?></td></tr>
-						<tr><td><?php esc_html_e('GD WebP Support', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo $gd_webp_support ? 'true' : 'false'; ?></td></tr>
-						<tr><td><?php esc_html_e('GD AVIF Support', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo $gd_avif_support ? 'true' : 'false'; ?></td></tr>
+						<tr><td><?php esc_html_e('GD Version', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($gd_version); ?></td></tr>
+						<tr><td><?php esc_html_e('GD WebP Support', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo $gd_webp_support ? 'true' : 'false'; ?></td></tr>
+						<tr><td><?php esc_html_e('GD AVIF Support', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo $gd_avif_support ? 'true' : 'false'; ?></td></tr>
 						<tr>
-							<td><?php esc_html_e('Imagick Extension', 'coding-bunny-image-optimizer-lite-lite'); ?></td>
+							<td><?php esc_html_e('Imagick Extension', 'coding-bunny-image-optimizer-lite'); ?></td>
 							<td>
 								<?php if ($using_imagick): ?>
-									<span><?php esc_html_e('The imagick extension has been properly installed.', 'coding-bunny-image-optimizer-lite-lite'); ?></span>
+									<span><?php esc_html_e('The imagick extension has been properly installed.', 'coding-bunny-image-optimizer-lite'); ?></span>
 								<?php else: ?>
-									<span><?php esc_html_e('The imagick extension is not available.', 'coding-bunny-image-optimizer-lite-lite'); ?></span>
+									<span><?php esc_html_e('The imagick extension is not available.', 'coding-bunny-image-optimizer-lite'); ?></span>
 								<?php endif; ?>
 							</td>
 						</tr>
-						<tr><td><?php esc_html_e('Imagick Version', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo esc_html($imagick_version); ?></td></tr>
-						<tr><td><?php esc_html_e('Imagick WebP Support', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo $imagick_webp_support ? 'true' : 'false'; ?></td></tr>
-						<tr><td><?php esc_html_e('Imagick AVIF Support', 'coding-bunny-image-optimizer-lite-lite'); ?></td><td><?php echo $imagick_avif_support ? 'true' : 'false'; ?></td></tr>
+						<tr><td><?php esc_html_e('Imagick Version', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo esc_html($imagick_version); ?></td></tr>
+						<tr><td><?php esc_html_e('Imagick WebP Support', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo $imagick_webp_support ? 'true' : 'false'; ?></td></tr>
+						<tr><td><?php esc_html_e('Imagick AVIF Support', 'coding-bunny-image-optimizer-lite'); ?></td><td><?php echo $imagick_avif_support ? 'true' : 'false'; ?></td></tr>
 					</tbody>
 				</table>
 
 				<table class="widefat" cellspacing="0" style="margin-top: 20px;">
 					<thead>
-						<tr><th colspan="2"><?php esc_html_e('Active Plugins', 'coding-bunny-image-optimizer-lite-lite'); ?></th></tr>
+						<tr><th colspan="2"><?php esc_html_e('Active Plugins', 'coding-bunny-image-optimizer-lite'); ?></th></tr>
 					</thead>
 					<tbody>
 						<tr>
@@ -183,37 +183,37 @@ function cbio_system_info_page() {
 					</tbody>
 				</table>
 				<p style="margin-top: 20px;">
-					<button id="copy-system-info" class="button"><?php esc_html_e('Copy System Information', 'coding-bunny-image-optimizer-lite-lite'); ?></button>
+					<button id="copy-system-info" class="button"><?php esc_html_e('Copy System Information', 'coding-bunny-image-optimizer-lite'); ?></button>
 				</p>
 			</div>
 
 			<div class="cbio-section">
 				<div class="cbio-header-section">
-					<h3><?php esc_html_e('Image Statistics', 'coding-bunny-image-optimizer-lite-lite'); ?></h3>
-					<p><?php esc_html_e('Statistics about images in your /wp-content/uploads/ folder.', 'coding-bunny-image-optimizer-lite-lite'); ?></p>
+					<h3><?php esc_html_e('Image Statistics', 'coding-bunny-image-optimizer-lite'); ?></h3>
+					<p><?php esc_html_e('Statistics about images in your /wp-content/uploads/ folder.', 'coding-bunny-image-optimizer-lite'); ?></p>
 				</div>
 				<?php if ($image_stats): ?>
 					<p>
-    <strong><?php esc_html_e('Last update:', 'coding-bunny-image-optimizer-lite-lite'); ?></strong>
+    <strong><?php esc_html_e('Last update:', 'coding-bunny-image-optimizer-lite'); ?></strong>
     <?php
     if (isset($image_stats['last_updated'])) {
         echo esc_html(date_i18n('d/m/Y H:i', $image_stats['last_updated']));
     } else {
-        esc_html_e('Unknown', 'coding-bunny-image-optimizer-lite-lite');
+        esc_html_e('Unknown', 'coding-bunny-image-optimizer-lite');
     }
     ?>
 </p>
 					<div class="cbio-stats-overview">
-						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['optimized_percentage']) ? number_format($image_stats['optimized_percentage'], 2) : '0.00'); ?>%</div><div class="cbio-stat-label"><?php esc_html_e('Optimized', 'coding-bunny-image-optimizer-lite-lite'); ?></div></div>
-						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['total_count']) ? $image_stats['total_count'] : '0'); ?></div><div class="cbio-stat-label"><?php esc_html_e('Total Images', 'coding-bunny-image-optimizer-lite-lite'); ?></div></div>
-						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['total_size']) ? number_format($image_stats['total_size'], 2) : '0.00'); ?> MB</div><div class="cbio-stat-label"><?php esc_html_e('Total Size', 'coding-bunny-image-optimizer-lite-lite'); ?></div></div>
-						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['estimated_saving']) ? number_format($image_stats['estimated_saving'], 2) : '0.00'); ?> MB</div><div class="cbio-stat-label"><?php esc_html_e('Estimated Saving', 'coding-bunny-image-optimizer-lite-lite'); ?></div></div>
+						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['optimized_percentage']) ? number_format($image_stats['optimized_percentage'], 2) : '0.00'); ?>%</div><div class="cbio-stat-label"><?php esc_html_e('Optimized', 'coding-bunny-image-optimizer-lite'); ?></div></div>
+						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['total_count']) ? $image_stats['total_count'] : '0'); ?></div><div class="cbio-stat-label"><?php esc_html_e('Total Images', 'coding-bunny-image-optimizer-lite'); ?></div></div>
+						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['total_size']) ? number_format($image_stats['total_size'], 2) : '0.00'); ?> MB</div><div class="cbio-stat-label"><?php esc_html_e('Total Size', 'coding-bunny-image-optimizer-lite'); ?></div></div>
+						<div class="cbio-stat-card"><div class="cbio-stat-value"><?php echo esc_html(isset($image_stats['estimated_saving']) ? number_format($image_stats['estimated_saving'], 2) : '0.00'); ?> MB</div><div class="cbio-stat-label"><?php esc_html_e('Estimated Saving', 'coding-bunny-image-optimizer-lite'); ?></div></div>
 					</div>
 
 					<table class="widefat" cellspacing="0">
 						<thead>
 							<tr>
-								<th colspan="6"><?php esc_html_e('Image Format Distribution', 'coding-bunny-image-optimizer-lite-lite'); ?></th>
+								<th colspan="6"><?php esc_html_e('Image Format Distribution', 'coding-bunny-image-optimizer-lite'); ?></th>
 							</tr>
 						</thead>
 						<tbody>
@@ -226,17 +226,17 @@ function cbio_system_info_page() {
 								<?php endforeach; ?>
 							<?php else: ?>
 								<tr>
-									<td colspan="2"><?php esc_html_e('No image formats found.', 'coding-bunny-image-optimizer-lite-lite'); ?></td>
+									<td colspan="2"><?php esc_html_e('No image formats found.', 'coding-bunny-image-optimizer-lite'); ?></td>
 								</tr>
 							<?php endif; ?>
 						</tbody>
 					</table>
 				<?php else: ?>
-					<p><?php esc_html_e('Image statistics are not yet available or being recalculated.', 'coding-bunny-image-optimizer-lite-lite'); ?></p>
+					<p><?php esc_html_e('Image statistics are not yet available or being recalculated.', 'coding-bunny-image-optimizer-lite'); ?></p>
 				<?php endif; ?>
 
 				<button id="cbio-refresh-stats" class="button button-primary" style="margin-top: 14px;">
-					<?php esc_html_e('Update Image Statistics', 'coding-bunny-image-optimizer-lite-lite'); ?>
+					<?php esc_html_e('Update Image Statistics', 'coding-bunny-image-optimizer-lite'); ?>
 				</button>
 				<span id="cbio-stats-spinner" style="display:none;vertical-align:middle;">
 					<img src="<?php echo esc_url(admin_url('images/spinner.gif')); ?>" alt="loading" />
@@ -246,10 +246,10 @@ function cbio_system_info_page() {
 		</div>
 		<p>
 			© <?php echo esc_html(gmdate('Y')); ?> - 
-			<?php esc_html_e('Powered by CodingBunny', 'coding-bunny-image-optimizer-lite-lite'); ?> |
-			<a href="https://coding-bunny.com/support/" target="_blank" rel="noopener"><?php esc_html_e('Support', 'coding-bunny-image-optimizer-lite-lite'); ?></a> |
-			<a href="https://coding-bunny.com/documentation/image-optimizer-doc/" target="_blank" rel="noopener"><?php esc_html_e('Documentation', 'coding-bunny-image-optimizer-lite-lite'); ?></a> |
-			<a href="https://coding-bunny.com/changelog/" target="_blank" rel="noopener"><?php esc_html_e('Changelog', 'coding-bunny-image-optimizer-lite-lite'); ?></a>
+			<?php esc_html_e('Powered by CodingBunny', 'coding-bunny-image-optimizer-lite'); ?> |
+			<a href="https://coding-bunny.com/support/" target="_blank" rel="noopener"><?php esc_html_e('Support', 'coding-bunny-image-optimizer-lite'); ?></a> |
+			<a href="https://coding-bunny.com/documentation/image-optimizer-doc/" target="_blank" rel="noopener"><?php esc_html_e('Documentation', 'coding-bunny-image-optimizer-lite'); ?></a> |
+			<a href="https://coding-bunny.com/changelog/" target="_blank" rel="noopener"><?php esc_html_e('Changelog', 'coding-bunny-image-optimizer-lite'); ?></a>
 		</p>
 	</div>
 
@@ -317,13 +317,13 @@ function cbio_check_rewrite_rules() {
 	$permalink_structure = get_option('permalink_structure');
 	if (empty($permalink_structure)) {
 		$results['status'] = false;
-		$results['message'] = __('Permalinks are set to Plain', 'coding-bunny-image-optimizer-lite-lite');
+		$results['message'] = __('Permalinks are set to Plain', 'coding-bunny-image-optimizer-lite');
 		return $results;
 	}
 
 	if (empty($wp_rewrite->rules)) {
 		$results['status'] = false;
-		$results['message'] = __('Rewrite rules are empty', 'coding-bunny-image-optimizer-lite-lite');
+		$results['message'] = __('Rewrite rules are empty', 'coding-bunny-image-optimizer-lite');
 		return $results;
 	}
 
@@ -335,7 +335,7 @@ function cbio_check_rewrite_rules() {
 
 		if (!file_exists($htaccess_file)) {
 			$results['status'] = false;
-			$results['message'] = __('.htaccess file does not exist', 'coding-bunny-image-optimizer-lite-lite');
+			$results['message'] = __('.htaccess file does not exist', 'coding-bunny-image-optimizer-lite');
 			return $results;
 		}
 
@@ -346,7 +346,7 @@ function cbio_check_rewrite_rules() {
 		WP_Filesystem();
 		if (is_object($wp_filesystem) && !$wp_filesystem->is_writable($htaccess_file)) {
 			$results['status'] = false;
-			$results['message'] = __('.htaccess file is not writable', 'coding-bunny-image-optimizer-lite-lite');
+			$results['message'] = __('.htaccess file is not writable', 'coding-bunny-image-optimizer-lite');
 			return $results;
 		}
 	}

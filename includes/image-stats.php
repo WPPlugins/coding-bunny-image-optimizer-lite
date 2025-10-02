@@ -124,11 +124,10 @@ function cbio_ajax_update_image_stats() {
 		wp_send_json_error(['message' => 'Unauthorized'], 403);
 	}
 	ignore_user_abort(true);
-	set_time_limit(0);
 	$stats = cbio_update_image_stats();
 	wp_send_json_success([
 		'stats' => $stats,
 		'message' => 'Image statistics updated successfully.',
-		]);
-	}
-	add_action('wp_ajax_cbio_update_image_stats', 'cbio_ajax_update_image_stats');
+	]);
+}
+add_action('wp_ajax_cbio_update_image_stats', 'cbio_ajax_update_image_stats');

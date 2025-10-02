@@ -5,10 +5,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_filter('wp_image_editors', function($editors) {
-	if (class_exists('Imagick')) {
-		return ['WP_Image_Editor_Imagick', 'WP_Image_Editor_GD'];
-	}
-	return $editors;
+    if (extension_loaded('gd')) {
+        if (extension_loaded('imagick')) {
+            return ['WP_Image_Editor_GD', 'WP_Image_Editor_Imagick'];
+        }
+        return ['WP_Image_Editor_GD'];
+    } elseif (extension_loaded('imagick')) {
+        return ['WP_Image_Editor_Imagick'];
+    }
+    return $editors;
 });
 
 function cbio_handle_upload_resize($file) {
@@ -146,13 +151,34 @@ function cbio_calculate_new_dimensions( $image_info, $options_cache ) {
 }
 
 function cbio_get_attachment_id_by_path($file_path) {
-	global $wpdb;
-	$meta_value = ltrim(str_replace(wp_get_upload_dir()['basedir'], '', $file_path), '/');
-	$attachment_id = $wpdb->get_var($wpdb->prepare(
-		"SELECT post_id FROM $wpdb->postmeta WHERE meta_key = '_wp_attached_file' AND meta_value = %s LIMIT 1",
-		$meta_value
-	));
-	return $attachment_id ? intval($attachment_id) : 0;
+    $upload_dir = wp_get_upload_dir();
+    $meta_value = ltrim(str_replace($upload_dir['basedir'], '', $file_path), '/');
+    $cache_key = 'cbio_attachment_id_' . md5($meta_value);
+
+    $attachment_id = wp_cache_get($cache_key, 'cbio_image_optimizer');
+    if ( false !== $attachment_id ) {
+        return intval($attachment_id);
+    }
+
+    $args = array(
+        'post_type'      => 'attachment',
+        'post_status'    => 'inherit',
+        'posts_per_page' => 1,
+        'fields'         => 'ids',
+        'meta_query'     => array(
+            array(
+                'key'   => '_wp_attached_file',
+                'value' => $meta_value,
+            ),
+        ),
+    );
+
+    $ids = get_posts($args);
+    $attachment_id = !empty($ids) ? intval($ids[0]) : 0;
+
+    wp_cache_set($cache_key, $attachment_id, 'cbio_image_optimizer', 3600);
+
+    return $attachment_id;
 }
 
 function cbio_disable_big_image_threshold( $threshold ) {

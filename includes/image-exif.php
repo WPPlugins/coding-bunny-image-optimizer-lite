@@ -13,6 +13,9 @@ function cbio_remove_image_metadata( $image_path ) {
 
         $profiles = $imagick->getImageProfiles('*', true);
         foreach ($profiles as $profile => $value) {
+            if (strtolower($profile) === 'icc' || strtolower($profile) === 'icm') {
+                continue;
+            }
             $imagick->removeImageProfile($profile);
         }
 

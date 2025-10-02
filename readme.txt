@@ -1,9 +1,9 @@
-=== CodingBunny Image Optimizer Lite ===
+=== CodingBunny Image Optimizer LITE ===
 Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 6.8
-Stable tag: 2.3.1
+Stable tag: 2.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,26 +16,29 @@ CodingBunny Image Optimizer is a powerful and easy-to-use image optimization plu
 = Features =
 
 * New conversion method via browser to avoid using server resources.
-* Automatic image optimization upon upload
-* Conversion to WebP and AVIF format
-* Automatic image resizing
-* Option to delete original images after conversion
-* Disable WordPress default big image threshold
-* Preload critical image (LCP) for better Core Web Vitals scores
-* Lazy loading: images load only when visible to the user
+* Automatic image optimization upon upload.
+* Conversion to WebP and AVIF format.
+* Automatic image resizing.
+* Option to delete original images after conversion.
+* Disable WordPress default big image threshold.
+* Preload critical image (LCP) for better Core Web Vitals scores.
+* Lazy loading: images load only when visible to the user.
 
 = PRO Features =
 
 * Option to set WebP and AVIF quality conversion
 * Disable WordPress unused image thumbnails: WordPress generates multiple thumbnails for each uploaded image. Choose which of these thumbnails you want to include when the images are optimized.
 * Bulk image optimisation: this option allows you to simultaneously optimize all or several selected images in the library.
+* Fix image attachments: fix all image attachments in the media library.
 * Unused images cleaner: this option identifies unused images within the site.
+* Duplicate images cleaner: this option identifies duplicate images within the media library.
 * Watermark: add a watermark to your images to protect them (now also supports text watermark).
 * Orphan Thumbnails cleaner: find and delete orphaned thumbnail files.
 * Cleaning Product Images: delete images associated with the WooCommerce product when it is deleted.
 * Alternative Text generator: automatically generates the ALT attribute for images.
 * Remove Metadata: automatically remove unnecessary metadata from images (requires Imagick).
 * Image Protector (add-on): advanced system for protecting against unauthorized copying and downloading of images.
+* Image Organizer (add-on): organize your images by assigning custom categories.
 
 == Installation ==
 
@@ -58,6 +61,22 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 == Changelog ==
+
+= 2.5.0: 2025-10-01 =
+* New: Added “Fix Image Attachments” to automatically correct image attachment issues in the Media Library (PRO version).
+* New: Added “Duplicate Image Scanner” to detect and highlight duplicate images in the Media Library (PRO version).
+* New: Added “Alt Text” column to view and generate alt text directly from the Media Library for each image (PRO version).
+* New: Added “SKU” variable to the Alt Text Generator, allowing automatic inclusion of the product SKU in image alt text (PRO version).
+* Improvement: Improved bulk optimization UX (PRO version).
+* Fix: Fixed an issue related to the handling and conversion of SVG images.
+* Fix: Fixed an issue with conversion to AVIF.
+* Fix: Fixed an issue with the watermark on AVIF images (PRO version).
+
+= 2.4.0: 2025-09-22 =
+* New: Added Post & Pages functionality: automatically delete images associated with posts or pages when they are deleted (PRO version).
+* New: Added “Optimize Selected Images” button in Media Library Grid mode (PRO version).
+* New: Added “Addons” page to manage all available addons. (PRO version).
+* Fix: Fix formatting error in the automatic Alt Text generator. (PRO version).
 
 = 2.3.1: 2025-09-04 =
 * Fix: Plugin update system modified. Automatic update removed (PRO version).
