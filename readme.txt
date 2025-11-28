@@ -2,8 +2,8 @@
 Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
-Tested up to: 6.8
-Stable tag: 2.5.0
+Tested up to: 6.9
+Stable tag: 2.6.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,23 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 == Changelog ==
+
+= 2.6.3: 2025-11-12 =
+* Improvement: Refactored admin modules and optimized image processing/attachment lookups for better performance and maintainability.
+* Improvement: Implemented caching and query optimizations to reduce database load.
+* Fix: Enhanced error handling, data validation, and WordPress standards compliance/security in image processing.
+
+= 2.6.2: 2025-11-07 =
+* Improvement: Updated the CSS style of the tables.
+
+= 2.6.1: 2025-11-04 =
+* Improvement: Improved assignment of Lazy Load and Preload Critical Images attributes.
+
+= 2.6.0: 2025-10-28 =
+* New: The Watermark and Clean features are now available in the Image Watermarker and Image Cleaner add-ons.
+
+= 2.5.1: 2025-10-08 =
+* Fix: Fixed error in the JS of the Fix Image Attachments feature.
 
 = 2.5.0: 2025-10-01 =
 * New: Added “Fix Image Attachments” to automatically correct image attachment issues in the Media Library (PRO version).
