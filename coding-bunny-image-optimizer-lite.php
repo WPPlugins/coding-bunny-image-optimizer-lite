@@ -4,7 +4,7 @@
  * Plugin Name: CodingBunny Image Optimizer LITE
  * Plugin URI:  https://coding-bunny.com/image-optimizer/
  * Description: Speed up your site! Compress and optimize images automatically.
- * Version:     2.6.3
+ * Version:     3.0.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author:      CodingBunny
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CBIO_LITE_VERSION', '2.6.3' );
+define( 'CBIO_VERSION', '3.0.0' );
 define( 'CBIO_PLUGIN_FILE', __FILE__ );
 
 class CodingBunnyImageOptimizer {
@@ -43,7 +43,8 @@ class CodingBunnyImageOptimizer {
             'admin-menu.php',
             'image-optimizer.php',
             'enqueue-scripts.php',
-			'system-info.php',
+			'dashboard.php',
+			'script-loader.php',
         ];
 
         foreach ( $files_to_include as $file ) {
@@ -55,7 +56,13 @@ class CodingBunnyImageOptimizer {
     }
 
     private function register_hooks() {
+        add_action( 'plugins_loaded', [ $this, 'load_textdomain' ] );
         add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'add_action_links' ] );
+    }
+
+    public function load_textdomain() {
+		// phpcs:ignore
+        load_plugin_textdomain( 'coding-bunny-image-optimizer', false, dirname( plugin_basename( __FILE__ ) ) . '/languages/' );
     }
 
     public function add_action_links( $links ) {
@@ -65,6 +72,29 @@ class CodingBunnyImageOptimizer {
         }
         return $links;
     }
+}
+
+add_action( 'admin_enqueue_scripts', 'cbio_enqueue_chartjs_for_admin_stats' );
+function cbio_enqueue_chartjs_for_admin_stats( $hook ) {
+    if (strpos($hook, 'cbio-system-info') === false) {
+        return;
+    }
+    $plugin_dir = plugin_dir_url( __FILE__ );
+
+    wp_enqueue_script(
+        'chartjs',
+        $plugin_dir . 'assets/js/charts/chart.umd.min.js',
+        array(),
+        '4.4.1',
+        true
+    );
+    wp_enqueue_script(
+        'chartjs-plugin-datalabels',
+        $plugin_dir . 'assets/js/charts/chartjs-plugin-datalabels.min.js',
+        array('chartjs'),
+        '2.2.0',
+        true
+    );
 }
 
 $cbio_coding_bunny_image_optimizer = new CodingBunnyImageOptimizer();

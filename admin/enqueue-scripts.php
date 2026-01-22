@@ -8,10 +8,10 @@ function cbio_enqueue_admin_assets( $hook ) {
 
 	$allowed_pages = array(
 		'coding-bunny-image-optimizer-lite',
-		'cbio-system-info',
+		'cbio-system-info'
 	);
 
-	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore 
+	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 	if ( ! in_array( $page, $allowed_pages, true ) ) {
 		return;
 	}
@@ -27,14 +27,14 @@ function cbio_enqueue_admin_assets( $hook ) {
 		}
 		$version = (string) filemtime( $file );
 		$url     = $assets_url . '/' . $relative;
-		if ( $type === 'style' ) {
+		if ( 'style' === $type ) {
 			wp_enqueue_style( $handle, $url, $deps, $version );
-		} else {
+		} elseif ( 'script' === $type ) {
 			wp_enqueue_script( $handle, $url, $deps, $version, $in_footer );
 		}
 	};
 
-	$load( 'style',  'coding-bunny-admin-styles',     'css/styles.css' );
-	$load( 'script', 'coding-bunny-admin-script',     'js/scripts.js', array( 'jquery' ) );
+	$load( 'style',  'coding-bunny-admin-styles',     'css/cbio-styles.css' );
+	$load( 'script', 'coding-bunny-admin-script',     'js/cbio-scripts.js', array( 'jquery' ) );
 }
 add_action( 'admin_enqueue_scripts', 'cbio_enqueue_admin_assets' );

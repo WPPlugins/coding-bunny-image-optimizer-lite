@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function cbio_menu() {
 	add_menu_page(
-		esc_html__( 'CodingBunny Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'CodingBunny Image Optimizer Lite', 'coding-bunny-image-optimizer-lite' ),
 		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
 		'manage_options',
 		'coding-bunny-image-optimizer-lite',
@@ -18,7 +18,7 @@ function cbio_menu() {
 	add_submenu_page(
 		'coding-bunny-image-optimizer-lite',
 		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
-		esc_html__( 'Optimize', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Optimizer', 'coding-bunny-image-optimizer-lite' ),
 		'manage_options',
 		'coding-bunny-image-optimizer-lite',
 		'cbio_settings_page'
@@ -26,8 +26,8 @@ function cbio_menu() {
 		
 	add_submenu_page(
 		'coding-bunny-image-optimizer-lite',
-		esc_html__( 'System Information', 'coding-bunny-image-optimizer-lite' ),
-		esc_html__( 'System Information', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Dashboard', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Dashboard', 'coding-bunny-image-optimizer-lite' ),
 		'manage_options',
 		'cbio-system-info',
 		'cbio_system_info_page'
@@ -39,8 +39,8 @@ function cbio_reorder_submenus() {
     global $submenu;
     if (isset($submenu['coding-bunny-image-optimizer-lite'])) {
         $ordine = array(
-            'coding-bunny-image-optimizer-lite',
 			'cbio-system-info',
+            'coding-bunny-image-optimizer-lite',
         );
         $nuovo_submenu = array();
         foreach ($ordine as $slug) {

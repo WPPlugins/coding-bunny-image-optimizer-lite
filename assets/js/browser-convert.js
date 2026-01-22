@@ -12,13 +12,13 @@
 
 
 	const config = {
-    targetFormat: (cbioBrowserConvertData.format || 'webp').toLowerCase(),
-    qualityWebp: Math.min(100, Math.max(0, Number(cbioBrowserConvertData.quality_webp) || 80)) / 100,
-    qualityAvif: Math.min(100, Math.max(0, Number(cbioBrowserConvertData.quality_avif) || 60)) / 100,
-    maxFileSize: 50 * 1024 * 1024,
-    maxConcurrent: 3,
-    batchDelay: 100
-};
+		targetFormat: (cbioBrowserConvertData.format || 'webp').toLowerCase(),
+		qualityWebp: Math.min(100, Math.max(0, cbioBrowserConvertData.quality_webp || 80)) / 100,
+		qualityAvif: Math.min(100, Math.max(0, cbioBrowserConvertData.quality_avif || 60)) / 100,
+		maxFileSize: 50 * 1024 * 1024,
+		maxConcurrent: 3,
+		batchDelay: 100
+	};
 
 	const batchState = {
 		queue: [],
@@ -354,36 +354,35 @@
 						const dt = new DataTransfer();
 						convertedFiles.forEach(file => dt.items.add(file));
 						event.target.files = dt.files;
-						uploadInput.dispatchEvent(new Event('change'));
 					});
 				}
 			}, true);
 
 			document.addEventListener('drop', function(event) {
-    if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length > 0) {
-        event.preventDefault();
-        const files = Array.from(event.dataTransfer.files);
+				if (event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length > 0) {
+					event.preventDefault();
+					const files = Array.from(event.dataTransfer.files);
 
-        Promise.all(files.map(async (file) => {
-            if (file.name.match(/\.(jpe?g|png|gif|bmp|tiff?)$/i)) {
-                try {
-                    const result = await convertFile(file);
-                    return result.converted ? result.file : file;
-                } catch (error) {
-                    return file;
-                }
-            }
-            return file;
-        })).then(convertedFiles => {
-            const uploadInput = document.getElementById('uploadInput');
-            if (uploadInput) {
-                const dt = new DataTransfer();
-                convertedFiles.forEach(file => dt.items.add(file));
-                uploadInput.files = dt.files;
-            }
-        });
-    }
-}, true);
+					Promise.all(files.map(async (file) => {
+						if (file.name.match(/\.(jpe?g|png|gif|bmp|tiff?)$/i)) {
+							try {
+								const result = await convertFile(file);
+								return result.converted ? result.file : file;
+							} catch (error) {
+								return file;
+							}
+						}
+						return file;
+					})).then(convertedFiles => {
+						const uploadInput = document.getElementById('uploadInput');
+						if (uploadInput) {
+							const dt = new DataTransfer();
+							convertedFiles.forEach(file => dt.items.add(file));
+							uploadInput.files = dt.files;
+						}
+					});
+				}
+			}, true);
 
 			document.addEventListener('dragover', function(event) {
 				if (event.dataTransfer && event.dataTransfer.types.includes('Files')) {
