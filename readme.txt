@@ -2,8 +2,8 @@
 Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
-Tested up to: 6.9
-Stable tag: 3.0.0
+Tested up to: 7.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 == Changelog ==
+
+= 3.0.1: 2026-03-20 =
+* Fix: Fixed an issue with the uniqueness of converted image names.
 
 = 3.0.0: 2026-01-12 =
 * New: Added a "Dashboard" page to monitor the status of images.
