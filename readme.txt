@@ -3,7 +3,7 @@ Contributors: codingbunny
 Tags: duplicate images, optimization, webp, resize
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 3.0.2
+Stable tag: 3.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -61,6 +61,9 @@ Yes, you can. Simply uncheck the 'Delete Original Images' option in the plugin s
 You can set the maximum width and height for image resizing in the plugin settings.
 
 == Changelog ==
+
+= 3.0.3: 2026-08-28 =
+* Updated: CodingBunny Image Optimizer Lite is now tested up to WordPress 7.1
 
 = 3.0.2: 2026-06-03 =
 * Fix: An issue related to AVIF conversion has been resolved.
