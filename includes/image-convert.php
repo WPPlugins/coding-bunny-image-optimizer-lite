@@ -22,8 +22,45 @@ function cbio_convert_images($file_path, $output_path, $format)
         if ($image_info[2] === IMAGETYPE_PNG) {
             $img = @imagecreatefrompng($file_path);
             if ($img !== false) {
-                $is_transparent = (bool) imagecolortransparent($img);
+                $is_transparent = imagecolortransparent($img) >= 0 || (imageistruecolor($img) && ((imagecolorat($img, 0, 0) >> 24) & 0x7f) > 0);
                 imagedestroy($img);
+            }
+        }
+
+        $quality = $is_transparent ? ($format === 'webp' ? $quality_webp_png : $quality_avif_png) : ($format === 'webp' ? $quality_webp : $quality_avif);
+
+        if (extension_loaded('imagick')) {
+            $imagick = new Imagick($file_path);
+
+            if ($format === 'avif') {
+                $formats = Imagick::queryFormats('AVIF');
+                if (empty($formats)) {
+                    $imagick->clear();
+                    $imagick->destroy();
+                } else {
+                    $imagick->setCompressionQuality($quality);
+                    $imagick->setImageFormat('avif');
+                    $result = $imagick->writeImage($output_path);
+                    $imagick->clear();
+                    $imagick->destroy();
+                    if ($result && get_option('cbio_remove_metadata', '0') === '1') {
+                        cbio_remove_image_metadata($output_path);
+                    }
+                    return $result;
+                }
+            } else {
+                $imagick->setOption('webp:method', '6');
+                $imagick->setOption('webp:low-memory', 'true');
+                $imagick->setOption('webp:alpha-compression', '1');
+                $imagick->setImageCompressionQuality($quality);
+                $imagick->setImageFormat('webp');
+                $result = $imagick->writeImage($output_path);
+                $imagick->clear();
+                $imagick->destroy();
+                if ($result && get_option('cbio_remove_metadata', '0') === '1') {
+                    cbio_remove_image_metadata($output_path);
+                }
+                return $result;
             }
         }
 
@@ -47,12 +84,11 @@ function cbio_convert_images($file_path, $output_path, $format)
                 return false;
             }
 
-            $quality = $is_transparent ? ($format === 'webp' ? $quality_webp_png : $quality_avif_png) : ($format === 'webp' ? $quality_webp : $quality_avif);
-
             $result = false;
             if ($format === 'webp' && function_exists('imagewebp')) {
                 $result = imagewebp($image, $output_path, $quality);
             } elseif ($format === 'avif' && function_exists('imageavif')) {
+                $quality = min($quality, 63);
                 $result = imageavif($image, $output_path, $quality);
             }
 
@@ -65,33 +101,9 @@ function cbio_convert_images($file_path, $output_path, $format)
             return $result;
         }
 
-        if (extension_loaded('imagick')) {
-            $imagick = new Imagick($file_path);
-            $quality = $is_transparent ? ($format === 'webp' ? $quality_webp_png : $quality_avif_png) : ($format === 'webp' ? $quality_webp : $quality_avif);
-
-            if ($format === 'webp') {
-                $imagick->setOption('webp:method', '6');
-                $imagick->setOption('webp:low-memory', 'true');
-                $imagick->setOption('webp:alpha-compression', '1');
-                $imagick->setImageCompressionQuality($quality);
-            } elseif ($format === 'avif') {
-                $imagick->setCompressionQuality($quality);
-            }
-
-            $imagick->setImageFormat($format);
-            $result = $imagick->writeImage($output_path);
-            $imagick->clear();
-            $imagick->destroy();
-
-            if ($result && get_option('cbio_remove_metadata', '0') === '1') {
-                cbio_remove_image_metadata($output_path);
-            }
-
-            return $result;
-        }
-
         return false;
     } catch (Exception $e) {
+        error_log('CBIO cbio_convert_images exception: ' . $e->getMessage());
         return false;
     }
 }
@@ -108,53 +120,84 @@ function cbio_convert_image($upload)
         return $upload;
     }
 
-    $convert_format = get_option('cbio_convert_format', 'webp');
-    $delete_original = get_option('cbio_delete_original', '0');
     $supported_types = ['image/jpeg', 'image/png', 'image/gif', 'image/heic', 'image/webp', 'image/avif'];
-
     if (!isset($upload['type']) || !in_array($upload['type'], $supported_types)) {
         return $upload;
     }
 
     $attachment_id = attachment_url_to_postid($upload['url']);
-
     if ($attachment_id && get_post_meta($attachment_id, '_cbio_optimized', true) === 'yes') {
         return $upload;
     }
 
-    $file_path = $upload['file'];
-    $extension = strtolower(pathinfo($file_path, PATHINFO_EXTENSION));
+    $original_upload = $upload;
 
-    if ($extension === $convert_format && !in_array($extension, ['webp', 'avif'])) {
-        if ($attachment_id) {
-            update_post_meta($attachment_id, '_cbio_optimized', 'yes');
-        }
-        return $upload;
-    }
+    add_filter(
+        'wp_generate_attachment_metadata',
+        function ($metadata, $att_id) use ($original_upload) {
+            static $done = [];
+            if (isset($done[$att_id])) {
+                return $metadata;
+            }
+            $done[$att_id] = true;
 
-    $dirname = pathinfo($file_path, PATHINFO_DIRNAME);
-    $filename = pathinfo($file_path, PATHINFO_FILENAME);
+            $convert_format = get_option('cbio_convert_format', 'webp');
+            $delete_original = get_option('cbio_delete_original', '0');
 
-    if (extension_loaded('imagick') || extension_loaded('gd')) {
-        $unique_filename = wp_unique_filename($dirname, $filename . '.' . $convert_format);
-        $output_path = $dirname . '/' . $unique_filename;
-        $conversion_result = cbio_convert_images($file_path, $output_path, $convert_format);
+            $file_path = $original_upload['file'];
+            $extension = strtolower(pathinfo($file_path, PATHINFO_EXTENSION));
 
-        if ($conversion_result && file_exists($output_path) && filesize($output_path) > 0) {
-            $upload['file'] = $output_path;
-            $upload['url'] = str_replace(basename($upload['url']), basename($output_path), $upload['url']);
-            $upload['type'] = 'image/' . $convert_format;
-
-            if ($delete_original === '1' && file_exists($file_path)) {
-                wp_delete_file($file_path);
+            if ($extension === $convert_format && !in_array($extension, ['webp', 'avif'])) {
+                update_post_meta($att_id, '_cbio_optimized', 'yes');
+                return $metadata;
             }
 
-            $new_attachment_id = attachment_url_to_postid($upload['url']);
-            if ($new_attachment_id) {
-                update_post_meta($new_attachment_id, '_cbio_optimized', 'yes');
+            $dirname = pathinfo($file_path, PATHINFO_DIRNAME);
+            $filename = pathinfo($file_path, PATHINFO_FILENAME);
+
+            $unique_filename = wp_unique_filename($dirname, $filename . '.' . $convert_format);
+            $output_path = $dirname . '/' . $unique_filename;
+            $result = cbio_convert_images($file_path, $output_path, $convert_format);
+
+            if ($result && file_exists($output_path) && filesize($output_path) > 0) {
+                if ($delete_original === '1') {
+                    wp_delete_file($file_path);
+                }
+
+                update_attached_file($att_id, $output_path);
+                update_post_meta($att_id, '_cbio_optimized', 'yes');
+
+                wp_update_post([
+                    'ID' => $att_id,
+                    'post_mime_type' => 'image/' . $convert_format,
+                ]);
+
+                $metadata['file'] = str_replace(basename($file_path), basename($output_path), $metadata['file']);
+
+                if (!empty($metadata['sizes'])) {
+                    foreach ($metadata['sizes'] as $size => &$size_data) {
+                        $thumb_path = $dirname . '/' . $size_data['file'];
+                        $thumb_name = pathinfo($thumb_path, PATHINFO_FILENAME);
+                        $new_thumb = $dirname . '/' . $thumb_name . '.' . $convert_format;
+
+                        $thumb_result = cbio_convert_images($thumb_path, $new_thumb, $convert_format);
+                        if ($thumb_result && file_exists($new_thumb) && filesize($new_thumb) > 0) {
+                            if ($delete_original === '1') {
+                                wp_delete_file($thumb_path);
+                            }
+                            $size_data['file'] = basename($new_thumb);
+                            $size_data['mime-type'] = 'image/' . $convert_format;
+                        }
+                    }
+                    unset($size_data);
+                }
             }
-        }
-    }
+
+            return $metadata;
+        },
+        10,
+        2
+    );
 
     return $upload;
 }
@@ -188,9 +231,8 @@ add_action('add_attachment', function ($post_ID) {
         return;
     }
 
-    $accepted_exts = ['webp', 'avif'];
     $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION));
-    if (in_array($extension, $accepted_exts)) {
+    if (in_array($extension, ['webp', 'avif'])) {
         update_post_meta($post_ID, '_cbio_optimized', 'yes');
     }
 });
