@@ -199,79 +199,72 @@ input[type="radio"]:disabled + .cbio-radio-label {
 	padding: 5px 10px;
 }
 
-/* ===== DASHBOARD ===== */
-.cbio-chart-row {
-	display: flex;
-	gap: 20px;
-	flex-wrap: wrap;
-}
-
-.cbio-chart-box {
-	flex: 1 1 0;
-	background: var(--cb-white);
-	border: 1px solid var(--cb-secondary);
-	border-radius: 0;
+/* ===== IMAGE WATERMARKER ===== */
+input[type="radio"] + .cbio-watermark-label {
+	display: inline-block;
+	padding: 10px 15px;    
+	border: 1px solid var(--cb-black);
+	border-radius: 3px;
+	background-color: var(--cb-white);
+	color: var(--cb-black);
 	text-align: center;
-	padding: 15px;
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: flex-start;	
-	position: relative;
-	width: 120px;
+	cursor: pointer;
+	width: 100px;
+	font-size: var(--cb-small-text);
 }
 
-.cbio-chart canvas {
-	display: block;
-	margin: 0 auto;
-	width: 120px;
-	height: 120px;
+input[type="radio"]:checked + .cbio-watermark-label {
+	background-color: var(--cb-black);
+	color: var(--cb-white);
+	border-color: var(--cb-black);
 }
 
-.cbio-chart {
-	position:relative;
-	width:120px;
-	height:120px;
-	margin:0 auto;
+.watermark-position-radios td {
+	padding: 5px;
 }
 
-.cbio-chart-perc {
-	font-size: var(--cb-big-title);
-	font-weight: var(--cb-bold-text);	
-	position: absolute;
-	top: 50px;
-	left: 50%;
-	transform: translateX(-50%);
-	pointer-events: none;
+/* ===== IMAGE CLEANER ===== */
+.cbio-cleaner-table {
+	max-height: 500px;
+	overflow-y: auto;
 }
 
-.cbio-chart-text {
-	margin-top:10px;
-	font-size:var(--cb-text);
-	min-height:40px;
+.cbio-ic-content :is(
+  .cbio-duplicate-table,
+  .cbio-orphan-table,
+  .cbio-unused-table
+),
+.cbio-ic-content :is(
+  .cbio-duplicate-table,
+  .cbio-orphan-table,
+  .cbio-unused-table
+) th,
+.cbio-ic-content :is(
+  .cbio-duplicate-table,
+  .cbio-orphan-table,
+  .cbio-unused-table
+) td {
+  border: 1px solid var(--cb-secondary);
+  padding: 6px 10px;
+  width: fit-content;
+  table-layout: auto;
+  border-collapse: collapse;
 }
 
-.cbio-chart-btn {
-	margin-top:8px;
-	display:inline-block;
+.cbio-ic-content :is(
+  .cbio-duplicate-table,
+  .cbio-orphan-table,
+  .cbio-unused-table
+) thead tr {
+  background: var(--cb-black);
+  color: var(--cb-white);
 }
 
-.cbio-lib-section {
-	margin-bottom: 15px;
-}
-.cbio-lib-ok {
-	color: var(--cb-green);
-}
-
-.cbio-lib-fail {
-	color: var(--cb-red);
-}
-
-.cbio-chart-text {
-    visibility: hidden;
-}
-.cbio-chart-text.cbio-visible {
-    visibility: visible;
+.cbio-ic-content .cbio-unused-table img {
+	max-width: 60px !important;
+	max-height: 60px !important;
+	display: block !important;
+	object-fit: contain;
 }
 
 /* ===== TABS ===== */
@@ -354,16 +347,26 @@ input[type="radio"]:disabled + .cbio-radio-label {
 	background: var(--cb-black)!important;
 	color: var(--cb-white)!important;
 	border: 1 solid var(--cb-black)!important;
+	padding: 10px 15px!important;
 }
 
 .wp-core-ui .button-secondary {
 	border-color: var(--cb-black)!important;
 	color: var(--cb-black)!important;
 	background: var(--cb-white)!important;
+	padding: 10px 15px;
+}
+
+.button-delete {
+	border-color: var(--cb-red) !important;
+	color: var(--cb-white) !important;
+	background: var(--cb-red) !important;
+	padding: 10px 15px !important;
 }
 
 .wp-core-ui .button-primary:hover,
-.wp-core-ui .button-secondary:hover {
+.wp-core-ui .button-secondary:hover,
+.button-delete:hover {
 	opacity: 0.6;
 }
 

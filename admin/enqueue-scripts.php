@@ -7,8 +7,9 @@ function cbio_enqueue_admin_assets( $hook ) {
 	}
 
 	$allowed_pages = array(
-		'coding-bunny-image-optimizer-lite',
-		'cbio-system-info'
+		'coding-bunny-image-optimizer',
+		'coding-bunny-image-watermark',
+		'coding-bunny-image-cleaner',
 	);
 
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended

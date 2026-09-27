@@ -4,6 +4,8 @@ if (!defined('ABSPATH')) {
     exit();
 }
 
+require_once plugin_dir_path(__DIR__) . '/includes/image-exif.php';
+
 function cbio_convert_images($file_path, $output_path, $format)
 {
     try {
@@ -13,24 +15,19 @@ function cbio_convert_images($file_path, $output_path, $format)
 
         $quality_webp = (int) get_option('cbio_quality_webp', 80);
         $quality_avif = (int) get_option('cbio_quality_avif', 80);
-        $quality_webp_png = (int) get_option('cbio_quality_webp_png', 85);
-        $quality_avif_png = (int) get_option('cbio_quality_avif_png', 65);
 
         $image_info = getimagesize($file_path);
-        $is_transparent = false;
 
-        if ($image_info[2] === IMAGETYPE_PNG) {
-            $img = @imagecreatefrompng($file_path);
-            if ($img !== false) {
-                $is_transparent = imagecolortransparent($img) >= 0 || (imageistruecolor($img) && ((imagecolorat($img, 0, 0) >> 24) & 0x7f) > 0);
-                imagedestroy($img);
-            }
-        }
-
-        $quality = $is_transparent ? ($format === 'webp' ? $quality_webp_png : $quality_avif_png) : ($format === 'webp' ? $quality_webp : $quality_avif);
+        $quality = ($format === 'webp' ? $quality_webp : $quality_avif);
 
         if (extension_loaded('imagick')) {
             $imagick = new Imagick($file_path);
+
+            $profiles = $imagick->getImageProfiles('icc', true);
+
+            if (!empty($profiles) || $imagick->getImageColorspace() !== Imagick::COLORSPACE_SRGB) {
+                $imagick->transformImageColorspace(Imagick::COLORSPACE_SRGB);
+            }
 
             if ($format === 'avif') {
                 $formats = Imagick::queryFormats('AVIF');
@@ -38,14 +35,16 @@ function cbio_convert_images($file_path, $output_path, $format)
                     $imagick->clear();
                     $imagick->destroy();
                 } else {
-                    $imagick->setCompressionQuality($quality);
+                    $imagick->setImageCompressionQuality($quality);
                     $imagick->setImageFormat('avif');
                     $result = $imagick->writeImage($output_path);
                     $imagick->clear();
                     $imagick->destroy();
+
                     if ($result && get_option('cbio_remove_metadata', '0') === '1') {
                         cbio_remove_image_metadata($output_path);
                     }
+
                     return $result;
                 }
             } else {
@@ -57,9 +56,11 @@ function cbio_convert_images($file_path, $output_path, $format)
                 $result = $imagick->writeImage($output_path);
                 $imagick->clear();
                 $imagick->destroy();
+
                 if ($result && get_option('cbio_remove_metadata', '0') === '1') {
                     cbio_remove_image_metadata($output_path);
                 }
+
                 return $result;
             }
         }
@@ -206,7 +207,7 @@ add_filter('wp_handle_upload', 'cbio_convert_image');
 add_action('wp_ajax_get_all_image_ids', function () {
     check_ajax_referer('convert_webp_nonce', 'nonce');
     if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Unauthorized', 'coding-bunny-image-optimizer-lite')]);
+        wp_send_json_error(['message' => __('Unauthorized', 'coding-bunny-image-optimizer')]);
     }
 
     $args = [
@@ -238,7 +239,7 @@ add_action('add_attachment', function ($post_ID) {
 });
 
 add_filter('manage_upload_columns', function ($columns) {
-    $columns['cbio_optimized'] = __('Status', 'coding-bunny-image-optimizer-lite');
+    $columns['cbio_optimized'] = __('Status', 'coding-bunny-image-optimizer');
     return $columns;
 });
 
@@ -248,9 +249,9 @@ add_action(
         if ($column_name === 'cbio_optimized') {
             $is_optimized = get_post_meta($post_id, '_cbio_optimized', true);
             if ($is_optimized === 'yes') {
-                echo '<span style="color:#34A853;">' . esc_html__('Optimized', 'coding-bunny-image-optimizer-lite') . '</span>';
+                echo '<span style="color:#34A853;">' . esc_html__('Optimized', 'coding-bunny-image-optimizer') . '</span>';
             } else {
-                echo '<span style="color:#EA4335;">' . esc_html__('Not Optimized', 'coding-bunny-image-optimizer-lite') . '</span>';
+                echo '<span style="color:#EA4335;">' . esc_html__('Not Optimized', 'coding-bunny-image-optimizer') . '</span>';
             }
         }
     },

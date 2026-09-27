@@ -7,6 +7,20 @@ document.addEventListener('DOMContentLoaded', function () {
 	var optimizeProgressText = document. getElementById('cbio_optimize_progress_text');
 	var bulkData = window.cb_bulk_options_data || {};
 
+	// --- QUALITY PRESET BUTTONS (Lossy / Glossy / Lossless) ---
+	document.querySelectorAll('.cbio-quality-checkbox').forEach(function (radio) {
+		radio.addEventListener('change', function () {
+			if (! this.checked) return;
+
+			var targetId = this.name.replace('_preset', '');
+			var targetInput = document.getElementById(targetId);
+
+			if (targetInput) {
+				targetInput.value = this.value;
+			}
+		});
+	});
+
 	if (typeof bulkData.show_bulk_options !== 'undefined' && ! bulkData.show_bulk_options) {
 		if (optimizeAllBtn) {
 			optimizeAllBtn.disabled = true;
