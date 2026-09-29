@@ -4,7 +4,7 @@ Tags: webp, avif, image optimization, lazy load, resize
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 4.0.0
+Stable tag: 4.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,11 @@ Starting from version 4.0.0 all the features of the former PRO version are inclu
 * Lazy loading: images load only when visible.
 * Preload of the critical (LCP) image for better Core Web Vitals.
 
+= Clear admin interface =
+
+* Settings organized in a sidebar, with an "ON" badge on the features that are active.
+* Server information at a glance: image library in use (Imagick or GD), WebP and AVIF support, output format and conversion engine.
+
 = Add-ons =
 
 Image Cleaner, Image Watermarker, Image Protector and Image Organizer are available as free add-ons on GitHub.
@@ -63,7 +68,7 @@ If you were using the former PRO version from GitHub, deactivate and delete it b
 
 = How do I enable automatic image conversion? =
 
-Open the plugin settings and turn on "Enable Conversion".
+Open the Conversion tab in the plugin settings and turn on "Automatic Conversion".
 
 = Can I keep the original images after conversion? =
 
@@ -71,13 +76,25 @@ Yes. Leave the "Delete Original Images" option off.
 
 = How do I set the maximum dimensions for image resizing? =
 
-Set the maximum width and height in the resizing section of the settings.
+Set the maximum width and height in the Resizing tab of the settings.
+
+= How do I know if my server supports AVIF? =
+
+The sidebar of the plugin settings shows whether WebP and AVIF are supported by your server. If the selected output format is not supported, it is highlighted in yellow.
 
 = Do I still need a license? =
 
 No. Since version 4.0.0 every feature is free and the plugin no longer has a license system.
 
 == Changelog ==
+
+= 4.0.1: 2026-09-29 =
+* Improvement: Redesigned admin interface.
+* New: Sidebar navigation with an "ON" badge on active features.
+* New: Server information panel showing the image library in use, WebP and AVIF support, output format and conversion engine.
+* Improvement: Restyled Free Add-ons page, now integrated in the same layout as the settings.
+* Improvement: Invalid tab parameters now fall back to the Conversion tab.
+* Improvement: Updated styles for the free add-ons, including result counters in the sidebar and a restyled pagination.
 
 = 4.0.0: 2026-09-27 =
 * New: All former PRO features are now included for free: quality settings, thumbnail sizes, bulk optimization, fix image attachments, ALT text generator and metadata removal.
@@ -87,6 +104,9 @@ No. Since version 4.0.0 every feature is free and the plugin no longer has a lic
 * Improvement: Obsolete license and statistics data is removed from the database on update.
 
 == Upgrade Notice ==
+
+= 4.0.1 =
+New admin interface with sidebar navigation and a server information panel. No settings are changed.
 
 = 4.0.0 =
 All PRO features are now free. The Dashboard page has been removed. If you use the add-ons, update them to the latest version from GitHub.

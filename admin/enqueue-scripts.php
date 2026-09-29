@@ -10,6 +10,7 @@ function cbio_enqueue_admin_assets( $hook ) {
 		'coding-bunny-image-optimizer',
 		'coding-bunny-image-watermark',
 		'coding-bunny-image-cleaner',
+		'cbio-addons',
 	);
 
 	$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended

@@ -4,7 +4,7 @@
  * Plugin Name: CodingBunny Image Optimizer
  * Plugin URI:  https://coding-bunny.com/image-optimizer/
  * Description: Speed up your site! Compress and optimize images automatically.
- * Version:     4.0.0
+ * Version:     4.0.1
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author:      CodingBunny
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CBIO_VERSION', '4.0.0' );
+define( 'CBIO_VERSION', '4.0.1' );
 define( 'CBIO_PLUGIN_FILE', __FILE__ );
 
 class CodingBunnyImageOptimizer {
@@ -34,7 +34,9 @@ class CodingBunnyImageOptimizer {
 
     private function load_dependencies() {
         $files_to_include = [
+            'header.php',
             'admin-menu.php',
+            'addons.php',
             'image-optimizer.php',
             'bulk-edit.php',
             'enqueue-scripts.php',
@@ -52,6 +54,7 @@ class CodingBunnyImageOptimizer {
     private function register_hooks() {
         add_action( 'admin_init', [ $this, 'remove_legacy_data' ] );
         add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), [ $this, 'add_action_links' ] );
+        add_filter( 'plugin_row_meta', [ $this, 'add_row_meta' ], 10, 2 );
     }
 
     public function remove_legacy_data() {
@@ -88,6 +91,17 @@ class CodingBunnyImageOptimizer {
             $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=coding-bunny-image-optimizer' ) ) . '">' . esc_html__( 'Settings', 'coding-bunny-image-optimizer-lite' ) . '</a>';
             array_unshift( $links, $settings_link );
         }
+        return $links;
+    }
+
+    public function add_row_meta( $links, $file ) {
+        if ( plugin_basename( __FILE__ ) !== $file || ! is_array( $links ) ) {
+            return $links;
+        }
+
+        $links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=cbio-addons' ) ) . '">' . esc_html__( 'Free Add-ons', 'coding-bunny-image-optimizer-lite' ) . '</a>';
+        $links[] = '<a href="' . esc_url( CBIO_SPONSOR_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Sponsor', 'coding-bunny-image-optimizer-lite' ) . '</a>';
+
         return $links;
     }
 }

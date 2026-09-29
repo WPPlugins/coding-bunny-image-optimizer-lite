@@ -151,7 +151,7 @@ function cbio_enqueue_browser_convert_script() {
 	);
 
 	if ( function_exists( 'wp_set_script_translations' ) ) {
-		wp_set_script_translations( 'cbio-browser-convert', 'coding-bunny-image-optimizer' );
+		wp_set_script_translations( 'cbio-browser-convert', 'coding-bunny-image-optimizer-lite' );
 	}
 
 	wp_enqueue_script( 'cbio-browser-convert' );
@@ -168,11 +168,11 @@ function cbio_enqueue_browser_convert_script() {
 			'nonce'           => wp_create_nonce( 'cbio_convert_nonce' ),
 			'fallback_server' => true,
 			'i18n'            => [
-				'preparing'   => __( 'Preparing images...', 'coding-bunny-image-optimizer' ),
-				'converted'   => __( 'Converted in browser', 'coding-bunny-image-optimizer' ),
-				'skipped'     => __( 'Skipped (not convertible)', 'coding-bunny-image-optimizer' ),
-				'failed'      => __( 'Browser conversion failed, using original.', 'coding-bunny-image-optimizer' ),
-				'unsupported' => __( 'Format not supported in this browser, using original.', 'coding-bunny-image-optimizer' ),
+				'preparing'   => __( 'Preparing images...', 'coding-bunny-image-optimizer-lite' ),
+				'converted'   => __( 'Converted in browser', 'coding-bunny-image-optimizer-lite' ),
+				'skipped'     => __( 'Skipped (not convertible)', 'coding-bunny-image-optimizer-lite' ),
+				'failed'      => __( 'Browser conversion failed, using original.', 'coding-bunny-image-optimizer-lite' ),
+				'unsupported' => __( 'Format not supported in this browser, using original.', 'coding-bunny-image-optimizer-lite' ),
 			],
 		]
 	);
@@ -250,7 +250,7 @@ function cbio_detect_page_builders() {
 function cbio_setup_ajax_scripts() {
 	if ( ! check_ajax_referer( 'media-form', '_wpnonce', false ) ) {
 		if ( ! check_ajax_referer( 'media-form', false, false ) ) {
-			wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'coding-bunny-image-optimizer' ) ], 400 );
+			wp_send_json_error( [ 'message' => __( 'Invalid nonce.', 'coding-bunny-image-optimizer-lite' ) ], 400 );
 		}
 	}
 

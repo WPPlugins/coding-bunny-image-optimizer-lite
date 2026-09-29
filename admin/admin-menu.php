@@ -6,8 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function cbio_menu() {
 	add_menu_page(
-		esc_html__( 'CodingBunny Image Optimizer', 'coding-bunny-image-optimizer' ),
-		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer' ),
+		esc_html__( 'CodingBunny Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
 		'manage_options',
 		'coding-bunny-image-optimizer',
 		'cbio_settings_page',
@@ -17,8 +17,8 @@ function cbio_menu() {
 	
 	add_submenu_page(
 		'coding-bunny-image-optimizer',
-		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer' ),
-		esc_html__( 'Optimizer', 'coding-bunny-image-optimizer' ),
+		esc_html__( 'Image Optimizer', 'coding-bunny-image-optimizer-lite' ),
+		esc_html__( 'Optimizer', 'coding-bunny-image-optimizer-lite' ),
 		'manage_options',
 		'coding-bunny-image-optimizer',
 		'cbio_settings_page'
@@ -42,10 +42,18 @@ function cbio_reorder_submenus() {
                 }
             }
         }
+        $addons_item = null;
         foreach ($submenu['coding-bunny-image-optimizer'] as $item) {
+            if ('cbio-addons' === $item[2]) {
+                $addons_item = $item;
+                continue;
+            }
             if (!in_array($item[2], $ordine, true)) {
                 $nuovo_submenu[] = $item;
             }
+        }
+        if ($addons_item) {
+            $nuovo_submenu[] = $addons_item;
         }
         $submenu['coding-bunny-image-optimizer'] = $nuovo_submenu;
     }

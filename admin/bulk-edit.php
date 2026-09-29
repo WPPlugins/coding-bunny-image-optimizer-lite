@@ -39,7 +39,7 @@ add_action('admin_enqueue_scripts', function() {
 		wp_localize_script('cbio-media-grid-bulk', 'cbioBulkMediaGrid', [
 			'nonce' => wp_create_nonce('convert_webp_nonce'),
 			'ajax_url' => esc_url(admin_url('admin-ajax.php')),
-			'label' => __('Optimize Selected Images', 'coding-bunny-image-optimizer'),
+			'label' => __('Optimize Selected Images', 'coding-bunny-image-optimizer-lite'),
 		]);
 	}
 
@@ -58,7 +58,7 @@ add_action('admin_enqueue_scripts', function() {
 
 add_filter('bulk_actions-upload', function($bulk_actions) {
 	if (get_option('cbio_show_bulk_options', '1') === '1') {
-		$bulk_actions['cbio_optimize_images'] = __('Optimize Selected Images', 'coding-bunny-image-optimizer');
+		$bulk_actions['cbio_optimize_images'] = __('Optimize Selected Images', 'coding-bunny-image-optimizer-lite');
 	}
 	return $bulk_actions;
 });
@@ -134,14 +134,14 @@ function cbio_bulk_optimize_admin_notice() {
 					'Optimized %d image.',
 					'Optimized %d images.',
 					$optimized_count,
-					'coding-bunny-image-optimizer'
+					'coding-bunny-image-optimizer-lite'
 				),
 				$optimized_count
 			);
 			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( $message ) . '</p></div>';
 		} else {
 			echo '<div class="notice notice-warning is-dismissible"><p>' . 
-				esc_html__( 'No images were found to optimize.', 'coding-bunny-image-optimizer' ) .
+				esc_html__( 'No images were found to optimize.', 'coding-bunny-image-optimizer-lite' ) .
 				'</p></div>';
 		}
 	}
@@ -151,7 +151,7 @@ add_action('wp_ajax_cbio_get_total_images', 'cbio_get_total_images');
 function cbio_get_total_images() {
 	check_ajax_referer('convert_webp_nonce', 'nonce');
 	if (!current_user_can('manage_options')) {
-		wp_send_json_error(__('Unauthorized user', 'coding-bunny-image-optimizer'));
+		wp_send_json_error(__('Unauthorized user', 'coding-bunny-image-optimizer-lite'));
 	}
 	global $wpdb;
 	$cache_key = 'cbio_total_images_count_v3';
@@ -176,7 +176,7 @@ add_action('wp_ajax_cbio_get_image_batch', 'cbio_get_image_batch');
 function cbio_get_image_batch() {
 	check_ajax_referer('convert_webp_nonce', 'nonce');
 	if (!current_user_can('manage_options')) {
-		wp_send_json_error(__('Unauthorized user', 'coding-bunny-image-optimizer'));
+		wp_send_json_error(__('Unauthorized user', 'coding-bunny-image-optimizer-lite'));
 	}
 	global $wpdb;
 	$batch_size = (int) get_option('cbio_batch_size', 5);
@@ -371,10 +371,10 @@ add_action('wp_ajax_convert_to_webp_multiple', 'cbio_convert_to_webp_multiple');
 function cbio_convert_to_webp_multiple() {
 	check_ajax_referer('convert_webp_nonce', 'nonce');
 	if (! current_user_can('manage_options')) {
-		wp_send_json_error(__('Unauthorized user', 'coding-bunny-image-optimizer'));
+		wp_send_json_error(__('Unauthorized user', 'coding-bunny-image-optimizer-lite'));
 	}
 	if (!isset($_POST['ids']) || !is_array($_POST['ids']) || empty($_POST['ids'])) {
-		wp_send_json_error(__('No images selected', 'coding-bunny-image-optimizer'));
+		wp_send_json_error(__('No images selected', 'coding-bunny-image-optimizer-lite'));
 	}
 	$ids = array_map('intval', $_POST['ids']);
 	$ids = array_filter($ids, function($id) {
@@ -483,14 +483,14 @@ function cbio_update_post_image_urls() {
 	
 	if (! $nonce_verified) {
 		wp_send_json_error([
-			'message' => __('Nonce verification failed', 'coding-bunny-image-optimizer')
+			'message' => __('Nonce verification failed', 'coding-bunny-image-optimizer-lite')
 		]);
 		return;
 	}
 
 	if (! current_user_can('manage_options')) {
 		wp_send_json_error([
-			'message' => __('Unauthorized user', 'coding-bunny-image-optimizer')
+			'message' => __('Unauthorized user', 'coding-bunny-image-optimizer-lite')
 		]);
 		return;
 	}
@@ -537,7 +537,7 @@ function cbio_update_post_image_urls_batch($offset = 0, $batch_size = 20) {
 			'total' => 0,
 			'updated' => 0,
 			'next_offset' => 0,
-			'message' => __('No posts with images found', 'coding-bunny-image-optimizer')
+			'message' => __('No posts with images found', 'coding-bunny-image-optimizer-lite')
 		);
 	}
 	
@@ -568,7 +568,7 @@ function cbio_update_post_image_urls_batch($offset = 0, $batch_size = 20) {
 			'total' => $total,
 			'updated' => 0,
 			'next_offset' => $offset,
-			'message' => __('All posts processed', 'coding-bunny-image-optimizer')
+			'message' => __('All posts processed', 'coding-bunny-image-optimizer-lite')
 		);
 	}
 
@@ -662,7 +662,7 @@ foreach ($matches as $match) {
 		'next_offset' => $offset + $batch_size,
 		'message' => sprintf(
 			/* translators: 1: processed posts, 2: total posts, 3: updated posts */
-			__('Processed %1$d of %2$d posts (%3$d updated)', 'coding-bunny-image-optimizer'),
+			__('Processed %1$d of %2$d posts (%3$d updated)', 'coding-bunny-image-optimizer-lite'),
 			$processed,
 			$total,
 			$updated_count
