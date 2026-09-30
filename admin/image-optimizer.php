@@ -531,7 +531,8 @@ function cbio_settings_page() {
 }
 
 add_action('admin_enqueue_scripts', function($hook) {
-if (strpos($hook, 'coding-bunny-image-optimizer-lite') !== false) {
+$cbio_page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+if ('coding-bunny-image-optimizer' === $cbio_page) {
 wp_enqueue_script(
 'cbio-scripts',
 plugin_dir_url(__DIR__) . 'assets/js/cbio-scripts.js',

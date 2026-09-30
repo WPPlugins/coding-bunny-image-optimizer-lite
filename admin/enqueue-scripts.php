@@ -37,6 +37,8 @@ function cbio_enqueue_admin_assets( $hook ) {
 	};
 
 	$load( 'style',  'coding-bunny-admin-styles',     'css/cbio-styles.css' );
-	$load( 'script', 'coding-bunny-admin-script',     'js/cbio-scripts.js', array( 'jquery' ) );
+	if ( 'coding-bunny-image-optimizer' !== $page ) {
+		$load( 'script', 'coding-bunny-admin-script', 'js/cbio-scripts.js', array( 'jquery' ) );
+	}
 }
 add_action( 'admin_enqueue_scripts', 'cbio_enqueue_admin_assets' );

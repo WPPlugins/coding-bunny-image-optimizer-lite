@@ -21,16 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
 		});
 	});
 
-	if (typeof bulkData.show_bulk_options !== 'undefined' && ! bulkData.show_bulk_options) {
-		if (optimizeAllBtn) {
-			optimizeAllBtn.disabled = true;
-			optimizeAllBtn.classList.add('cbio-disabled-btn');
-		}
-		if (optimizeAllStatus) optimizeAllStatus.style.display = '';
-		if (optimizeProgress) optimizeProgress.style.display = 'none';
-	}
-
-	if (optimizeAllBtn && ! optimizeAllBtn.dataset.optimizeHandlerAttached && bulkData.show_bulk_options) {
+	if (optimizeAllBtn && ! optimizeAllBtn.dataset.optimizeHandlerAttached && bulkData.ajax_url) {
 		optimizeAllBtn.dataset.optimizeHandlerAttached = "1";
 
 		optimizeAllBtn.addEventListener('click', function () {
