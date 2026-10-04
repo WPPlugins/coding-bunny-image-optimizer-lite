@@ -4,7 +4,7 @@ Tags: webp, avif, image optimization, lazy load, resize
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 4.0.2
+Stable tag: 4.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,12 @@ No. Since version 4.0.0 every feature is free and the plugin no longer has a lic
 
 == Changelog ==
 
+= 4.0.3: 2026-10-04 =
+* Fix: Lazy loading is now also applied to content images without width and height attributes, which WordPress skipped.
+* Fix: The featured image of the current post or page is no longer lazy loaded when the theme displays it outside the loop.
+* Fix: Turning lazy loading off no longer disables the native WordPress lazy loading.
+* Improvement: Images marked as high priority are never lazy loaded.
+
 = 4.0.2: 2026-09-30 =
 * Fix: The "Optimize All Images", "Fix Image Attachments" and "Generate Alt Text" buttons did nothing because their scripts were not loaded on the settings page.
 * Fix: "Optimize All Images" no longer stops working when the media library bulk action is disabled.
@@ -109,6 +115,9 @@ No. Since version 4.0.0 every feature is free and the plugin no longer has a lic
 * Improvement: Obsolete license and statistics data is removed from the database on update.
 
 == Upgrade Notice ==
+
+= 4.0.3 =
+Lazy loading fixes: more images are lazy loaded and the main image of the page is always loaded immediately.
 
 = 4.0.2 =
 Fixes the Optimize All Images, Fix Image Attachments and Generate Alt Text buttons. Recommended update.

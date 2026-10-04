@@ -35,17 +35,37 @@ function cbio_mark_first_img_above_fold($content) {
 }
 add_filter('the_content', 'cbio_mark_first_img_above_fold', 7);
 
+function cbio_lazyload_enabled() {
+    return get_option('cbio_enable_lazyload', '0') === '1';
+}
+
+function cbio_is_main_featured_image($attachment_id) {
+    if (!is_singular()) return false;
+    $queried_id = get_queried_object_id();
+    if (!$queried_id) return false;
+    return (int) get_post_thumbnail_id($queried_id) === (int) $attachment_id;
+}
+
 function cbio_control_content_lazyload($value, $image, $context) {
-    if (get_option('cbio_enable_lazyload', '0') !== '1') return false;
-    if ($context === 'the_post_thumbnail') return false;
+    if (!cbio_lazyload_enabled()) return $value;
     if (is_string($image) && strpos($image, 'cbio-above-fold') !== false) return false;
-    if (is_string($image) && (strpos($image, 'loading="eager"') !== false || strpos($image, "loading='eager'") !== false)) return false;
+    if (is_string($image) && preg_match('/\sfetchpriority=["\']high["\']/i', $image)) return false;
     return 'lazy';
 }
 add_filter('wp_img_tag_add_loading_attr', 'cbio_control_content_lazyload', 10, 3);
 
+function cbio_add_lazyload_to_content_img($filtered_image, $context, $attachment_id) {
+    if (!cbio_lazyload_enabled()) return $filtered_image;
+    if (preg_match('/\sloading=["\']?[a-z]+/i', $filtered_image)) return $filtered_image;
+    if (strpos($filtered_image, 'cbio-above-fold') !== false) return $filtered_image;
+    if (preg_match('/\sfetchpriority=["\']high["\']/i', $filtered_image)) return $filtered_image;
+    if (!preg_match('/\ssrc=/i', $filtered_image)) return $filtered_image;
+    return preg_replace('/^<img\b/i', '<img loading="lazy"', $filtered_image, 1);
+}
+add_filter('wp_content_img_tag', 'cbio_add_lazyload_to_content_img', 20, 3);
+
 function cbio_init_first_thumbnail_flag($query) {
-    if ($query->is_main_query() && (is_archive() || is_home())) {
+    if ($query->is_main_query() && ($query->is_archive() || $query->is_home())) {
         global $cbio_first_thumbnail_in_loop;
         $cbio_first_thumbnail_in_loop = true;
     }
@@ -54,26 +74,25 @@ add_action('pre_get_posts', 'cbio_init_first_thumbnail_flag');
 
 function cbio_control_attachment_lazyload($attr, $attachment, $size) {
     global $cbio_first_thumbnail_in_loop;
-    if (get_option('cbio_enable_lazyload', '0') !== '1') {
-        $attr['loading'] = 'eager';
-        return $attr;
-    }
+    if (!cbio_lazyload_enabled()) return $attr;
+    if (is_admin()) return $attr;
     if (isset($attr['class']) && strpos($attr['class'], 'cbio-above-fold') !== false) {
         $attr['loading'] = 'eager';
         return $attr;
     }
-    if (is_singular() && in_the_loop() && get_post_thumbnail_id() === $attachment->ID) {
+    if (cbio_is_main_featured_image($attachment->ID)) {
         $attr['loading'] = 'eager';
         return $attr;
     }
     if (!empty($cbio_first_thumbnail_in_loop) && (is_archive() || is_home()) && in_the_loop()) {
-        if (get_post_thumbnail_id() === $attachment->ID) {
+        if ((int) get_post_thumbnail_id() === (int) $attachment->ID) {
             $attr['loading'] = 'eager';
             $cbio_first_thumbnail_in_loop = false;
             return $attr;
         }
     }
-    if (!isset($attr['loading'])) $attr['loading'] = 'lazy';
+    if (isset($attr['fetchpriority']) && 'high' === $attr['fetchpriority']) return $attr;
+    if (empty($attr['loading'])) $attr['loading'] = 'lazy';
     return $attr;
 }
 add_filter('wp_get_attachment_image_attributes', 'cbio_control_attachment_lazyload', 10, 3);
@@ -121,7 +140,7 @@ function cbio_output_preload_link($url, $srcset = '', $sizes = '') {
 
 function cbio_fetchpriority_featured_image($attr, $attachment, $size) {
     if (!is_singular() || is_admin()) return $attr;
-    if (!in_the_loop() || $attachment->ID !== get_post_thumbnail_id()) return $attr;
+    if (!cbio_is_main_featured_image($attachment->ID)) return $attr;
     if (get_option('cbio_enable_lcp_preload', '0') === '1') {
         $attr['fetchpriority'] = 'high';
         if (isset($attr['loading'])) unset($attr['loading']);
