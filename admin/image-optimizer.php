@@ -8,6 +8,7 @@ include_once plugin_dir_path(__DIR__) . 'includes/image-convert.php';
 include_once plugin_dir_path(__DIR__) . 'includes/image-resize.php';
 include_once plugin_dir_path(__DIR__) . 'includes/image-thumbnail.php';
 include_once plugin_dir_path(__DIR__) . 'includes/image-alt-generator.php';
+include_once plugin_dir_path(__DIR__) . 'includes/image-alt-ai.php';
 include_once plugin_dir_path(__DIR__) . 'includes/image-exif.php';
 include_once plugin_dir_path(__DIR__) . 'includes/image-lazyload.php';
 include_once plugin_dir_path(__DIR__) . 'includes/fix-attachments.php';
@@ -75,6 +76,50 @@ function cbio_settings_page() {
 				$template = sanitize_text_field( wp_unslash($_POST['cbio_alt_text_template']) );
 				update_option('cbio_alt_text_template', $template);
 			}
+
+			$alt_method = isset( $_POST['cbio_alt_method'] ) ? sanitize_key( wp_unslash( $_POST['cbio_alt_method'] ) ) : 'template';
+			update_option( 'cbio_alt_method', in_array( $alt_method, array( 'template', 'ai' ), true ) ? $alt_method : 'template' );
+
+			$ai_provider = isset( $_POST['cbio_ai_provider'] ) ? sanitize_key( wp_unslash( $_POST['cbio_ai_provider'] ) ) : 'openai';
+			$previous_provider = get_option( 'cbio_ai_provider', 'openai' );
+			if ( ! array_key_exists( $ai_provider, cbio_ai_providers() ) ) {
+				$ai_provider = 'openai';
+			}
+			update_option( 'cbio_ai_provider', $ai_provider );
+
+			$ai_model = isset( $_POST['cbio_ai_model'] ) ? sanitize_text_field( wp_unslash( $_POST['cbio_ai_model'] ) ) : '';
+			if ( $previous_provider !== $ai_provider ) {
+				$ai_model = '';
+			}
+			update_option( 'cbio_ai_model', $ai_model );
+
+			$ai_language = isset( $_POST['cbio_ai_language'] ) ? sanitize_text_field( wp_unslash( $_POST['cbio_ai_language'] ) ) : '';
+			update_option( 'cbio_ai_language', $ai_language );
+
+			update_option( 'cbio_ai_instructions', isset( $_POST['cbio_ai_instructions'] ) ? sanitize_textarea_field( wp_unslash( $_POST['cbio_ai_instructions'] ) ) : '' );
+			update_option( 'cbio_ai_prefix', isset( $_POST['cbio_ai_prefix'] ) ? sanitize_text_field( wp_unslash( $_POST['cbio_ai_prefix'] ) ) : '' );
+			update_option( 'cbio_ai_suffix', isset( $_POST['cbio_ai_suffix'] ) ? sanitize_text_field( wp_unslash( $_POST['cbio_ai_suffix'] ) ) : '' );
+			update_option( 'cbio_ai_use_keyphrase', isset( $_POST['cbio_ai_use_keyphrase'] ) ? '1' : '0' );
+			update_option( 'cbio_alt_update_title', isset( $_POST['cbio_alt_update_title'] ) ? '1' : '0' );
+			update_option( 'cbio_alt_update_caption', isset( $_POST['cbio_alt_update_caption'] ) ? '1' : '0' );
+			update_option( 'cbio_alt_update_description', isset( $_POST['cbio_alt_update_description'] ) ? '1' : '0' );
+			update_option( 'cbio_alt_sync_content', isset( $_POST['cbio_alt_sync_content'] ) ? '1' : '0' );
+			update_option( 'cbio_alt_protected_words', isset( $_POST['cbio_alt_protected_words'] ) ? sanitize_text_field( wp_unslash( $_POST['cbio_alt_protected_words'] ) ) : '' );
+
+			$ai_max_length = isset( $_POST['cbio_ai_max_length'] ) ? absint( $_POST['cbio_ai_max_length'] ) : 125;
+			update_option( 'cbio_ai_max_length', max( 50, min( 250, $ai_max_length ) ) );
+
+			if ( ! cbio_ai_key_from_constant() ) {
+				if ( ! empty( $_POST['cbio_ai_remove_key'] ) ) {
+					delete_option( 'cbio_ai_api_key' );
+				} elseif ( ! empty( $_POST['cbio_ai_api_key'] ) ) {
+					$api_key = trim( sanitize_text_field( wp_unslash( $_POST['cbio_ai_api_key'] ) ) );
+					if ( '' !== $api_key ) {
+						update_option( 'cbio_ai_api_key', $api_key, false );
+						cbio_ai_clear_error();
+					}
+				}
+			}
 		}
 		elseif ( $current_tab === 'sizes' ) {
 			$enabled_image_sizes = isset( $_POST['enabled_image_sizes'] ) ? array_map( 'sanitize_text_field', wp_unslash( $_POST['enabled_image_sizes'] ) ) : [];
@@ -108,6 +153,24 @@ function cbio_settings_page() {
 	$enable_lcp_preload       = get_option( 'cbio_enable_lcp_preload', '0' );
 	$enable_lazyload          = get_option( 'cbio_enable_lazyload', '0' );
 	$alt_text_template        = get_option('cbio_alt_text_template', '{filename}');
+	$alt_method               = get_option( 'cbio_alt_method', 'template' );
+	$ai_provider              = cbio_ai_get_provider();
+	$ai_providers             = cbio_ai_providers();
+	$ai_model                 = (string) get_option( 'cbio_ai_model', '' );
+	$ai_language              = (string) get_option( 'cbio_ai_language', '' );
+	$ai_max_length            = cbio_ai_get_max_length();
+	$ai_key_constant          = cbio_ai_key_from_constant();
+	$ai_has_key               = '' !== cbio_ai_get_api_key();
+	$ai_last_error            = get_option( 'cbio_ai_last_error', array() );
+	$ai_instructions          = (string) get_option( 'cbio_ai_instructions', '' );
+	$ai_prefix                = (string) get_option( 'cbio_ai_prefix', '' );
+	$ai_suffix                = (string) get_option( 'cbio_ai_suffix', '' );
+	$ai_use_keyphrase         = get_option( 'cbio_ai_use_keyphrase', '1' );
+	$alt_update_title         = get_option( 'cbio_alt_update_title', '0' );
+	$alt_update_caption       = get_option( 'cbio_alt_update_caption', '0' );
+	$alt_update_description   = get_option( 'cbio_alt_update_description', '0' );
+	$alt_sync_content         = get_option( 'cbio_alt_sync_content', '1' );
+	$alt_protected_words      = (string) get_option( 'cbio_alt_protected_words', '' );
 	$convert_method           = get_option('cbio_convert_method', 'server');
 
 	if ( ! is_array( $enabled_image_sizes ) ) {
@@ -414,6 +477,173 @@ function cbio_settings_page() {
 				<?php submit_button( esc_html__('Save Settings', 'coding-bunny-image-optimizer-lite') ); ?>
 
 			<?php elseif ( $active_tab === 'alttext' ): ?>
+				<table class="cbio-form-table">
+					<tr valign="top">
+						<th scope="row">
+							<label for="cbio_alt_method_template"><?php esc_html_e( 'Generation Method', 'coding-bunny-image-optimizer-lite' ); ?></label>
+						</th>
+						<td>
+							<div class="cbio-radio-button-wrapper">
+								<input type="radio" id="cbio_alt_method_template" name="cbio_alt_method" value="template" <?php checked( $alt_method, 'template' ); ?> />
+								<label for="cbio_alt_method_template" class="cbio-radio-label">
+									<span class="dashicons dashicons-editor-code"></span>
+									<?php esc_html_e( 'Template', 'coding-bunny-image-optimizer-lite' ); ?>
+								</label>
+							</div>
+							<div class="cbio-radio-button-wrapper">
+								<input type="radio" id="cbio_alt_method_ai" name="cbio_alt_method" value="ai" <?php checked( $alt_method, 'ai' ); ?> />
+								<label for="cbio_alt_method_ai" class="cbio-radio-label">
+									<span class="dashicons dashicons-superhero-alt"></span>
+									<?php esc_html_e( 'AI', 'coding-bunny-image-optimizer-lite' ); ?>
+									<span class="cbio-beta-badge"><?php esc_html_e( 'Beta', 'coding-bunny-image-optimizer-lite' ); ?></span>
+								</label>
+							</div>
+							<p class="cbio-notes">
+								<?php esc_html_e( 'With AI, the image is analyzed by the selected service, which describes what it actually shows. The template is used as a fallback if the AI request fails.', 'coding-bunny-image-optimizer-lite' ); ?>
+								<?php esc_html_e( 'AI generation is in beta: check the first results and report any problem.', 'coding-bunny-image-optimizer-lite' ); ?>
+							</p>
+						</td>
+					</tr>
+				</table>
+
+				<div id="cbio-ai-settings"<?php echo 'ai' === $alt_method ? '' : ' hidden'; ?>>
+					<?php if ( ! empty( $ai_last_error['message'] ) ) : ?>
+						<?php $ai_is_notice = isset( $ai_last_error['code'] ) && 'cbio_ai_model_switched' === $ai_last_error['code']; ?>
+						<div class="<?php echo $ai_is_notice ? 'cbio-info' : 'cbio-important'; ?>">
+							<?php
+							printf(
+								/* translators: 1: date and time of the event, 2: message. */
+								$ai_is_notice ? esc_html__( 'Note (%1$s): %2$s', 'coding-bunny-image-optimizer-lite' ) : esc_html__( 'Last AI error (%1$s): %2$s', 'coding-bunny-image-optimizer-lite' ),
+								esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $ai_last_error['time'] ) ),
+								esc_html( $ai_last_error['message'] )
+							);
+							?>
+						</div>
+					<?php endif; ?>
+					<table class="cbio-form-table">
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_provider"><?php esc_html_e( 'AI Service', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<select id="cbio_ai_provider" name="cbio_ai_provider">
+									<?php foreach ( $ai_providers as $provider_slug => $provider ) : ?>
+										<option value="<?php echo esc_attr( $provider_slug ); ?>" data-model="<?php echo esc_attr( $provider['default_model'] ); ?>" data-keys-url="<?php echo esc_url( $provider['keys_url'] ); ?>" <?php selected( $ai_provider, $provider_slug ); ?>><?php echo esc_html( $provider['label'] ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_api_key"><?php esc_html_e( 'API Key', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<?php if ( $ai_key_constant ) : ?>
+									<p class="cbio-notes"><?php esc_html_e( 'The API key is defined in wp-config.php with the CBIO_AI_API_KEY constant.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+								<?php else : ?>
+									<input type="password" class="cbio-input-wide" id="cbio_ai_api_key" name="cbio_ai_api_key" value="" autocomplete="new-password"
+										placeholder="<?php echo $ai_has_key ? esc_attr__( 'Saved. Enter a new key to replace it.', 'coding-bunny-image-optimizer-lite' ) : ''; ?>" />
+									<?php if ( $ai_has_key ) : ?>
+										<label class="cbio-remove-key">
+											<input type="checkbox" name="cbio_ai_remove_key" value="1" />
+											<?php esc_html_e( 'Remove the saved key', 'coding-bunny-image-optimizer-lite' ); ?>
+										</label>
+									<?php endif; ?>
+									<p class="cbio-notes">
+										<?php esc_html_e( 'Get your key from the provider dashboard:', 'coding-bunny-image-optimizer-lite' ); ?>
+										<a id="cbio_ai_keys_link" href="<?php echo esc_url( $ai_providers[ $ai_provider ]['keys_url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $ai_providers[ $ai_provider ]['keys_url'] ); ?></a>.
+										<?php esc_html_e( 'You can also define it in wp-config.php as CBIO_AI_API_KEY.', 'coding-bunny-image-optimizer-lite' ); ?>
+									</p>
+								<?php endif; ?>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_model"><?php esc_html_e( 'Model', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<input type="text" class="cbio-input-wide" id="cbio_ai_model" name="cbio_ai_model" value="<?php echo esc_attr( $ai_model ); ?>" list="cbio_ai_models_list" autocomplete="off"
+									data-saved-provider="<?php echo esc_attr( $ai_provider ); ?>"
+									placeholder="<?php echo esc_attr( $ai_providers[ $ai_provider ]['default_model'] ); ?>" />
+								<datalist id="cbio_ai_models_list"></datalist>
+								<button type="button" id="cbio_ai_refresh_models" class="button button-secondary"<?php disabled( ! $ai_has_key ); ?>>
+									<span class="dashicons dashicons-update"></span>
+									<?php esc_html_e( 'Load Models', 'coding-bunny-image-optimizer-lite' ); ?>
+								</button>
+								<span id="cbio_ai_models_status" class="cbio-status-text"></span>
+								<p class="cbio-notes"><?php esc_html_e( 'Leave empty to use the suggested model, or pick one of the models available with your key. If the chosen model is retired, the plugin switches to an available one automatically.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_language"><?php esc_html_e( 'Language', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<input type="text" id="cbio_ai_language" name="cbio_ai_language" value="<?php echo esc_attr( $ai_language ); ?>"
+									placeholder="<?php echo esc_attr( cbio_ai_default_language() ); ?>" />
+								<p class="cbio-notes"><?php esc_html_e( 'Language of the generated alt text. Leave empty to use the site language.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_max_length"><?php esc_html_e( 'Maximum Length', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<input type="number" id="cbio_ai_max_length" name="cbio_ai_max_length" min="50" max="250" value="<?php echo esc_attr( $ai_max_length ); ?>" />
+								<?php esc_html_e( 'characters', 'coding-bunny-image-optimizer-lite' ); ?>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_use_keyphrase"><?php esc_html_e( 'SEO Keyphrase', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<label class="cbio-toggle-label">
+									<input type="checkbox" class="cbio-toggle" id="cbio_ai_use_keyphrase" name="cbio_ai_use_keyphrase" value="1" <?php checked( $ai_use_keyphrase, '1' ); ?> />
+									<span class="cbio-slider"></span>
+									<?php esc_html_e( 'Use the focus keyphrase of the page when it fits the image.', 'coding-bunny-image-optimizer-lite' ); ?>
+								</label>
+								<p class="cbio-notes"><?php esc_html_e( 'Supports Yoast SEO, Rank Math, SEOPress and All in One SEO. For WooCommerce products, the product name and brand are always included.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_instructions"><?php esc_html_e( 'Additional Instructions', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<textarea id="cbio_ai_instructions" name="cbio_ai_instructions" rows="3" class="cbio-input-wide cbio-textarea"><?php echo esc_textarea( $ai_instructions ); ?></textarea>
+								<p class="cbio-notes"><?php esc_html_e( 'Optional. For example: "Use an informal tone" or "Always mention that the photos were taken in Forlì".', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_prefix"><?php esc_html_e( 'Prefix and Suffix', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<input type="text" id="cbio_ai_prefix" name="cbio_ai_prefix" value="<?php echo esc_attr( $ai_prefix ); ?>" placeholder="<?php esc_attr_e( 'Prefix', 'coding-bunny-image-optimizer-lite' ); ?>" />
+								<input type="text" id="cbio_ai_suffix" name="cbio_ai_suffix" value="<?php echo esc_attr( $ai_suffix ); ?>" placeholder="<?php esc_attr_e( 'Suffix', 'coding-bunny-image-optimizer-lite' ); ?>" />
+								<p class="cbio-notes"><?php esc_html_e( 'Optional text added before or after every AI alt text, for example your brand name.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							</td>
+						</tr>
+						<tr valign="top">
+							<th scope="row">
+								<label for="cbio_ai_test"><?php esc_html_e( 'Test', 'coding-bunny-image-optimizer-lite' ); ?></label>
+							</th>
+							<td>
+								<button type="button" id="cbio_ai_test" class="button button-secondary"<?php disabled( ! $ai_has_key ); ?>>
+									<span class="dashicons dashicons-yes-alt"></span>
+									<?php esc_html_e( 'Test Connection', 'coding-bunny-image-optimizer-lite' ); ?>
+								</button>
+								<span id="cbio_ai_test_result" class="cbio-status-text"></span>
+								<p class="cbio-notes"><?php esc_html_e( 'Generates the alt text for the latest image in the media library without saving it. Save the settings before testing.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+							</td>
+						</tr>
+					</table>
+					<div class="cbio-warning">
+						<?php esc_html_e( 'PRIVACY: With AI enabled, each image (resized to max 1024px) is sent to the selected provider together with its context: page or product title, brand, SEO keyphrase, site name, file name and your additional instructions. Each image is a separate request billed by the provider on your account.', 'coding-bunny-image-optimizer-lite' ); ?>
+					</div>
+				</div>
+
 				<div class="cbio-info">
 					<?php esc_html_e('The alt text is generated based on a customizable template. You can use the following tags:', 'coding-bunny-image-optimizer-lite'); ?>
 					<ul class="cbio-tag-list">
@@ -426,6 +656,7 @@ function cbio_settings_page() {
 					</ul>
 					<?php esc_html_e('Example: Photo of {post_title} - {site_title}', 'coding-bunny-image-optimizer-lite'); ?>
 				</div>
+
 				<table class="cbio-form-table">
 					<tr valign="top">
 						<th scope="row">
@@ -450,6 +681,53 @@ function cbio_settings_page() {
 								<span class="cbio-slider"></span>
 								<?php esc_html_e("Automatically generate alt text when uploading new images.", 'coding-bunny-image-optimizer-lite'); ?>
 							</label>
+						</td>
+					</tr>
+					<tr valign="top">
+						<th scope="row">
+							<label for="cbio_alt_update_title"><?php esc_html_e( 'Also Update', 'coding-bunny-image-optimizer-lite' ); ?></label>
+						</th>
+						<td>
+							<div class="cbio-toggle-group">
+								<label class="cbio-toggle-label">
+									<input type="checkbox" class="cbio-toggle" id="cbio_alt_update_title" name="cbio_alt_update_title" value="1" <?php checked( $alt_update_title, '1' ); ?> />
+									<span class="cbio-slider"></span>
+									<?php esc_html_e( 'Title', 'coding-bunny-image-optimizer-lite' ); ?>
+								</label>
+								<label class="cbio-toggle-label">
+									<input type="checkbox" class="cbio-toggle" id="cbio_alt_update_caption" name="cbio_alt_update_caption" value="1" <?php checked( $alt_update_caption, '1' ); ?> />
+									<span class="cbio-slider"></span>
+									<?php esc_html_e( 'Caption', 'coding-bunny-image-optimizer-lite' ); ?>
+								</label>
+								<label class="cbio-toggle-label">
+									<input type="checkbox" class="cbio-toggle" id="cbio_alt_update_description" name="cbio_alt_update_description" value="1" <?php checked( $alt_update_description, '1' ); ?> />
+									<span class="cbio-slider"></span>
+									<?php esc_html_e( 'Description', 'coding-bunny-image-optimizer-lite' ); ?>
+								</label>
+							</div>
+							<p class="cbio-notes"><?php esc_html_e( 'Copy the generated alt text into these image fields too. The caption may be shown under the image on the site.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+						</td>
+					</tr>
+					<tr valign="top">
+						<th scope="row">
+							<label for="cbio_alt_sync_content"><?php esc_html_e( 'Fill Empty Alt in Content', 'coding-bunny-image-optimizer-lite' ); ?></label>
+						</th>
+						<td>
+							<label class="cbio-toggle-label">
+								<input type="checkbox" class="cbio-toggle" id="cbio_alt_sync_content" name="cbio_alt_sync_content" value="1" <?php checked( $alt_sync_content, '1' ); ?> />
+								<span class="cbio-slider"></span>
+								<?php esc_html_e( 'Show the Media Library alt text on images already inserted in posts and pages with an empty alt.', 'coding-bunny-image-optimizer-lite' ); ?>
+							</label>
+							<p class="cbio-notes"><?php esc_html_e( 'The block editor saves the alt text inside the post when the image is inserted, so alt texts generated later would not appear without this option. Content is not modified in the database.', 'coding-bunny-image-optimizer-lite' ); ?></p>
+						</td>
+					</tr>
+					<tr valign="top">
+						<th scope="row">
+							<label for="cbio_alt_protected_words"><?php esc_html_e( 'Protected Words', 'coding-bunny-image-optimizer-lite' ); ?></label>
+						</th>
+						<td>
+							<input type="text" class="cbio-input-wide" id="cbio_alt_protected_words" name="cbio_alt_protected_words" value="<?php echo esc_attr( $alt_protected_words ); ?>" />
+							<p class="cbio-notes"><?php esc_html_e( 'Comma-separated words. If the current alt text of an image contains one of them, it is never replaced, not even with "Force Overwrite". Useful for alt texts written by hand, with brand or people names.', 'coding-bunny-image-optimizer-lite' ); ?></p>
 						</td>
 					</tr>
 					<tr valign="top">
@@ -487,7 +765,7 @@ function cbio_settings_page() {
 									<p id="cbio_generate_bulk_alt_text_progress_text" class="cbio-progress-text"></p>
 								</div>
 						<p class="cbio-notes">
-							<?php esc_html_e('Automatically generate alt text for all images without it, using the selected template.', 'coding-bunny-image-optimizer-lite'); ?>
+							<?php esc_html_e('Generate alt text for all images without it, using the selected method.', 'coding-bunny-image-optimizer-lite'); ?>
 						</p>
 					</td>
 				</tr>
@@ -541,30 +819,12 @@ plugin_dir_url(__DIR__) . 'assets/js/cbio-scripts.js',
 true
 );
 wp_enqueue_script(
-'cbio-alt-generator',
-plugin_dir_url(__DIR__) . 'assets/js/image-alt-generator.js',
-[],
-'1.0',
-true
-);
-wp_enqueue_script(
 'cbio-fix-attachments-js',
 plugin_dir_url(__DIR__) . 'assets/js/fix-attachments.js',
 [],
 '1.0',
 true
 );
-
-wp_localize_script('cbio-alt-generator', 'cbioAltTextAjax', [
-'nonce' => wp_create_nonce('cbio_generate_bulk_alt_text'),
-'i18n'  => [
-'confirm'    => __('Generate alt text for all images that do not have it?', 'coding-bunny-image-optimizer-lite'),
-'generating' => __('Generating...', 'coding-bunny-image-optimizer-lite'),
-'generated'  => __('Alt text generated for', 'coding-bunny-image-optimizer-lite'),
-'images'     => __('images.', 'coding-bunny-image-optimizer-lite'),
-'error'      => __('Error generating alt text.', 'coding-bunny-image-optimizer-lite'),
-]
-]);
 
 $show_bulk_options = get_option('cbio_show_bulk_options', '1') === '1';
 

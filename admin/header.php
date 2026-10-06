@@ -144,6 +144,21 @@ function cbio_render_sidebar( $current ) {
 				cbio_render_sidebar_info_row( 'dashicons-format-image', __( 'WebP:', 'coding-bunny-image-optimizer-lite' ), $env['webp'] ? $yes : $no, ! $env['webp'] );
 				cbio_render_sidebar_info_row( 'dashicons-format-image', __( 'AVIF:', 'coding-bunny-image-optimizer-lite' ), $env['avif'] ? $yes : $no, ! $env['avif'] );
 				cbio_render_sidebar_info_row( 'dashicons-image-rotate', __( 'Output format:', 'coding-bunny-image-optimizer-lite' ), strtoupper( $env['format'] ), ! $format_ok );
+				if ( function_exists( 'cbio_alt_coverage_stats' ) ) {
+					$coverage = cbio_alt_coverage_stats();
+					cbio_render_sidebar_info_row(
+						'dashicons-editor-spellcheck',
+						__( 'Alt text coverage:', 'coding-bunny-image-optimizer-lite' ),
+						sprintf(
+							/* translators: 1: percentage of images with alt text, 2: images with alt text, 3: total images. */
+							__( '%1$d%% (%2$s of %3$s)', 'coding-bunny-image-optimizer-lite' ),
+							$coverage['percent'],
+							number_format_i18n( $coverage['with_alt'] ),
+							number_format_i18n( $coverage['total'] )
+						),
+						$coverage['percent'] < 80
+					);
+				}
 				cbio_render_sidebar_info_row(
 					'browser' === $env['method'] ? 'dashicons-admin-site-alt3' : 'dashicons-database',
 					__( 'Conversion engine:', 'coding-bunny-image-optimizer-lite' ),

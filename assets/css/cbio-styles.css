@@ -971,3 +971,44 @@ input[type="radio"]:checked + .cbio-watermark-label {
     padding-top: 12px;
     border-top: 1px solid var(--cbio-gray);
 }
+
+.cbio-toggle-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+}
+
+.cbio-main textarea.cbio-textarea {
+    padding: 6px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    font-size: var(--cbio-text);
+}
+
+.cbio-main textarea.cbio-textarea:focus {
+    border-color: var(--cbio-primary);
+    box-shadow: 0 0 0 1px var(--cbio-primary);
+    outline: none;
+}
+
+.cbio-remove-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 10px;
+}
+
+.cbio-beta-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    margin-left: 2px;
+    background-color: var(--cbio-yellow);
+    border-radius: 2px;
+    color: var(--cbio-black);
+    font-size: var(--cbio-small-text);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
