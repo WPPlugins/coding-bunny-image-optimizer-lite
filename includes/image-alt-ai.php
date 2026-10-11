@@ -191,7 +191,7 @@ function cbio_ai_get_seo_keyphrase( $post_id ) {
 
 	if ( '' === $keyphrase && ( defined( 'AIOSEO_VERSION' ) || function_exists( 'aioseo' ) ) ) {
 		global $wpdb;
-		$table = $wpdb->prefix . 'aioseo_posts';
+		$table = esc_sql( $wpdb->prefix . 'aioseo_posts' );
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$raw = $wpdb->get_var( $wpdb->prepare( "SELECT keyphrases FROM {$table} WHERE post_id = %d", $post_id ) );
 		if ( $raw ) {

@@ -96,6 +96,15 @@
 				return { converted: false, file: originalFile, reason: 'not_convertible' };
 			}
 
+			var rules = window.cbioUploadRules;
+			if (rules && Array.isArray(rules.formats)) {
+				var ext = (originalFile.name.split('.').pop() || '').toLowerCase();
+				ext = (ext === 'jpeg' || ext === 'jpe') ? 'jpg' : ext;
+				if (rules.formats.indexOf(ext) === -1) {
+					return { converted: false, file: originalFile, reason: 'format_not_allowed' };
+				}
+			}
+
 			if (originalFile.size > config.maxFileSize) {
 				return { converted: false, file: originalFile, reason: 'too_large' };
 			}

@@ -33,6 +33,13 @@ function cbio_reorder_submenus() {
             'coding-bunny-image-optimizer',
             'coding-bunny-image-cleaner',
             'coding-bunny-image-watermark',
+            'coding-bunny-image-protector',
+            'cbio-regenerate',
+            'cbio-featured',
+            'cbio-renamer',
+            'cbio-external',
+            'cbio-upload-rules',
+            'cbio-transfer',
         );
         $nuovo_submenu = array();
         foreach ($ordine as $slug) {
@@ -42,18 +49,18 @@ function cbio_reorder_submenus() {
                 }
             }
         }
-        $addons_item = null;
+        $modules_item = null;
         foreach ($submenu['coding-bunny-image-optimizer'] as $item) {
-            if ('cbio-addons' === $item[2]) {
-                $addons_item = $item;
+            if ('cbio-extensions' === $item[2]) {
+                $modules_item = $item;
                 continue;
             }
             if (!in_array($item[2], $ordine, true)) {
                 $nuovo_submenu[] = $item;
             }
         }
-        if ($addons_item) {
-            $nuovo_submenu[] = $addons_item;
+        if ($modules_item) {
+            $nuovo_submenu[] = $modules_item;
         }
         $submenu['coding-bunny-image-optimizer'] = $nuovo_submenu;
     }

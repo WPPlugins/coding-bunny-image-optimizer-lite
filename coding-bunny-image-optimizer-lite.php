@@ -2,13 +2,11 @@
 
 /**
  * Plugin Name: CodingBunny Image Optimizer
- * Plugin URI:  https://coding-bunny.com/image-optimizer/
- * Description: Speed up your site! Compress and optimize images automatically.
- * Version:     4.1.0
+ * Description: Convert images to WebP or AVIF, resize them and generate alt text automatically. Optional extensions to clean up, watermark, organize into folders and protect your images.
+ * Version:     4.2.0
  * Requires at least: 6.0
  * Requires PHP: 8.0
  * Author:      CodingBunny
- * Author URI:  https://coding-bunny.com
  * Text Domain: coding-bunny-image-optimizer-lite
  * Domain Path: /languages
  * License:     GPLv2 or later
@@ -19,8 +17,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'CBIO_VERSION', '4.1.0' );
+define( 'CBIO_VERSION', '4.2.0' );
 define( 'CBIO_PLUGIN_FILE', __FILE__ );
+define( 'CBIO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 
 class CodingBunnyImageOptimizer {
 
@@ -36,7 +35,8 @@ class CodingBunnyImageOptimizer {
         $files_to_include = [
             'header.php',
             'admin-menu.php',
-            'addons.php',
+            'modules.php',
+            'attachment-panel.php',
             'image-optimizer.php',
             'bulk-edit.php',
             'enqueue-scripts.php',
@@ -99,7 +99,7 @@ class CodingBunnyImageOptimizer {
             return $links;
         }
 
-        $links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=cbio-addons' ) ) . '">' . esc_html__( 'Free Add-ons', 'coding-bunny-image-optimizer-lite' ) . '</a>';
+        $links[] = '<a href="' . esc_url( admin_url( 'admin.php?page=cbio-extensions' ) ) . '">' . esc_html__( 'Extensions', 'coding-bunny-image-optimizer-lite' ) . '</a>';
         $links[] = '<a href="' . esc_url( CBIO_SPONSOR_URL ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Sponsor', 'coding-bunny-image-optimizer-lite' ) . '</a>';
 
         return $links;

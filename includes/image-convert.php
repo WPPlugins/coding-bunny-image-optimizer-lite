@@ -85,6 +85,12 @@ function cbio_convert_images($file_path, $output_path, $format)
                 return false;
             }
 
+            if (!imageistruecolor($image)) {
+                imagepalettetotruecolor($image);
+            }
+            imagealphablending($image, false);
+            imagesavealpha($image, true);
+
             $result = false;
             if ($format === 'webp' && function_exists('imagewebp')) {
                 $result = imagewebp($image, $output_path, $quality);
@@ -104,7 +110,10 @@ function cbio_convert_images($file_path, $output_path, $format)
 
         return false;
     } catch (Exception $e) {
-        error_log('CBIO cbio_convert_images exception: ' . $e->getMessage());
+        if ( defined( 'WP_DEBUG' ) && WP_DEBUG ) {
+            // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log
+            error_log('CBIO cbio_convert_images exception: ' . $e->getMessage());
+        }
         return false;
     }
 }
@@ -140,6 +149,14 @@ function cbio_convert_image($upload)
             if (isset($done[$att_id])) {
                 return $metadata;
             }
+            $upload_path = wp_normalize_path((string) $original_upload['file']);
+            $own_paths   = array_map('wp_normalize_path', array_filter(array(
+                (string) get_attached_file($att_id, true),
+                function_exists('wp_get_original_image_path') ? (string) wp_get_original_image_path($att_id) : '',
+            )));
+            if (!in_array($upload_path, $own_paths, true)) {
+                return $metadata;
+            }
             $done[$att_id] = true;
 
             $convert_format = get_option('cbio_convert_format', 'webp');
@@ -154,15 +171,23 @@ function cbio_convert_image($upload)
             }
 
             $dirname = pathinfo($file_path, PATHINFO_DIRNAME);
-            $filename = pathinfo($file_path, PATHINFO_FILENAME);
+            $is_scaled = !empty($metadata['original_image']) && !empty($metadata['file']);
+            $main_source = $is_scaled ? $dirname . '/' . wp_basename($metadata['file']) : $file_path;
+            if (!is_file($main_source)) {
+                $main_source = $file_path;
+                $is_scaled = false;
+            }
+            $filename = pathinfo($main_source, PATHINFO_FILENAME);
 
-            $unique_filename = wp_unique_filename($dirname, $filename . '.' . $convert_format);
-            $output_path = $dirname . '/' . $unique_filename;
-            $result = cbio_convert_images($file_path, $output_path, $convert_format);
+            $output_path = $dirname . '/' . $filename . '.' . $convert_format;
+            if (file_exists($output_path)) {
+                $output_path = $dirname . '/' . wp_unique_filename($dirname, $filename . '.' . $convert_format);
+            }
+            $result = cbio_convert_images($main_source, $output_path, $convert_format);
 
             if ($result && file_exists($output_path) && filesize($output_path) > 0) {
                 if ($delete_original === '1') {
-                    wp_delete_file($file_path);
+                    wp_delete_file($main_source);
                 }
 
                 update_attached_file($att_id, $output_path);
@@ -173,7 +198,22 @@ function cbio_convert_image($upload)
                     'post_mime_type' => 'image/' . $convert_format,
                 ]);
 
-                $metadata['file'] = str_replace(basename($file_path), basename($output_path), $metadata['file']);
+                if (!empty($metadata['file'])) {
+                    $metadata['file'] = str_replace(wp_basename($main_source), wp_basename($output_path), $metadata['file']);
+                }
+
+                if ($is_scaled && is_file($file_path)) {
+                    $original_output = $dirname . '/' . pathinfo($file_path, PATHINFO_FILENAME) . '.' . $convert_format;
+                    if (file_exists($original_output)) {
+                        $original_output = $dirname . '/' . wp_unique_filename($dirname, pathinfo($file_path, PATHINFO_FILENAME) . '.' . $convert_format);
+                    }
+                    if (cbio_convert_images($file_path, $original_output, $convert_format) && file_exists($original_output) && filesize($original_output) > 0) {
+                        if ($delete_original === '1') {
+                            wp_delete_file($file_path);
+                        }
+                        $metadata['original_image'] = wp_basename($original_output);
+                    }
+                }
 
                 if (!empty($metadata['sizes'])) {
                     foreach ($metadata['sizes'] as $size => &$size_data) {
@@ -207,7 +247,7 @@ add_filter('wp_handle_upload', 'cbio_convert_image');
 add_action('wp_ajax_get_all_image_ids', function () {
     check_ajax_referer('convert_webp_nonce', 'nonce');
     if (!current_user_can('manage_options')) {
-        wp_send_json_error(['message' => __('Unauthorized', 'coding-bunny-image-optimizer')]);
+        wp_send_json_error(['message' => __('Unauthorized', 'coding-bunny-image-optimizer-lite')]);
     }
 
     $args = [
@@ -239,7 +279,7 @@ add_action('add_attachment', function ($post_ID) {
 });
 
 add_filter('manage_upload_columns', function ($columns) {
-    $columns['cbio_optimized'] = __('Status', 'coding-bunny-image-optimizer');
+    $columns['cbio_optimized'] = __('Status', 'coding-bunny-image-optimizer-lite');
     return $columns;
 });
 
@@ -249,9 +289,9 @@ add_action(
         if ($column_name === 'cbio_optimized') {
             $is_optimized = get_post_meta($post_id, '_cbio_optimized', true);
             if ($is_optimized === 'yes') {
-                echo '<span style="color:#34A853;">' . esc_html__('Optimized', 'coding-bunny-image-optimizer') . '</span>';
+                echo '<span style="color:#34A853;">' . esc_html__('Optimized', 'coding-bunny-image-optimizer-lite') . '</span>';
             } else {
-                echo '<span style="color:#EA4335;">' . esc_html__('Not Optimized', 'coding-bunny-image-optimizer') . '</span>';
+                echo '<span style="color:#EA4335;">' . esc_html__('Not Optimized', 'coding-bunny-image-optimizer-lite') . '</span>';
             }
         }
     },

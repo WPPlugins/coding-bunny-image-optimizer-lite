@@ -391,7 +391,7 @@ add_action( 'wp_ajax_cbio_fix_attachments_batch', function() {
     check_ajax_referer( 'cbio_fix_attachments', 'nonce' );
     
     if ( ! current_user_can( 'manage_options' ) ) {
-        wp_send_json_error( [ 'message' => __( 'Unauthorized', 'coding-bunny-image-optimizer' ) ] );
+        wp_send_json_error( [ 'message' => __( 'Unauthorized', 'coding-bunny-image-optimizer-lite' ) ] );
     }
     
     if ( function_exists( 'wp_raise_memory_limit' ) ) {
@@ -526,7 +526,7 @@ add_action( 'wp_ajax_cbio_fix_attachments_batch', function() {
         'progress' => $progress,
         'message'  => sprintf(
 			// translators: 1: processed posts, 2: total posts, 3: attachments fixed, 4: attachments detached.
-            __( 'Processed %1$d/%2$d posts.  %3$d attachments fixed, %4$d detached.', 'coding-bunny-image-optimizer' ),
+            __( 'Processed %1$d/%2$d posts.  %3$d attachments fixed, %4$d detached.', 'coding-bunny-image-optimizer-lite' ),
             min( $new_offset, $total ),
             $total,
             $fixed,

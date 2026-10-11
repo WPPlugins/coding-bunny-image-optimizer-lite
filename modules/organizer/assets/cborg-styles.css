@@ -1,0 +1,531 @@
+/* ==========================================================================
+   1. ROOT
+   ========================================================================== */
+:root {
+	--cborg-primary: #873eff;
+	--cborg-secondary: #c4a3ff;
+	--cborg-white: #ffffff;
+	--cborg-black: #2b3337;
+	--cborg-wine: #121415;
+	--cborg-gray: #e3e8ef;
+	--cborg-red: #dc2626;
+	--cborg-green: #0a875a;
+	--cborg-text: 13px;
+	--cborg-small-text: 10px;
+	--cborg-sidebar-width: 300px;
+}
+
+/* ==========================================================================
+   2. LAYOUT
+   ========================================================================== */
+#cborg-global-container {
+	display: flex;
+	align-items: flex-start;
+	width: 100%;
+}
+
+#cborg-global-container > .wrap {
+	flex: 1;
+	min-width: 0;
+}
+
+/* ==========================================================================
+   3. SIDEBAR
+   ========================================================================== */
+#cborg-sidebar {
+	position: sticky;
+	top: 50px;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	align-self: flex-start;
+	box-sizing: border-box;
+	flex: 0 0 auto;
+	width: var(--cborg-sidebar-width, 300px);
+	min-width: 220px;
+	max-width: 600px;
+	height: fit-content;
+	margin: 10px 18px 0 0;
+	padding: 0;
+	background: var(--cborg-black);
+	color: var(--cborg-white);
+}
+
+#cborg-sidebar-resize-handle {
+	position: absolute;
+	top: 0;
+	right: -9px;
+	z-index: 99;
+	width: 12px;
+	height: 100%;
+	cursor: col-resize;
+	touch-action: none;
+	outline: none;
+}
+
+#cborg-sidebar-resize-handle::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 4px;
+	width: 4px;
+	height: 40px;
+	border-radius: 2px;
+	background: #c3c4c7;
+	transform: translateY(-50%);
+	transition: background 0.15s ease, height 0.15s ease;
+}
+
+#cborg-sidebar-resize-handle:hover::after,
+#cborg-sidebar-resize-handle:focus-visible::after,
+.cborg-resizing #cborg-sidebar-resize-handle::after {
+	height: 64px;
+	background: var(--cborg-primary, #873eff);
+}
+
+.cborg-resizing,
+.cborg-resizing * {
+	cursor: col-resize !important;
+	user-select: none !important;
+}
+
+@media (max-width: 1100px) {
+	#cborg-sidebar-resize-handle {
+		display: none;
+	}
+}
+
+/* ==========================================================================
+   4. HEADER & TOOLBAR
+   ========================================================================== */
+#cborg-sidebar .cborg-sidebar-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 10px 16px;
+	background: var(--cborg-wine);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#cborg-sidebar .cborg-sidebar-title {
+	margin: 0;
+	color: var(--cborg-secondary);
+	font-size: var(--cborg-small-text);
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+#cborg-sidebar .cborg-toolbar {
+	display: flex;
+	gap: 4px;
+	margin: 0;
+}
+
+#cborg-sidebar .cborg-toolbar-btn,
+#cborg-sidebar .cborg-toolbar-btn.button.button-small {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	min-height: 28px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 3px;
+	box-shadow: none;
+	color: var(--cborg-white);
+	cursor: pointer;
+	transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+#cborg-sidebar .cborg-toolbar-btn:hover,
+#cborg-sidebar .cborg-toolbar-btn:focus {
+	background: transparent;
+	border-color: var(--cborg-secondary);
+	color: var(--cborg-white);
+	opacity: 0.8;
+	box-shadow: none;
+}
+
+#cborg-sidebar .cborg-toolbar-btn .dashicons {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--cborg-white);
+}
+
+#cborg-sidebar #cborg-delete-category .dashicons {
+	color: #f87171;
+}
+
+#cborg-sidebar #cborg-delete-category:hover {
+	border-color: var(--cborg-red);
+}
+
+.cborg-btn-disabled {
+	opacity: 0.4;
+	pointer-events: none;
+}
+
+/* ==========================================================================
+   5. CATEGORY LIST
+   ========================================================================== */
+#cborg-sidebar ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#cborg-sidebar ul > li {
+	margin: 0 !important;
+	padding: 0 !important;
+	line-height: 1.4;
+}
+
+#cborg-sidebar .cborg-cat-link {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 9px 16px;
+	color: var(--cborg-white);
+	font-size: var(--cborg-text);
+	text-decoration: none;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	box-shadow: none;
+	transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+#cborg-sidebar .cborg-cat-link:hover,
+#cborg-sidebar .cborg-cat-link:focus {
+	color: var(--cborg-white);
+	opacity: 0.7;
+	box-shadow: none;
+}
+
+#cborg-sidebar .cborg-cat-link.active,
+#cborg-sidebar .cborg-cat-link.active:hover {
+	background: var(--cborg-primary);
+	font-weight: 600;
+	opacity: 1;
+}
+
+#cborg-sidebar .cborg-subcats {
+	margin-left: 0 !important;
+	background: rgba(0, 0, 0, 0.15);
+}
+
+#cborg-sidebar .cborg-subcats .cborg-cat-link {
+	padding-left: 36px;
+}
+
+#cborg-sidebar .cborg-subcats .cborg-subcats .cborg-cat-link {
+	padding-left: 56px;
+}
+
+#cborg-sidebar li.cborg-has-children > .cborg-cat-link {
+	cursor: pointer;
+}
+
+#cborg-sidebar .cborg-cat-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	line-height: 1;
+}
+
+#cborg-sidebar .cborg-cat-text {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	line-height: 20px;
+}
+
+#cborg-sidebar .cborg-cat-link .dashicons {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	color: var(--cborg-white);
+}
+
+#cborg-sidebar .cborg-cat-link .dashicons-lock {
+	color: #1beca0;
+}
+
+#cborg-sidebar .cborg-cbio-watermarked-item .dashicons-format-image {
+	color: #72aee6;
+}
+
+#cborg-sidebar .cborg-cat-link.active .dashicons {
+	color: var(--cborg-white) !important;
+}
+
+#cborg-sidebar .cborg-cat-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	min-width: 12px;
+	margin-left: auto;
+	padding: 1px 5px;
+	background: rgba(255, 255, 255, 0.12);
+	border-radius: 2px;
+	color: var(--cborg-white);
+	font-size: var(--cborg-small-text);
+	font-weight: 400;
+	letter-spacing: 0.02em;
+}
+
+#cborg-sidebar .cborg-cat-count:empty {
+	display: none;
+}
+
+#cborg-sidebar .cborg-cat-link.active .cborg-cat-count {
+	background: var(--cborg-white);
+	color: var(--cborg-black);
+}
+
+#cborg-sidebar .cborg-divider {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+#cborg-sidebar .cborg-cat-divider {
+	margin: 0;
+	border: none;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   6. FOLDER TOGGLE
+   ========================================================================== */
+.cborg-folder-toggle,
+.cborg-folder-spacer {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	vertical-align: middle;
+}
+
+.cborg-folder-toggle {
+	cursor: pointer;
+	background: url('data:image/svg+xml;utf8,<svg width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 3l4 4-4 4" stroke="%239f64ff" stroke-width="2" fill="none" /></svg>') no-repeat center center;
+	transition: transform 0.2s;
+}
+
+.cborg-cat-link.active .cborg-folder-toggle {
+	background-image: url('data:image/svg+xml;utf8,<svg width="14" height="14" xmlns="http://www.w3.org/2000/svg"><path d="M5 3l4 4-4 4" stroke="%23ffffff" stroke-width="2" fill="none" /></svg>');
+}
+
+li.cborg-open > a > .cborg-folder-toggle {
+	transform: rotate(90deg);
+}
+
+/* ==========================================================================
+   7. FOOTER & EXPORT
+   ========================================================================== */
+#cborg-sidebar .cborg-sidebar-footer {
+	padding: 12px 16px;
+	background: var(--cborg-wine);
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#cborg-sidebar #cborg-export-zip {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 32px;
+	margin: 0;
+	padding: 8px 12px;
+	background: var(--cborg-primary);
+	border: none;
+	border-radius: 4px;
+	box-shadow: none;
+	text-shadow: none;
+	color: var(--cborg-white);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: opacity 0.2s ease;
+}
+
+#cborg-sidebar #cborg-export-zip:hover,
+#cborg-sidebar #cborg-export-zip:focus {
+	opacity: 0.7;
+}
+
+#cborg-sidebar #cborg-export-zip .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	line-height: 1;
+	vertical-align: middle;
+	color: var(--cborg-white);
+}
+
+/* ==========================================================================
+   8. DRAG & DROP
+   ========================================================================== */
+.cborg-drag-helper {
+	display: inline-block;
+	margin-left: 3px;
+	padding: 2px 8px;
+	background: var(--cborg-primary);
+	border-radius: 3px;
+	color: var(--cborg-white);
+	font-size: 12px;
+	pointer-events: none;
+}
+
+#cborg-sidebar .cborg-cat-link.cborg-drop-hover {
+	background: rgba(255, 102, 178, 0.25);
+	opacity: 1;
+	outline: 1px dashed var(--cborg-secondary);
+	outline-offset: -1px;
+}
+
+/* ==========================================================================
+   9. TOOLTIP
+   ========================================================================== */
+.cborg-tooltip {
+	position: absolute;
+	z-index: 9999;
+	padding: 4px 8px;
+	background: var(--cborg-wine);
+	border-radius: 3px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+	color: var(--cborg-white);
+	font-size: 11px;
+	white-space: nowrap;
+}
+
+.cborg-toast {
+	position: fixed;
+	right: 24px;
+	bottom: 24px;
+	z-index: 100000;
+	max-width: 420px;
+	padding: 12px 16px;
+	border-left: 4px solid #00a32a;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+	color: #1d2327;
+	font-size: 13px;
+	line-height: 1.5;
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity 0.2s ease, transform 0.2s ease;
+	pointer-events: none;
+}
+
+.cborg-toast--visible {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.cborg-toast--warning {
+	border-left-color: #dba617;
+}
+
+.cborg-toast--error {
+	border-left-color: #d63638;
+}
+
+#cborg-sidebar #cborg-export-zip:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+#cborg-sidebar .cborg-unused-badge {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	margin-left: auto;
+	padding: 1px 5px;
+	border-radius: 2px;
+	background: rgba(219, 166, 23, 0.2);
+	color: #f0c33c;
+	font-size: var(--cborg-small-text);
+	cursor: help;
+}
+
+#cborg-sidebar .cborg-unused-badge::before {
+	content: "\f534";
+	margin-right: 2px;
+	font-family: dashicons;
+	font-size: 11px;
+	line-height: 1;
+}
+
+#cborg-sidebar .cborg-unused-badge[hidden] {
+	display: none;
+}
+
+#cborg-sidebar .cborg-unused-badge:not([hidden]) + .cborg-cat-count {
+	margin-left: 4px;
+}
+
+#cborg-sidebar .cborg-cat-link.active .cborg-unused-badge {
+	background: rgba(255, 255, 255, 0.85);
+	color: #8a6100;
+}
+
+#cborg-sidebar .cborg-cbio-unused-item .dashicons-warning {
+	color: #f0c33c;
+}
+
+#cborg-sidebar.cborg-collapsed {
+	width: 52px !important;
+	min-width: 52px;
+}
+
+#cborg-sidebar.cborg-collapsed .cborg-sidebar-header {
+	justify-content: center;
+	padding: 10px 0;
+}
+
+#cborg-sidebar.cborg-collapsed .cborg-sidebar-title,
+#cborg-sidebar.cborg-collapsed .cborg-toolbar-btn:not(.cborg-collapse-btn),
+#cborg-sidebar.cborg-collapsed .cborg-cat-text,
+#cborg-sidebar.cborg-collapsed .cborg-cat-count,
+#cborg-sidebar.cborg-collapsed .cborg-unused-badge,
+#cborg-sidebar.cborg-collapsed .cborg-folder-toggle,
+#cborg-sidebar.cborg-collapsed .cborg-folder-spacer,
+#cborg-sidebar.cborg-collapsed .cborg-subcats,
+#cborg-sidebar.cborg-collapsed .cborg-sidebar-footer,
+#cborg-sidebar.cborg-collapsed #cborg-sidebar-resize-handle {
+	display: none !important;
+}
+
+#cborg-sidebar.cborg-collapsed .cborg-cat-link {
+	justify-content: center;
+	padding-right: 0;
+	padding-left: 0;
+}
+
+#cborg-sidebar.cborg-collapsed .cborg-cat-label {
+	justify-content: center;
+}
+
+.cborg-bulk-category {
+	margin-right: 6px;
+	vertical-align: top;
+}

@@ -1,0 +1,8 @@
+.media-modal .cborg-modal-filter {
+	max-width: 220px;
+}
+
+.media-modal .compat-field-image_category select {
+	width: 100%;
+	max-width: 100%;
+}

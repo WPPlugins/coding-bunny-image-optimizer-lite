@@ -335,8 +335,19 @@ function cbio_process_image_batch($ids, $convert_format, $delete_original, $enab
 
 		if ($metadata_needs_update) {
 			update_attached_file($post_id, $current_file_path);
+			$previous_meta = wp_get_attachment_metadata($post_id);
 			$metadata = wp_generate_attachment_metadata($post_id, $current_file_path);
 			if ($metadata) {
+				if (is_array($previous_meta) && !empty($previous_meta['original_image']) && empty($metadata['original_image'])) {
+					$original_full = dirname($current_file_path) . '/' . wp_basename($previous_meta['original_image']);
+					if (is_file($original_full)) {
+						if ($should_delete_original) {
+							wp_delete_file($original_full);
+						} else {
+							$metadata['original_image'] = wp_basename($previous_meta['original_image']);
+						}
+					}
+				}
 				wp_update_attachment_metadata($post_id, $metadata);
 			}
 		}
@@ -400,74 +411,6 @@ function cbio_convert_to_webp_multiple() {
 	);
 	wp_send_json_success([
 		'results' => $results
-	]);
-}
-
-add_action('wp_ajax_cbio_generate_bulk_alt_text', 'cbio_generate_bulk_alt_text');
-function cbio_generate_bulk_alt_text() {
-	check_ajax_referer('cbio_generate_bulk_alt_text', 'nonce');
-
-	if (!current_user_can('manage_options')) {
-		wp_send_json_error(['message' => 'Unauthorized']);
-	}
-
-	if (get_option('cbio_enable_auto_alt_text', '0') !== '1') {
-		wp_send_json_error(['message' => 'Option not enabled']);
-	}
-
-	$batch_size = 50;
-	$offset = isset($_POST['offset']) ? intval($_POST['offset']) : 0;
-
-	global $wpdb;
-	
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-	$image_ids = $wpdb->get_col(
-	$wpdb->prepare(
-		"SELECT p.ID 
-		FROM {$wpdb->posts} p
-		LEFT JOIN {$wpdb->postmeta} pm ON p.ID = pm.post_id AND pm.meta_key = '_wp_attachment_image_alt'
-		WHERE p.post_type = 'attachment'
-		AND p.post_status = 'inherit'
-		AND p.post_mime_type LIKE %s
-		AND p.post_mime_type != %s
-		AND (pm.meta_value IS NULL OR pm.meta_value = '')
-		LIMIT %d OFFSET %d",
-		'image/%',
-		'image/svg+xml',
-		$batch_size,
-		$offset
-	)
-);
-
-	if (empty($image_ids)) {
-		wp_send_json_success([
-			'done' => true,
-			'updated' => 0,
-			'processed' => $offset
-		]);
-		return;
-	}
-
-	require_once dirname(__DIR__) . '/includes/image-alt-generator.php';
-
-	$updated = 0;
-	foreach ($image_ids as $img_id) {
-		$file = get_attached_file($img_id);
-		$filename = basename($file);
-		$auto_alt = function_exists('cbio_generate_alt_from_filename')
-			? cbio_generate_alt_from_filename($filename)
-			: '';
-		if (! empty($auto_alt)) {
-			update_post_meta($img_id, '_wp_attachment_image_alt', $auto_alt);
-			$updated++;
-		}
-	}
-
-	wp_send_json_success([
-		'done' => count($image_ids) < $batch_size,
-		'updated' => $updated,
-		'processed' => $offset + count($image_ids),
-		'next_offset' => $offset + $batch_size
 	]);
 }
 
