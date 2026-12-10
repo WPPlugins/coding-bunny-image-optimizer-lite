@@ -2,9 +2,9 @@
 Contributors: codingbunny
 Tags: image optimization, webp, avif, watermark, media folders
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 4.2.0
+Stable tag: 4.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -204,7 +204,32 @@ No. Settings, scan results, watermark backups, categories and the list of protec
 
 No. Since version 4.0.0 every feature is free and the plugin no longer has a license system.
 
+== Screenshots ==
+
+1. Automatic WebP and AVIF conversion, with server information always visible in the sidebar.
+2. Automatic alternative text from a template or with AI, with alt text coverage at a glance.
+3. The Extensions page: turn on only the tools you need.
+4. Image Organizer: folders and subfolders in the Media Library, with drag and drop.
+5. Image Cleaner: duplicate images grouped, with the copy to keep marked.
+6. Image Watermarker: text or image watermarks with repeated and tilted patterns and a live preview.
+7. Image Protector: choose how protected images are hidden from copying.
+8. Auto Featured Image: featured images assigned in bulk, with the source used for each post.
+9. Regenerate Thumbnails: missing thumbnails counted and regenerated with a progress bar.
+10. All the plugin tools grouped in the image details: category, file name, protection, watermark, replace and where the image is used.
+11. Upload Rules: maximum file size, minimum dimensions and allowed formats.
+
 == Changelog ==
+
+= 4.2.1: 2026-12-10 =
+* New: Image Cleaner can select all the unused images at once, across every page, and delete them in batches with a progress bar.
+* New: Unused Images can be reviewed in a grid view with large previews, filtered by file name and upload month, and shown 50, 100, 250 or 500 per page.
+* New: "Keep" action to mark images that must never be listed as unused.
+* New: Orphan Thumbnails can be filtered by name and month, shown up to 500 per page and deleted all at once in batches.
+* New: Missing Images can remove all the Media Library entries whose file no longer exists, in batches.
+* New: Duplicate Images can delete all the unused extra copies of every group with one click, always keeping the copy in use or the oldest one.
+* Improvement: Before deleting, each image is checked again quickly: images used in the meantime are skipped and reported.
+* Improved: compatibility with WordPress 7.2
+* Fix: Image Cleaner no longer lists as unused the images assigned to product or post categories. Category images are now found whatever term field or option the theme or plugin uses to store them, including image addresses instead of IDs.
 
 = 4.2.0: 2026-10-10 =
 * New: Image Cleaner, Image Watermarker, Image Organizer and Image Protector are now built in as extensions, with an Extensions page to turn each one on or off.

@@ -54,6 +54,8 @@ function cbio_attachment_panel( $form_fields, $post ) {
 		. '.cbio-ap-field ul{margin:4px 0 0;padding:0;list-style:none}'
 		. '.cbio-ap-field li{margin:0 0 3px}'
 		. '.cbio-ap-help{color:#646970;font-style:italic}'
+		. '.cbio-attachment-panel .button{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border:1px solid #1d2327;border-radius:3px;background:#fff;color:#1d2327;box-shadow:none;font-size:12px;line-height:1.4}'
+		. '.cbio-attachment-panel .button:hover,.cbio-attachment-panel .button:focus{opacity:.7;background:#fff;color:#1d2327;border-color:#1d2327}'
 		. '</style>';
 
 	$form_fields['cbio_panel'] = array(

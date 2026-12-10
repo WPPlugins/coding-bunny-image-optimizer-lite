@@ -425,7 +425,7 @@ class CBIO_Auto_Featured_Image {
 								<td>
 									<input type="hidden" name="fallback" id="cbio-featured-fallback" value="<?php echo esc_attr( (string) $fallback ); ?>" />
 									<div id="cbio-featured-fallback-preview" class="cbio-featured-fallback"><?php echo $fallback ? wp_get_attachment_image( $fallback, 'thumbnail' ) : ''; ?></div>
-									<button type="button" class="button" id="cbio-featured-choose"><?php esc_html_e( 'Choose Image', 'coding-bunny-image-optimizer-lite' ); ?></button>
+									<button type="button" class="button button-secondary" id="cbio-featured-choose"><?php esc_html_e( 'Choose Image', 'coding-bunny-image-optimizer-lite' ); ?></button>
 									<button type="button" class="button-link" id="cbio-featured-clear"<?php echo $fallback ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove', 'coding-bunny-image-optimizer-lite' ); ?></button>
 									<p class="cbio-notes"><?php esc_html_e( 'Used when no other source finds an image. Leave empty to skip those items.', 'coding-bunny-image-optimizer-lite' ); ?></p>
 								</td>

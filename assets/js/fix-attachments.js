@@ -188,7 +188,7 @@
         setProcessingUI(false);
         showResult(false, `Error: ${message}`);
         if (state.currentOffset > 0 && elements.resultDiv) {
-            elements.resultDiv.innerHTML += ` <button type="button" id="cbio_resume_fix" class="button button-small">Resume from ${state.currentOffset}</button>`;
+            elements.resultDiv.innerHTML += ` <button type="button" id="cbio_resume_fix" class="button button-secondary">Resume from ${state.currentOffset}</button>`;
             document.getElementById('cbio_resume_fix')?.addEventListener('click', () => {
                 startProcessing(state.currentOffset);
             });

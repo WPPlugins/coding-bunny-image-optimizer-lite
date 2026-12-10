@@ -141,6 +141,60 @@ class CBIC_Unused_Images_Scanner {
 		);
 	}
 
+	public function is_quickly_used( $attachment_id ) {
+		global $wpdb;
+		$attachment_id = absint( $attachment_id );
+		if ( get_post_meta( $attachment_id, self::KEEP_META, true ) ) {
+			return true;
+		}
+		if ( (int) get_option( 'site_icon' ) === $attachment_id || (int) get_theme_mod( 'custom_logo' ) === $attachment_id ) {
+			return true;
+		}
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$featured = $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->postmeta} WHERE meta_key IN ('_thumbnail_id','_product_image_gallery') AND ( meta_value = %s OR meta_value LIKE %s OR meta_value LIKE %s OR meta_value LIKE %s ) LIMIT 1", (string) $attachment_id, $attachment_id . ',%', '%,' . $attachment_id . ',%', '%,' . $attachment_id ) );
+		if ( $featured ) {
+			return true;
+		}
+		$term = $wpdb->get_var( $wpdb->prepare( "SELECT meta_id FROM {$wpdb->termmeta} WHERE meta_value = %s LIMIT 1", (string) $attachment_id ) );
+		if ( $term ) {
+			return true;
+		}
+		$file = (string) get_post_meta( $attachment_id, '_wp_attached_file', true );
+		$like = array( '%' . $wpdb->esc_like( 'wp-image-' . $attachment_id . '"' ) . '%', '%' . $wpdb->esc_like( 'wp-image-' . $attachment_id . ' ' ) . '%' );
+		if ( '' !== $file ) {
+			$stem   = preg_replace( '/(-scaled)?\.[^.\/]+$/', '', $file );
+			$like[] = '%' . $wpdb->esc_like( '/' . $stem . '.' ) . '%';
+			$like[] = '%' . $wpdb->esc_like( '/' . $stem . '-' ) . '%';
+		}
+		$where   = implode( ' OR ', array_fill( 0, count( $like ), 'post_content LIKE %s' ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$content = $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','attachment') AND post_status NOT IN ('trash','auto-draft') AND ( {$where} ) LIMIT 1", $like ) );
+		// phpcs:enable
+		return ! empty( $content );
+	}
+
+	public function delete_unused_batch( array $attachment_ids ) {
+		$result = array( 'deleted' => 0, 'skipped' => 0 );
+		foreach ( array_unique( array_map( 'absint', $attachment_ids ) ) as $id ) {
+			if ( $id <= 0 || ! current_user_can( 'delete_post', $id ) || 'attachment' !== get_post_type( $id ) ) {
+				continue;
+			}
+			if ( $this->is_quickly_used( $id ) ) {
+				$result['skipped']++;
+				continue;
+			}
+			if ( wp_delete_attachment( $id, true ) ) {
+				$result['deleted']++;
+			}
+		}
+		if ( $result['deleted'] ) {
+			$stored_total = (int) get_option( self::TOTAL_COUNT_OPTION, 0 );
+			update_option( self::TOTAL_COUNT_OPTION, max( 0, $stored_total - $result['deleted'] ) );
+			$this->clear_cache();
+		}
+		return $result;
+	}
+
 	public function delete_unused_attachments( array $attachment_ids ) {
 		if ( empty( $attachment_ids ) ) {
 			return 0;
@@ -235,6 +289,7 @@ class CBIC_Unused_Images_Scanner {
 	}
 
 	private function get_all_used_attachments() {
+		global $wpdb;
 		if ( null !== $this->used_attachments_cache ) {
 			return $this->used_attachments_cache;
 		}
@@ -262,6 +317,8 @@ class CBIC_Unused_Images_Scanner {
 		$used_attachments = array_merge( $used_attachments, $this->get_taxonomy_images() );
 		$used_attachments = array_merge( $used_attachments, $this->get_meta_images() );
 		$used_attachments = array_merge( $used_attachments, $this->get_menu_images() );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$used_attachments = array_merge( $used_attachments, (array) $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", self::KEEP_META ) ) );
 		$used_attachments = apply_filters( 'cbic_ic_used_attachments', $used_attachments );
 		$used_attachments = array_unique( array_filter( array_map( 'absint', $used_attachments ) ) );
 
@@ -291,6 +348,7 @@ class CBIC_Unused_Images_Scanner {
 	}
 
 	const STATE_OPTION = 'cbic_scan_state_unused';
+	const KEEP_META = '_cbic_keep';
 
 	public function scan_step( $budget = 8.0 ) {
 		global $wpdb;
@@ -327,7 +385,10 @@ class CBIC_Unused_Images_Scanner {
 				case 'content':
 					$page_ids = $this->get_content_images( 100, (int) $state['page'] );
 					if ( null === $page_ids ) {
-						$used           = apply_filters( 'cbic_ic_used_attachments', $state['used'] );
+						global $wpdb;
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+						$kept           = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = %s", self::KEEP_META ) );
+						$used           = apply_filters( 'cbic_ic_used_attachments', array_merge( $state['used'], array_map( 'absint', (array) $kept ) ) );
 						$state['used']  = array_values( array_unique( array_filter( array_map( 'absint', (array) $used ) ) ) );
 						$state['phase'] = 'attachments';
 						break;
@@ -816,22 +877,35 @@ class CBIC_Unused_Images_Scanner {
 
 		$used_attachments = array();
 
-		$meta_patterns = array( '%image%', '%thumbnail%', '%attachment%', '%logo%', '%icon%' );
-		$like_clauses  = array_fill( 0, count( $meta_patterns ), 'meta_key LIKE %s' );
-		$like_clause   = implode( ' OR ', $like_clauses );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$term_meta = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT meta_key, meta_value FROM {$wpdb->termmeta} WHERE meta_value <> '' AND meta_key NOT IN (%s, %s, %s, %s)",
+				'order',
+				'display_type',
+				'product_count_product_cat',
+				'product_count_product_tag'
+			),
+			ARRAY_A
+		);
 
-		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-		$sql = "SELECT meta_value FROM {$wpdb->termmeta} WHERE $like_clause";
-		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		$query     = $wpdb->prepare( $sql, ...$meta_patterns ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		$term_meta = $wpdb->get_results( $query, ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-
-		foreach ( $term_meta as $meta ) {
+		foreach ( (array) $term_meta as $meta ) {
 			$meta_data        = maybe_unserialize( $meta['meta_value'] );
 			$used_attachments = array_merge( $used_attachments, $this->extract_ids_from_data( $meta_data ) );
+		}
+
+		$option_patterns = array( 'z_taxonomy_image%', 'taxonomy_image%', 'product_cat_%', 'category_%', '%_term_%image%', 'tax_meta_%', 'taxonomy_%' );
+		$option_where    = implode( ' OR ', array_fill( 0, count( $option_patterns ), 'option_name LIKE %s' ) );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+		$term_options = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT option_value FROM {$wpdb->options} WHERE ( {$option_where} ) AND option_name NOT LIKE %s AND option_name NOT LIKE %s",
+				array_merge( $option_patterns, array( '_transient%', '_site_transient%' ) )
+			)
+		);
+		// phpcs:enable
+		foreach ( (array) $term_options as $value ) {
+			$used_attachments = array_merge( $used_attachments, $this->extract_ids_from_data( maybe_unserialize( $value ) ) );
 		}
 
 		$used_attachments = array_unique( $used_attachments );
@@ -908,6 +982,7 @@ class CBIC_Unused_Images_Scanner {
 				$ids[] = absint( $data );
 			}
 		} elseif ( is_string( $data ) ) {
+			$ids = array_merge( $ids, $this->ids_from_upload_urls( $data ) );
 			if ( preg_match_all( '/(?:^|\D)(\d+)(?:\D|$)/', $data, $matches ) ) {
 				foreach ( $matches[1] as $potential_id ) {
 					$id = absint( $potential_id );
@@ -932,6 +1007,36 @@ class CBIC_Unused_Images_Scanner {
 			$ids = array_merge( $ids, $this->extract_ids_from_data( (array) $data ) );
 		}
 
+		return $ids;
+	}
+
+	private $url_id_cache = array();
+
+	private function ids_from_upload_urls( $text ) {
+		if ( false === strpos( $text, '/uploads/' ) && false === strpos( $text, '\/uploads\/' ) ) {
+			return array();
+		}
+		if ( ! function_exists( 'cbio_media_url_to_attachment_id' ) ) {
+			require_once CBIO_PLUGIN_DIR . 'includes/media-tools.php';
+		}
+		$text = str_replace( '\/', '/', $text );
+		if ( ! preg_match_all( '#(?:(?:https?:)?//[^\s"\'<>()]+?)?/[^\s"\'<>()]*?uploads/[^\s"\'<>()]+?\.(?:jpe?g|png|gif|webp|avif|svg)#i', $text, $matches ) ) {
+			return array();
+		}
+		$ids = array();
+		foreach ( array_unique( $matches[0] ) as $url ) {
+			if ( 0 === strpos( $url, '//' ) ) {
+				$url = ( is_ssl() ? 'https:' : 'http:' ) . $url;
+			} elseif ( 0 === strpos( $url, '/' ) ) {
+				$url = home_url( $url );
+			}
+			if ( ! isset( $this->url_id_cache[ $url ] ) ) {
+				$this->url_id_cache[ $url ] = (int) cbio_media_url_to_attachment_id( $url );
+			}
+			if ( $this->url_id_cache[ $url ] ) {
+				$ids[] = $this->url_id_cache[ $url ];
+			}
+		}
 		return $ids;
 	}
 
